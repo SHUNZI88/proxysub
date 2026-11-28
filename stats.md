@@ -1,35 +1,35 @@
 # proxysub 健康报告
 
-更新时间：2026-11-28 21:44 UTC
+更新时间：2026-11-28 22:55 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**216**（合规 106，高风险隔离 110）
-- 真实拨测通过率：**33.2%**（390/1173）
-- TCP 存活：5733 | 正式源 35 个 | 候选源 21 个
+- 最终节点：**215**（合规 95，高风险隔离 120）
+- 真实拨测通过率：**31.8%**（368/1156）
+- TCP 存活：5726 | 正式源 36 个 | 候选源 23 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 120 |
-| Hysteria2 | 56 |
-| VLESS-TLS | 18 |
-| Anytls | 12 |
-| Trojan | 7 |
+| VLESS-Reality | 107 |
+| Hysteria2 | 74 |
+| VLESS-TLS | 16 |
+| Anytls | 13 |
 | Ss | 3 |
+| Trojan | 2 |
 
 ## 区域分布
 
 | 区域 | 数量 |
 |---|---|
 | 🌐 其他 | 60 |
+| 🇭🇰 香港 | 35 |
 | 🇯🇵 日本 | 35 |
-| 🇭🇰 香港 | 30 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇹🇼 台湾 | 16 |
+| 🇹🇼 台湾 | 10 |
 | 🇬🇧 英国 | 8 |
 | 🇰🇷 韩国 | 7 |
 
@@ -37,16 +37,16 @@
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `bily1258-design/beimi` | 87 | 341 | 416 |
-| `Au1rxx/free-vpn-subscriptions` | 86 | 466 | 969 |
-| `Au1rxx/free-vpn-subscriptions` | 83 | 69 | 604 |
-| `FlyingDashie/Free-node-autotest` | 82 | 90 | 257 |
-| `Au1rxx/free-vpn-subscriptions` | 68 | 279 | 572 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 63 | 333 | 1106 |
-| `yy1588133/proxy-pool` | 50 | 31 | 494 |
-| `https://git.io/emzclash` | 43 | 0 | 252 |
-| `chengaopan/AutoMergePublicNodes` | 32 | 0 | 205 |
-| `peasoft/NoMoreWalls` | 32 | 0 | 206 |
+| `Au1rxx/free-vpn-subscriptions` | 100 | 67 | 607 |
+| `Au1rxx/free-vpn-subscriptions` | 97 | 467 | 973 |
+| `Au1rxx/free-vpn-subscriptions` | 95 | 277 | 575 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 68 | 338 | 1114 |
+| `bily1258-design/beimi` | 54 | 347 | 420 |
+| `https://git.io/emzclash` | 53 | 0 | 257 |
+| `yy1588133/proxy-pool` | 51 | 69 | 499 |
+| `FlyingDashie/Free-node-autotest` | 49 | 111 | 258 |
+| `ermaozi/get_subscribe` | 35 | 67 | 283 |
+| `chengaopan/AutoMergePublicNodes` | 35 | 0 | 205 |
 
 ## 警告
 
