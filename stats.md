@@ -1,24 +1,24 @@
 # proxysub 健康报告
 
-更新时间：2026-11-29 13:51 UTC
+更新时间：2026-11-29 21:43 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**211**（合规 126，高风险隔离 85）
-- 真实拨测通过率：**31.9%**（381/1196）
-- TCP 存活：5540 | 正式源 36 个 | 候选源 23 个
+- 最终节点：**207**（合规 108，高风险隔离 99）
+- 真实拨测通过率：**31.7%**（360/1136）
+- TCP 存活：6229 | 正式源 37 个 | 候选源 21 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 130 |
-| Hysteria2 | 33 |
-| VLESS-TLS | 27 |
-| Anytls | 14 |
-| Ss | 4 |
-| Trojan | 3 |
+| VLESS-Reality | 88 |
+| Hysteria2 | 61 |
+| VLESS-TLS | 34 |
+| Anytls | 12 |
+| Trojan | 7 |
+| Ss | 5 |
 
 ## 区域分布
 
@@ -28,8 +28,8 @@
 | 🇯🇵 日本 | 35 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇭🇰 香港 | 28 |
-| 🇰🇷 韩国 | 10 |
+| 🇭🇰 香港 | 23 |
+| 🇰🇷 韩国 | 11 |
 | 🇹🇼 台湾 | 10 |
 | 🇬🇧 英国 | 8 |
 
@@ -37,18 +37,18 @@
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `bily1258-design/beimi` | 78 | 362 | 436 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 64 | 31 | 972 |
-| `FlyingDashie/Free-node-autotest` | 62 | 102 | 249 |
-| `yafeisun/v2raynode` | 61 | 342 | 456 |
-| `Au1rxx/free-vpn-subscriptions` | 56 | 277 | 574 |
-| `yy1588133/proxy-pool` | 51 | 27 | 489 |
-| `Au1rxx/free-vpn-subscriptions` | 41 | 68 | 602 |
-| `Au1rxx/free-vpn-subscriptions` | 40 | 463 | 965 |
-| `https://git.io/emzclash` | 37 | 9 | 245 |
-| `free18/v2ray` | 29 | 0 | 251 |
+| `FlyingDashie/Free-node-autotest` | 77 | 130 | 249 |
+| `Au1rxx/free-vpn-subscriptions` | 74 | 464 | 967 |
+| `Au1rxx/free-vpn-subscriptions` | 71 | 68 | 602 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 59 | 199 | 968 |
+| `Au1rxx/free-vpn-subscriptions` | 58 | 280 | 572 |
+| `yy1588133/proxy-pool` | 58 | 2 | 487 |
+| `https://git.io/emzclash` | 42 | 0 | 245 |
+| `yafeisun/v2raynode` | 40 | 734 | 917 |
+| `chengaopan/AutoMergePublicNodes` | 38 | 0 | 207 |
+| `peasoft/NoMoreWalls` | 38 | 0 | 207 |
 
 ## 警告
 
 - 本轮无源被淘汰
-- 可疑源结构：bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/21); Au1rxx: template_cluster:fbc280a6:118.253.167.0/24(27/27),template_cluster:5482e58f:42.51.25.0/24(22/22); mfuu: template_cluster:e67f6d48:202.50.253.0/24(22/28); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(78/152)
+- 可疑源结构：Au1rxx: template_cluster:fbc280a6:118.253.167.0/24(27/27),template_cluster:5482e58f:42.51.25.0/24(22/22); mfuu: cluster_24:202.50.253.0/24,template_cluster:e67f6d48:202.50.253.0/24(25/29); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(78/152); Alirewa: template_cluster:0ba09254:151.101.130.0/24(22/22)
