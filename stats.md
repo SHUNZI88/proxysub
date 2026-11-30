@@ -1,24 +1,25 @@
 # proxysub 健康报告
 
-更新时间：2026-11-30 15:52 UTC
+更新时间：2026-11-30 21:42 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**213**（合规 143，高风险隔离 70）
-- 真实拨测通过率：**34.7%**（382/1100）
-- TCP 存活：5825 | 正式源 37 个 | 候选源 21 个
+- 最终节点：**203**（合规 115，高风险隔离 88）
+- 真实拨测通过率：**40.5%**（445/1100）
+- TCP 存活：5519 | 正式源 37 个 | 候选源 22 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 128 |
-| VLESS-TLS | 34 |
-| Hysteria2 | 23 |
-| Anytls | 13 |
-| Trojan | 12 |
-| Ss | 3 |
+| VLESS-Reality | 95 |
+| Hysteria2 | 52 |
+| VLESS-TLS | 36 |
+| Anytls | 11 |
+| Trojan | 6 |
+| Ss | 2 |
+| Tuic | 1 |
 
 ## 区域分布
 
@@ -28,26 +29,27 @@
 | 🇯🇵 日本 | 35 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇭🇰 香港 | 27 |
-| 🇹🇼 台湾 | 14 |
-| 🇰🇷 韩国 | 9 |
+| 🇭🇰 香港 | 26 |
+| 🇰🇷 韩国 | 8 |
 | 🇬🇧 英国 | 8 |
+| 🇹🇼 台湾 | 6 |
 
 ## 源贡献 Top 10（正式源）
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `Au1rxx/free-vpn-subscriptions` | 199 | 570 | 885 |
-| `Au1rxx/free-vpn-subscriptions` | 66 | 34 | 464 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 51 | 30 | 1042 |
-| `Au1rxx/free-vpn-subscriptions` | 49 | 196 | 608 |
-| `FlyingDashie/Free-node-autotest` | 36 | 108 | 242 |
-| `yy1588133/proxy-pool` | 35 | 6 | 411 |
-| `kooker/FreeSubsCheck` | 23 | 25 | 285 |
-| `ermaozi/get_subscribe` | 23 | 18 | 301 |
-| `https://git.io/emzclash` | 23 | 8 | 247 |
-| `bily1258-design/beimi` | 22 | 407 | 469 |
+| `Au1rxx/free-vpn-subscriptions` | 209 | 447 | 756 |
+| `Au1rxx/free-vpn-subscriptions` | 91 | 463 | 833 |
+| `Au1rxx/free-vpn-subscriptions` | 85 | 52 | 446 |
+| `FlyingDashie/Free-node-autotest` | 69 | 100 | 218 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 50 | 11 | 1030 |
+| `yy1588133/proxy-pool` | 38 | 58 | 407 |
+| `https://git.io/emzclash` | 29 | 1 | 244 |
+| `Leechuihui/FreeHarbor` | 28 | 60 | 109 |
+| `bily1258-design/beimi` | 26 | 407 | 465 |
+| `ermaozi/get_subscribe` | 23 | 69 | 296 |
 
 ## 警告
 
 - 本轮无源被淘汰
+- 可疑源结构：Au1rxx: template_cluster:fbc280a6:118.253.167.0/24(31/31),template_cluster:3b58884b:45.67.201.0/24(12/21),template_cluster:5482e58f:42.51.25.0/24(22/22)
