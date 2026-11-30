@@ -9,7 +9,10 @@ on:
       - 'requirements.lock'
       - 'tests/**'
       - '.coveragerc'
-      - '.github/workflows/tests.yml'
+      - '.github/workflows/**'
+      # 不加 anti_crawl.json：daily-update 每轮都会提交它，加了等于每天
+      # 白跑 4 次全量测试（review 2026-11-30 的明确结论）。
+      # CI 链路健康由本机 ci_handoff_keepalive 看护，不由 tests.yml 看护。
   pull_request:
   workflow_dispatch:
 
@@ -54,9 +57,18 @@ jobs:
       - name: Dependency audit (pip-audit)
         # 安全评估 F2：依赖漏洞扫描，阻断含已知 CVE 的传递依赖合入。
         # pip-audit 的 advisory 源为 PyPA OSV 数据库（联网查询）。
+        # 2026-11-30：改为审**当前安装的环境**而不是 requirements.txt——
+        # 实际安装走 requirements.lock（哈希锁定），pip-audit -r requirements.txt
+        # 会在临时环境里重新解析出另一组版本，审的从来不是装进来的东西。
+        # 也不审 lock 本身：lock 里缺 win32 的 colorama==（--require-hashes 模式
+        # 要求全部 ==），pip-audit -r lock 本地实测 internal pip failure；
+        # 审环境无解析面，代价是把审计工具自身依赖也算进来（版本在 requirements
+        # 里已锁定，波动小）。本地基线：pip 26.1.2 有 PYSEC-2026-3721（fix 26.2），
+        # CI 装的是锁内版本——若 CI 因 pip CVE 红，升级 requirements.lock 的 pip
+        # 行或在下一步 ignore 指定 PYSEC-2026-3721，不要直接降级门禁。
         run: |
           pip install pip-audit
-          pip-audit -r requirements.txt
+          python -m pip_audit --skip-editable --progress-spinner off
 
       - name: Run unit tests with coverage gate
         # P1-1d：覆盖率门禁 ≥80%（阈值与 omit 范围见 .coveragerc）。

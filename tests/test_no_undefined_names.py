@@ -32,6 +32,32 @@ CHECKED_MODULES = [
     "anti_crawl.py",
     "safe_io.py",
     "honeypot.py",
+    # 2026-11-30：同样的拆分漏 import 若发生在 config / 发布脚本上，此前
+    # 门禁毫无反应（2026-10-13 事故同型）。只列 main 上真实跟踪的文件——
+    # 把未跟踪的诊断脚本写进清单会让 CI 以「不存在」失败；删/改脚本名时
+    # 必须同步本清单。
+    "config.py",
+    "evolution.py",
+    "handoff.py",
+    "net_safety.py",
+    "scripts/cn_probe.py",
+    "scripts/gh_compat.py",
+    "scripts/local_round.py",
+    "scripts/pool_build.py",
+    "scripts/round_guard.py",
+    "scripts/verification_fresh.py",
+    "scripts/dashboard.py",
+    "scripts/doctor.py",
+    "scripts/cron_watchdog.py",
+    "scripts/source_trial.py",
+    "scripts/build_user_pool.py",
+    "scripts/xlock.py",
+    "scripts/check_protocol_weights.py",
+    "scripts/diag_client_now.py",
+    "scripts/diag_parse.py",
+    "scripts/flclash_verify.py",
+    "scripts/user_alive_check.py",
+    "scripts/wake_trigger.py",
 ]
 
 

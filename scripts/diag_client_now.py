@@ -23,6 +23,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 import yaml
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import common  # noqa: E402
+
 MIHOMO = r"C:\Users\shunz\AppData\Local\proxysub\mihomo.exe"
 DEFAULT_URL = "https://api.twitter.com/robots.txt"
 PROXY_PORT = 17890
@@ -123,6 +126,25 @@ def main():
         else:
             seen[n] = 0
         uniq.append(p)
+    names = [str(p["name"]) for p in uniq]
+
+    # 静态闸门预过滤（2026-11-23）：只要有 1 个非法节点（如 ss 的 rc4-md5
+    # cipher），mihomo 会整体拒绝启动，整个复测直接失败——表现为
+    # RuntimeError("mihomo 启动失败")，极易误判成"节点全不通"。
+    # 主链路 cn_probe 早有「配置预检」，本诊断工具此前漏了这一步。
+    drop = 0
+    kept = []
+    for p in uniq:
+        try:
+            if common.protocol_gate_reason(p):
+                drop += 1
+                continue
+        except Exception:
+            pass
+        kept.append(p)
+    if drop:
+        print(f"静态闸门剔除 {drop} 个非法节点（不计入分母）")
+    uniq = kept
     names = [str(p["name"]) for p in uniq]
 
     print(f"节点数: {len(uniq)}  端点: {url}  轮次: {rounds}  并发: {conc}")

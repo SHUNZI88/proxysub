@@ -1815,6 +1815,95 @@ def test_serial_recheck_default_uses_single_attempt_probe(monkeypatch):
     assert calls["n"] == 3
 
 
+# ------------------------------- 串行前端点预去重 + 分片（2026-11-30）
+def _ep_node(name, server, port):
+    return {"probe_name": name, "proxy": {"server": server, "port": port}}
+
+
+def test_dedupe_delay_passed_keeps_lowest_latency_alias():
+    """同一 server:port 的 53 个别名曾各做 3 次串行采样（≈410s/轮）。"""
+    nodes = [_ep_node("a1", "1.2.3.4", 443),
+             _ep_node("a2", "1.2.3.4", 443),
+             _ep_node("b", "5.6.7.8", 8080)]
+    results = {"a1": {"latency_ms": 900}, "a2": {"latency_ms": 300},
+               "b": {"latency_ms": 500}}
+    out, dropped = cn_probe.dedupe_delay_passed(nodes, results)
+    assert dropped == 1
+    assert [n["probe_name"] for n in out] == ["a2", "b"]
+    assert results["a1"]["deduped_alias"] is True
+
+
+def test_dedupe_delay_passed_keeps_distinct_endpoints():
+    nodes = [_ep_node("a", "1.2.3.4", 443),
+             _ep_node("b", "1.2.3.4", 8443),
+             _ep_node("c", "5.6.7.8", 443)]
+    results = {n["probe_name"]: {"latency_ms": 100} for n in nodes}
+    out, dropped = cn_probe.dedupe_delay_passed(nodes, results)
+    assert dropped == 0 and len(out) == 3
+    assert not any(r.get("deduped_alias") for r in results.values())
+
+
+def test_dedupe_delay_passed_missing_latency_keeps_first():
+    """RTT 缺失时按先出现者保留，结果必须确定（不能靠 dict 顺序碰运气）。"""
+    nodes = [_ep_node("a1", "1.2.3.4", 443),
+             _ep_node("a2", "1.2.3.4", 443)]
+    results = {"a1": {}, "a2": {"latency_ms": 200}}
+    out, dropped = cn_probe.dedupe_delay_passed(nodes, results)
+    assert dropped == 1 and [n["probe_name"] for n in out] == ["a2"]
+    results = {"a1": {}, "a2": {}}
+    out, dropped = cn_probe.dedupe_delay_passed(nodes, results)
+    assert [n["probe_name"] for n in out] == ["a1"]
+
+
+def test_serial_recheck_multi_uses_each_group_port():
+    """分片版：每片用自己的 mihomo API 端口，组内仍按 3 采样取中位。"""
+    seen = []
+
+    def fn(port, name):
+        seen.append((port, name))
+        return {"ok": True, "latency_ms": 100 if port == 100 else 200}
+
+    nodes = [{"probe_name": x} for x in "abcd"]
+    results = {x: {"ok": True, "latency_ms": 999} for x in "abcd"}
+    r = cn_probe.serial_latency_recheck_multi(
+        [(100, nodes[:2]), (200, nodes[2:])], results,
+        samples=3, min_pass=2, delay_fn=fn)
+    assert r["checked"] == 4 and r["unstable"] == []
+    assert results["a"]["latency_ms"] == 100
+    assert results["c"]["latency_ms"] == 200
+    assert sorted({p for p, _ in seen}) == [100, 200]
+
+
+def test_pending_asset_stamp_reads_both_shapes():
+    assets = [{"name": "pending_probe.json", "updatedAt": "A"},
+              {"name": "x", "updated_at": "B"}]
+    assert cn_probe.pending_asset_stamp(assets, "pending_probe.json") == "A"
+    assert cn_probe.pending_asset_stamp(assets, "x") == "B"
+    assert cn_probe.pending_asset_stamp([], "pending_probe.json") is None
+
+
+def test_pending_unchanged_requires_same_round_and_stamp():
+    seen = {"round": "R1", "updated_at": "2026-11-30T13:00:00Z"}
+    assert cn_probe.pending_unchanged(seen, "R1", "2026-11-30T13:00:00Z") is True
+    assert cn_probe.pending_unchanged(seen, "R2", "2026-11-30T13:00:00Z") is False
+    assert cn_probe.pending_unchanged(seen, "R1", "2026-11-30T14:00:00Z") is False
+    assert cn_probe.pending_unchanged(None, "R1", "x") is False
+    assert cn_probe.pending_unchanged(seen, None, "x") is False
+    assert cn_probe.pending_unchanged(seen, "R1", None) is False
+
+
+def test_main_does_not_shadow_round_stamp_with_doc_stamp():
+    """回归（2026-11-30 23:00 轮事故）：main() 里交接文档时间戳绝不能再赋给
+    `stamp`——那是 3986 行的轮次起点 datetime，报告段 stamp.strftime 会直接
+    AttributeError，把整轮实测作废。静态扫描 main() 源码锁定这一点。"""
+    import inspect
+    src = inspect.getsource(cn_probe.main)
+    assert "\n    stamp = pending_asset_stamp(" not in src
+    assert "doc_stamp = pending_asset_stamp(" in src
+    # 报告段消费的必须是 datetime 的 strftime
+    assert '"generated_at": stamp.strftime' in src
+
+
 # ------------------------------------- 真实站点可用性闸门（任务#131）
 def test_usability_verdict_counts_any_http_status():
     """403/429 也算通：那说明 TLS 与 HTTP 都走通了，只是被目标站策略拒绝；
@@ -2382,6 +2471,35 @@ def test_load_ci_pool_self_heals_stale_pool(monkeypatch, tmp_path):
     assert seen.get("wf") == "pool-refresh.yml"
 
 
+def test_dispatch_pool_refresh_respects_cooldown(monkeypatch, tmp_path):
+    """池子缺失/失败路径也要触发重建，但同一轮不能重复触发（2026-11-30）。"""
+    calls = []
+    monkeypatch.setattr(cn_probe.gh_compat, "dispatch_workflow",
+                        lambda wf, ref="main": (calls.append(wf), (True, "ok"))[1])
+    monkeypatch.setattr(cn_probe.config, "POOL_DISPATCH_COOLDOWN_S", 1800)
+    assert cn_probe.dispatch_pool_refresh(str(tmp_path), "测试") is True
+    assert cn_probe.dispatch_pool_refresh(str(tmp_path), "测试") is None
+    assert calls == ["pool-refresh.yml"]
+    monkeypatch.setattr(cn_probe.config, "POOL_DISPATCH_COOLDOWN_S", 0)
+    assert cn_probe.dispatch_pool_refresh(str(tmp_path), "测试") is True
+
+
+def test_load_ci_pool_unknown_age_is_unusable(monkeypatch, tmp_path):
+    """龄期未知 ≠ 新鲜：按不可用处理并触发重建（2026-11-30）。"""
+    src = _pool_gz(tmp_path, [{"proxy": {"name": "x", "type": "ss",
+                                         "server": "1.2.3.4", "port": 8388,
+                                         "cipher": "aes-256-gcm",
+                                         "password": "abc"}}], None)
+    monkeypatch.setattr(cn_probe, "gh_download",
+                        lambda tag, name, dest, retries=1: (shutil.copyfile(src, dest), True)[1])
+    called = []
+    monkeypatch.setattr(cn_probe.gh_compat, "dispatch_workflow",
+                        lambda wf, ref="main": (called.append(wf), (True, "ok"))[1])
+    monkeypatch.setattr(cn_probe.config, "POOL_DISPATCH_COOLDOWN_S", 0)
+    assert cn_probe.load_ci_pool(str(tmp_path), "pool") == []
+    assert called == ["pool-refresh.yml"]
+
+
 def test_load_ci_pool_does_not_trigger_when_fresh(monkeypatch, tmp_path):
     now = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
     src = _pool_gz(tmp_path, [{"proxy": {"name": "x", "type": "ss",
@@ -2413,6 +2531,80 @@ def test_provider_key_ignores_name_and_server():
     assert cn_probe.provider_key(a["proxy"]) == cn_probe.provider_key(c["proxy"])
     other = _prov("另一家", "202.50.253.18", pw="differentpw")
     assert cn_probe.provider_key(a["proxy"]) != cn_probe.provider_key(other["proxy"])
+
+
+def test_node_block_reason_region_and_provider(monkeypatch):
+    """2026-11-30：改名节点靠 provider_key 兜底，不再只看名字地区。"""
+    region = _prov("🇮🇹 意大利 ITA #1", "198.51.100.7")["proxy"]
+    assert cn_probe.node_block_reason(region) == "region"
+    plain = _prov("德国 01", "198.51.100.8", pw="otherpw")["proxy"]
+    assert cn_probe.node_block_reason(plain) == ""
+    monkeypatch.setattr(cn_probe.config, "BLOCK_PROVIDER_KEYS",
+                        (cn_probe.provider_key(plain),))
+    assert cn_probe.node_block_reason(plain) == "provider"
+
+
+def test_node_block_reason_of_prefers_node_name():
+    """发布侧以测试名判地区；代理里残留的旧名不能决定去留。"""
+    node = _prov("🇮🇹 意大利 ITA #1", "198.51.100.9")
+    node["proxy"] = dict(node["proxy"], name="德国 01")
+    assert cn_probe.node_block_reason_of(node) == "region"
+
+
+def test_default_policy_blocks_known_italy_provider():
+    """锁住 2026-11-30 决策：保留全国段 + 该机房凭据指纹。"""
+    assert "意大利" in config.BLOCK_REGIONS
+    assert "459e1353bc6e6063" in config.BLOCK_PROVIDER_KEYS
+
+
+def test_apply_physical_cap_caps_provider_and_c24():
+    """物理上限独立于 LEGACY_STRICT_GATES：同凭据/同 /24 都只留 4 个。"""
+    same_provider = [_prov(f"德国 {i}", f"198.51.100.{i}") for i in range(5)]
+    kept, dropped = cn_probe.apply_physical_cap(
+        same_provider, per_provider=4, per_c24=99)
+    assert len(kept) == 4 and len(dropped) == 1
+    same_c24 = [_prov(f"荷兰 {i}", f"203.0.113.{i}", pw=f"pw{i}")
+                for i in range(5)]
+    kept, dropped = cn_probe.apply_physical_cap(
+        same_c24, per_provider=99, per_c24=4)
+    assert len(kept) == 4 and len(dropped) == 1
+
+
+def test_policy_canary_stats_counts_by_reason():
+    """canary 统计按屏蔽原因归类；全部干净时返回空 dict（=命中 0）。"""
+    nodes = [
+        {"name": "🇮🇹 意大利 ITA #1",
+         "proxy": {"name": "x", "server": "198.51.100.9", "port": 1, "type": "ss"}},
+        {"name": "德国 DE-1",
+         "proxy": {"name": "y", "server": "198.51.100.10", "port": 1, "type": "ss"}},
+    ]
+    stats = cn_probe.policy_canary_stats(nodes)
+    assert stats == {"region": 1}
+    assert cn_probe.policy_canary_stats(nodes[1:]) == {}
+
+
+def test_policy_canary_zero_hits_warns(monkeypatch):
+    """命中归零时必须打警告——凭据轮换会让 provider 规则静默失效。"""
+    seen = []
+    monkeypatch.setattr(cn_probe, "log", lambda m: seen.append(m))
+    cn_probe.log_policy_canary({"region": 2}, "候选集")
+    assert any("候选集" in m and "2" in m for m in seen)
+    cn_probe.log_policy_canary({}, "候选集")
+    assert any("命中 0 个" in m and "失效" in m for m in seen)
+
+
+def test_load_slow_carryover_skips_blocked_nodes(tmp_path):
+    """第二资产里的意大利节点不再每轮回炉空转（2026-11-30 实测 7 个/轮）。"""
+    path = tmp_path / "p_20261130T1301Z_d.yaml"
+    cfg = {"proxies": [
+        {"name": "🇮🇹 意大利 ITA #1", "type": "ss", "server": "198.51.100.10",
+         "port": 19999, "cipher": "aes-256-gcm", "password": "pw"},
+        {"name": "德国 01", "type": "ss", "server": "198.51.100.11",
+         "port": 8388, "cipher": "aes-256-gcm", "password": "pw2"},
+    ]}
+    path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    got = cn_probe.load_slow_carryover(str(tmp_path), set())
+    assert [n["name"] for n in got] == ["德国 01"]
 
 
 def test_provider_cap_caps_carryover_same_credential_different_ips():

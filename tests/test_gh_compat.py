@@ -146,7 +146,8 @@ def test_upload_asset_stages_before_replacing_live(tmp_path, monkeypatch):
     monkeypatch.setattr(gc, "_upload_once",
                         lambda tag, path, name, timeout: (order.append(name), (True, ""))[1])
     monkeypatch.setattr(gc, "_asset_size", lambda tag, name: 7)
-    monkeypatch.setattr(gc, "_delete_asset", lambda tag, name: True)
+    monkeypatch.setattr(gc, "_asset_sha256", lambda tag, name: "")
+    monkeypatch.setattr(gc, "_delete_asset", lambda tag, name: (True, ""))
     ok, err = gc.upload_asset("sub", str(f))
     assert ok is True, err
     assert order == ["a.yaml.staging", "a.yaml"]      # 顺序即契约
@@ -178,6 +179,65 @@ def test_upload_asset_rejects_empty_or_missing_file(tmp_path, monkeypatch):
     empty.write_text("", encoding="utf-8")
     ok, err = gc.upload_asset("sub", str(empty))
     assert ok is False and "空" in err
+
+
+def test_upload_asset_unreadable_remote_size_is_failure(tmp_path, monkeypatch):
+    """读不到远端大小 ≠ 校验通过（2026-11-30）。
+
+    旧代码把 None 放行，列表接口故障时会「假定暂存成功」，随后删除正式名；
+    现在必须判失败，绝不在未验证的情况下触碰现网资产。
+    """
+    f = tmp_path / "a.yaml"
+    f.write_text("payload", encoding="utf-8")
+    deleted: list[str] = []
+    monkeypatch.setattr(gc, "_upload_once", lambda *a, **k: (True, ""))
+    monkeypatch.setattr(gc, "_asset_size", lambda tag, name: None)
+    monkeypatch.setattr(gc, "_delete_asset",
+                        lambda tag, name: (deleted.append(name), ""))
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+    ok, err = gc.upload_asset_safe("sub", str(f), "a.yaml")
+    assert ok is False and "无法确认" in err
+    assert "a.yaml" not in deleted          # 正式名一次都不能碰
+
+
+def test_upload_asset_final_unreadable_is_failure(tmp_path, monkeypatch):
+    """暂存可读、正式名读不到：也不能算成功（旧代码 got is None 即放行）。"""
+    f = tmp_path / "a.yaml"
+    f.write_text("payload", encoding="utf-8")
+    monkeypatch.setattr(gc, "_upload_once", lambda *a, **k: (True, ""))
+    monkeypatch.setattr(gc, "_asset_size",
+                        lambda tag, name: 7 if name.endswith(".staging") else None)
+    monkeypatch.setattr(gc, "_asset_sha256", lambda tag, name: "")
+    monkeypatch.setattr(gc, "_delete_asset", lambda tag, name: (True, ""))
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+    ok, err = gc.upload_asset_safe("sub", str(f), "a.yaml")
+    assert ok is False and "无法确认" in err
+
+
+def test_upload_asset_verifies_digest_when_available(tmp_path, monkeypatch):
+    """同尺寸不同内容只有 digest 能发现（GitHub 资产 JSON 自带 digest）。"""
+    f = tmp_path / "a.yaml"
+    f.write_text("payload", encoding="utf-8")
+    monkeypatch.setattr(gc, "_upload_once", lambda *a, **k: (True, ""))
+    monkeypatch.setattr(gc, "_asset_size", lambda tag, name: 7)
+    monkeypatch.setattr(gc, "_asset_sha256", lambda tag, name: "deadbeef" * 8)
+    monkeypatch.setattr(gc, "_delete_asset", lambda tag, name: (True, ""))
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+    ok, err = gc.upload_asset_safe("sub", str(f), "a.yaml")
+    assert ok is False and "摘要" in err
+
+
+def test_upload_asset_accepts_matching_digest(tmp_path, monkeypatch):
+    f = tmp_path / "a.yaml"
+    f.write_text("payload", encoding="utf-8")
+    monkeypatch.setattr(gc, "_upload_once", lambda *a, **k: (True, ""))
+    monkeypatch.setattr(gc, "_asset_size", lambda tag, name: 7)
+    monkeypatch.setattr(gc, "_asset_sha256",
+                        lambda tag, name: gc._file_sha256(str(f)))
+    monkeypatch.setattr(gc, "_delete_asset", lambda tag, name: (True, ""))
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+    ok, err = gc.upload_asset_safe("sub", str(f), "a.yaml")
+    assert ok is True, err
 
 
 def test_upload_rest_http_error_is_reported(tmp_path, monkeypatch):
@@ -370,27 +430,6 @@ def test_alive_proxy_is_used(monkeypatch):
     assert gc.effective_proxy() == "http://127.0.0.1:65002"
 
 
-def test_dead_proxy_falls_back_to_direct(monkeypatch):
-    """代理连不通必须自动直连（任务#134）。
-
-    实证：用户级变量 PROXYSUB_GH_PROXY 指向的本地代理退出后，`gh auth status`
-    把网络错误报成「The token in keyring is invalid」——订阅因此停更 10 小时，
-    而 token 一直是好的。判据必须落在「端口能不能连」上，不能信 gh 的措辞。
-    """
-    monkeypatch.setenv(gc.PROXY_ENV, "http://127.0.0.1:65001")
-    monkeypatch.setattr(gc, "_proxy_reachable", lambda p, timeout=0.6: False)
-    assert gc.gh_proxy() == "http://127.0.0.1:65001"      # 配置原样保留
-    assert gc.effective_proxy() == ""                      # 但不生效
-    env = gc._gh_env()
-    assert "HTTPS_PROXY" not in env or env["HTTPS_PROXY"] != "http://127.0.0.1:65001"
-
-
-def test_alive_proxy_is_used(monkeypatch):
-    monkeypatch.setenv(gc.PROXY_ENV, "http://127.0.0.1:65002")
-    monkeypatch.setattr(gc, "_proxy_reachable", lambda p, timeout=0.6: True)
-    assert gc.effective_proxy() == "http://127.0.0.1:65002"
-
-
 def test_asset_size_settled_polls_until_match(monkeypatch):
     """上传刚完成时 assets 列表可能是旧快照，必须轮询到期望值（任务#138）。
 
@@ -409,6 +448,140 @@ def test_asset_size_settled_returns_last_reading_on_persistent_mismatch(monkeypa
     assert gc._asset_size_settled("sub", "a.yaml", 7) == 4553
 
 
+# ------------------------------------------------ 删除 staging 必须真的删掉（2026-11-30）
+def _fake_gh_delete(seen: list, state: dict, rc: int = 0):
+    class R:
+        returncode = 0
+        stdout = ""
+        stderr = ""
+
+    def fake_run(argv, **kw):
+        joined = " ".join(argv)
+        if "DELETE" in argv:
+            seen.append(argv)
+            R.returncode = rc
+            R.stderr = "" if rc == 0 else "HTTP 500: Server Error"
+            if rc == 0:
+                state["present"] = False
+        elif "releases/assets/" in joined and not state["present"]:
+            # 删除后的直读确认：真实 GitHub 返回 404
+            R.returncode = 1
+            R.stderr = "HTTP 404: Not Found"
+        else:
+            R.returncode = 0
+            R.stderr = ""
+        return R()
+
+    return fake_run
+
+
+def test_delete_asset_uses_numeric_id_from_api_url(monkeypatch):
+    """gh 的 asset `id` 是 GraphQL node id，REST 删除必须换成 apiUrl 的数字 id。
+
+    2026-11-30 实测：sub release 的 9 个 `.staging`（占资产体积 48%）从未被
+    删掉。旧代码拼 `/releases/assets/RA_kwDO...` 必然 404，而「列表里没找到」
+    又被当成「已删除」，于是每轮上传都静默遗留一份。
+    """
+    state = {"present": True}
+    seen: list[list[str]] = []
+
+    def fake_assets(tag):
+        if not state["present"]:
+            return []
+        return [{"name": "a.yaml.staging", "size": 7,
+                 "id": "RA_kwDOVCIvlM4wSxig",
+                 "apiUrl": "https://api.github.com/repos/o/r/releases/assets/810227872"}]
+
+    monkeypatch.setattr(gc, "has_gh", lambda: True)
+    monkeypatch.setattr(gc, "gh_bin", lambda: "gh")
+    monkeypatch.setattr(gc, "_gh_env", lambda: {})
+    monkeypatch.setattr(gc, "repo", lambda: "o/r")
+    monkeypatch.setattr(gc, "release_assets", fake_assets)
+    monkeypatch.setattr(gc.subprocess, "run", _fake_gh_delete(seen, state))
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+
+    assert gc._delete_asset("sub", "a.yaml.staging") == (True, "")
+    assert seen, "必须真的发出 DELETE"
+    cmd = " ".join(seen[0])
+    assert "releases/assets/810227872" in cmd
+    assert "RA_kwDO" not in cmd, "GraphQL node id 不能拼进 REST 路径"
+
+
+def test_delete_asset_resolves_numeric_id_via_rest_listing(monkeypatch):
+    """列表项没有 apiUrl 时，从 REST 资产列表取数字 id（REST 一定带数字 id）。"""
+    state = {"present": True}
+    seen: list[list[str]] = []
+
+    def fake_assets(tag):
+        if not state["present"]:
+            return []
+        return [{"name": "x.staging", "size": 7, "id": "RA_kwDOabc"}]
+
+    monkeypatch.setattr(gc, "release_assets", fake_assets)
+    monkeypatch.setattr(gc, "_release_id", lambda tag, timeout=60: 42)
+    monkeypatch.setattr(gc, "_json", lambda url, timeout=60: [
+        {"name": "x.staging", "id": 123, "size": 7}])
+    monkeypatch.setattr(gc, "has_gh", lambda: True)
+    monkeypatch.setattr(gc, "gh_bin", lambda: "gh")
+    monkeypatch.setattr(gc, "_gh_env", lambda: {})
+    monkeypatch.setattr(gc, "repo", lambda: "o/r")
+    monkeypatch.setattr(gc.subprocess, "run", _fake_gh_delete(seen, state))
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+
+    assert gc._delete_asset("sub", "x.staging") == (True, "")
+    assert "releases/assets/123" in " ".join(seen[0])
+
+
+def test_delete_asset_absent_is_success(monkeypatch):
+    """REST 复核确认资产确实不存在 → 成功（不能仅凭 gh 列表为空）。"""
+    monkeypatch.setattr(gc, "release_assets", lambda tag: [])
+    monkeypatch.setattr(gc, "_rest_assets", lambda tag: [])
+
+    def boom(*a, **k):
+        raise AssertionError("资产不存在时不该调用删除接口")
+
+    monkeypatch.setattr(gc.subprocess, "run", boom)
+    assert gc._delete_asset("sub", "nope.staging") == (True, "")
+
+
+def test_delete_asset_absent_unverifiable_is_failure(monkeypatch):
+    """列表读不到时不能把「没找到」当「已删除」（2026-11-30）。"""
+    monkeypatch.setattr(gc, "release_assets", lambda tag: [])
+    monkeypatch.setattr(gc, "_rest_assets", lambda tag: None)
+    assert gc._delete_asset("sub", "nope.staging")[0] is False
+
+
+def test_asset_numeric_id_rejects_nonpositive_and_garbage():
+    assert gc._asset_numeric_id({"apiUrl": "https://api.github.com/x/assets/0"}) is None
+    assert gc._asset_numeric_id({"apiUrl": "https://api.github.com/x/assets/abc",
+                                 "id": "RA_kwDOabc"}) is None
+    assert gc._asset_numeric_id({"id": True}) is None
+    assert gc._asset_numeric_id({"id": 0}) is None
+    assert gc._asset_numeric_id({"id": 123}) == 123
+    assert gc._asset_numeric_id(
+        {"apiUrl": "https://api.github.com/x/assets/456"}) == 456
+
+
+def test_delete_asset_reports_failure_when_still_listed(monkeypatch):
+    """删除接口返回 0 但资产仍在列表里时，必须返回 False（不能假报成功）。"""
+    asset = {"name": "x.staging", "size": 7,
+             "apiUrl": "https://api.github.com/repos/o/r/releases/assets/9"}
+    monkeypatch.setattr(gc, "release_assets", lambda tag: [asset])
+    monkeypatch.setattr(gc, "has_gh", lambda: True)
+    monkeypatch.setattr(gc, "gh_bin", lambda: "gh")
+    monkeypatch.setattr(gc, "_gh_env", lambda: {})
+    monkeypatch.setattr(gc, "repo", lambda: "o/r")
+
+    class R:
+        returncode = 0
+        stdout = ""
+        stderr = ""
+
+    monkeypatch.setattr(gc.subprocess, "run", lambda *a, **k: R())
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+    assert gc._delete_asset("sub", "x.staging")[0] is False
+
+
 def test_download_asset_records_each_channel_error(monkeypatch, tmp_path):
     """三条通道全失败时，必须把**每条通道各自的**原因收集进 errs。
 
@@ -416,8 +589,6 @@ def test_download_asset_records_each_channel_error(monkeypatch, tmp_path):
     无法判断是资产不存在、还是 gh 的 git 上下文问题、还是 objects 被 RST——
     三者解法完全不同，报不出原因的失败等于没报。
     """
-    import subprocess as sp
-
     class R:
         def __init__(self, rc=1, out="", err=""):
             self.returncode, self.stdout, self.stderr = rc, out, err
@@ -539,6 +710,37 @@ def test_curl_download_rejects_partial_file(monkeypatch, tmp_path):
     assert gc._curl_download("https://example.invalid/x.gz", dest) is False
 
 
+def test_dispatch_error_classification():
+    """连接层/5xx/429 才重试；权限与参数类拒绝重试无意义（2026-11-30）。"""
+    assert gc.dispatch_error_is_retryable("HTTP 403: Resource not accessible") is False
+    assert gc.dispatch_error_is_retryable("HTTP 422: no workflow_dispatch") is False
+    assert gc.dispatch_error_is_retryable("HTTP 401: Bad credentials") is False
+    assert gc.dispatch_error_is_retryable(
+        'Post "https://api.github.com/graphql": unexpected EOF') is True
+    assert gc.dispatch_error_is_retryable("HTTP 502: Bad Gateway") is True
+    assert gc.dispatch_error_is_retryable("TimeoutExpired") is True
+    assert gc.dispatch_error_is_retryable("") is True
+
+
+def test_dispatch_workflow_stops_immediately_on_fatal(monkeypatch):
+    calls = []
+
+    class R:
+        returncode = 1
+        stdout = ""
+        stderr = "HTTP 403: Resource not accessible by integration"
+
+    monkeypatch.setattr(gc, "token", lambda: "x" * 40)
+    monkeypatch.setattr(gc, "has_gh", lambda: True)
+    monkeypatch.setattr(gc, "gh_bin", lambda: "gh")
+    monkeypatch.setattr(gc, "_gh_env", lambda: {})
+    monkeypatch.setattr(gc.subprocess, "run",
+                        lambda *a, **k: (calls.append(1), R())[1])
+    monkeypatch.setattr(gc.time, "sleep", lambda s: None)
+    ok, why = gc.dispatch_workflow("pool-refresh.yml", attempts=3)
+    assert ok is False and len(calls) == 1 and "403" in why
+
+
 def test_dispatch_workflow_requires_token(monkeypatch):
     """没有 token 时不许空转调用 gh——直接给出可读原因。"""
     monkeypatch.setattr(gc, "token", lambda: "")
@@ -558,8 +760,58 @@ def test_dispatch_workflow_reports_failure_without_raising(monkeypatch):
         stderr = "HTTP 422: Workflow does not have 'workflow_dispatch' trigger"
 
     monkeypatch.setattr(gc.subprocess, "run", lambda *a, **k: R())
-    ok, why = gc.dispatch_workflow("pool-refresh.yml")
+    ok, why = gc.dispatch_workflow("pool-refresh.yml", attempts=1)
     assert ok is False and "workflow_dispatch" in why
+
+
+def test_dispatch_workflow_retries_transient_failure(monkeypatch):
+    """连接层瞬时失败（unexpected EOF）必须短退避重试，而不是等下一小时。
+
+    2026-11-30 19:00 / 22:00 两次实录：`Post .../dispatches: unexpected EOF`
+    单次失败就把池子龄期拖到 2h；重试一次即可恢复。
+    """
+    calls = []
+
+    class R:
+        def __init__(self, rc, err=""):
+            self.returncode = rc
+            self.stdout = ""
+            self.stderr = err
+
+    def fake_run(*a, **k):
+        calls.append(a)
+        return R(1, "unexpected EOF") if len(calls) < 3 else R(0)
+
+    monkeypatch.setattr(gc, "token", lambda: "x" * 40)
+    monkeypatch.setattr(gc, "has_gh", lambda: True)
+    monkeypatch.setattr(gc, "gh_bin", lambda: "gh")
+    monkeypatch.setattr(gc, "_gh_env", lambda: {})
+    monkeypatch.setattr(gc.subprocess, "run", fake_run)
+    ok, why = gc.dispatch_workflow("pool-refresh.yml", attempts=3, backoff=0)
+    assert ok is True and why == "已触发"
+    assert len(calls) == 3
+
+
+def test_dispatch_workflow_reports_last_error_after_all_attempts(monkeypatch):
+    calls = []
+
+    class R:
+        returncode = 1
+        stdout = ""
+        stderr = "unexpected EOF"
+
+    def fake_run(*a, **k):
+        calls.append(a)
+        return R()
+
+    monkeypatch.setattr(gc, "token", lambda: "x" * 40)
+    monkeypatch.setattr(gc, "has_gh", lambda: True)
+    monkeypatch.setattr(gc, "gh_bin", lambda: "gh")
+    monkeypatch.setattr(gc, "_gh_env", lambda: {})
+    monkeypatch.setattr(gc.subprocess, "run", fake_run)
+    ok, why = gc.dispatch_workflow("pool-refresh.yml", attempts=3, backoff=0)
+    assert ok is False and "unexpected EOF" in why
+    assert len(calls) == 3
 
 
 def test_upload_once_gh_argv_has_explicit_repo(monkeypatch, tmp_path):

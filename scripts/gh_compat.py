@@ -25,8 +25,10 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import os
+import re
 import socket
 import time
 import shutil
@@ -402,7 +404,29 @@ def auth_ok() -> tuple[bool, str]:
 
 
 # ------------------------------------------------------------------ 读
-def dispatch_workflow(workflow: str, ref: str = "main", timeout: int = 25) -> tuple[bool, str]:
+# 触发失败的分类（2026-11-30）：权限/参数类错误重试 3 次只是白等 75s，
+# 连接层错误（unexpected EOF / RST / 5xx / 429 / 超时）才值得退避重试。
+_FATAL_DISPATCH_MARKERS = ("http 401", "http 403", "http 404", "http 422",
+                           "bad credentials", "must have admin",
+                           "resource not accessible", "validation failed",
+                           "not found", "disabled")
+_TRANSIENT_DISPATCH_MARKERS = ("unexpected eof", "connection reset",
+                               "connection refused", "timed out", "timeout",
+                               "tls handshake", "broken pipe", "http 5",
+                               "502", "503", "504", "429",
+                               "temporarily unavailable", "eof")
+
+
+def dispatch_error_is_retryable(msg: str) -> bool:
+    """dispatch 失败原因是否值得再试。未知错误保留重试（宁多试不静默放弃）。"""
+    low = str(msg or "").lower()
+    if any(m in low for m in _FATAL_DISPATCH_MARKERS):
+        return False
+    return True
+
+
+def dispatch_workflow(workflow: str, ref: str = "main", timeout: int = 25,
+                      attempts: int = 3, backoff: float = 2.0) -> tuple[bool, str]:
     """触发一次 workflow_dispatch（用于补跑 CI 的计划任务）。不抛异常。
 
     背景（2026-11-20）：`pool-refresh.yml` 的 `schedule: 8,28,48 * * * *` 在本
@@ -410,21 +434,35 @@ def dispatch_workflow(workflow: str, ref: str = "main", timeout: int = 25) -> tu
     连原有的定时工作流也一样。GitHub 的计划任务在高频 cron 下会被大量丢弃，
     把「池子新鲜度」全押在它身上，等于把架构建在不会响的闹钟上。
     所以本机侧自愈：池子龄期超阈值时自己拍一下 dispatch，下一轮就有新池子。
+
+    重试（2026-11-30）：本机日志实测 `unexpected EOF`
+    （Post .../dispatches: unexpected EOF）在 19:00、22:00 连续出现两次——
+    家宽到 api.github.com 的连接会瞬时被重置，单次失败就把池子龄期拖到 2h。
+    dispatch 是幂等的（workflow 侧 concurrency cancel-in-progress），短退避
+    重试不会产生重复副作用。**只重试连接层/5xx/429**：401/403/404/422 这类
+    业务拒绝重试三次只是把 25s 超时乘以三（最坏 81s）后得到同一个结论。
     """
     if not token():
         return False, "无 token，无法触发"
     if not has_gh():
         return False, "gh 不可用"
-    try:
-        r = subprocess.run([gh_bin(), "workflow", "run", workflow, "--ref", ref, "-R", repo()],  # 2026-11-24：缺 -R 导致 unable to find git
-                           capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", timeout=timeout, env=_gh_env())
-        if r.returncode == 0:
-            return True, "已触发"
-        tail = ((r.stderr or r.stdout) or "").strip().splitlines()
-        return False, (tail[-1][:160] if tail else f"rc={r.returncode}")
-    except (subprocess.SubprocessError, OSError) as e:
-        return False, type(e).__name__
+    last = ""
+    for i in range(max(1, int(attempts))):
+        try:
+            r = subprocess.run([gh_bin(), "workflow", "run", workflow, "--ref", ref, "-R", repo()],  # 2026-11-24：缺 -R 导致 unable to find git
+                               capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=timeout, env=_gh_env())
+            if r.returncode == 0:
+                return True, "已触发"
+            tail = ((r.stderr or r.stdout) or "").strip().splitlines()
+            last = tail[-1][:160] if tail else f"rc={r.returncode}"
+        except (subprocess.SubprocessError, OSError) as e:
+            last = type(e).__name__
+        if not dispatch_error_is_retryable(last):
+            return False, f"不可重试: {last}"
+        if i < attempts - 1:
+            time.sleep(max(0.0, float(backoff)) * (i + 1))
+    return False, last
 
 
 def release_assets(tag: str) -> list[dict]:
@@ -579,15 +617,40 @@ def _upload_once(tag: str, path: str, asset_name: str, timeout: int) -> tuple[bo
     return _upload_rest(tag, path, asset_name, timeout)
 
 
-def _asset_size(tag: str, name: str) -> int | None:
-    """现网资产大小（不存在返回 None）。只用列表接口，不做下载。"""
+def _asset_meta(tag: str, name: str) -> dict | None:
+    """现网资产元数据（不存在/列表失败返回 None）。"""
     for a in release_assets(tag) or []:
         if a.get("name") == name:
-            try:
-                return int(a.get("size") or 0)
-            except (TypeError, ValueError):
-                return 0
+            return a
     return None
+
+
+def _asset_size(tag: str, name: str) -> int | None:
+    """现网资产大小（不存在返回 None）。只用列表接口，不做下载。"""
+    a = _asset_meta(tag, name)
+    if a is None:
+        return None
+    try:
+        return int(a.get("size") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _asset_sha256(tag: str, name: str) -> str:
+    """线上资产的 sha256（元数据带 digest 时）；没有 digest 返回空串。"""
+    meta = _asset_meta(tag, name)
+    if not meta:
+        return ""
+    d = str(meta.get("digest") or "")
+    return d.split(":", 1)[1] if d.startswith("sha256:") else ""
 
 
 def _asset_size_settled(tag: str, name: str, want: int,
@@ -634,6 +697,7 @@ def upload_asset_safe(tag: str, path: str, asset_name: str, *,
         return False, f"读取失败: {e}"
     if local_size <= 0:
         return False, "本地文件为空，拒绝上传"
+    local_sha = _file_sha256(path)
 
     staging = f"{asset_name}.staging"
     # 显式删除旧的 staging（任务#138）：docstring 写了「同名先清」，但代码一直
@@ -641,11 +705,17 @@ def upload_asset_safe(tag: str, path: str, asset_name: str, *,
     # 的 staging 资产**不生效——gh 退出码 0、远端内容却是旧文件，于是
     # `_asset_size_settled` 读到旧的 15435B 并判「暂存校验不符」，四个格式资产
     # 连续两轮发不出去。删一次再传，语义就明确了。
+    # 2026-11-30：删除失败不能无声吞掉——线上曾静默积累 9 个 .staging 共
+    # 9.5MB 九天无人发现，根因就是这里与成功路径的两处 except-pass。
     try:
         if _asset_size(tag, staging) is not None:
-            _delete_asset(tag, staging)
-    except Exception:
-        pass
+            ok_del, err_del = _delete_asset(tag, staging)
+            if not ok_del:
+                print(f"[gh-compat] 警告: 预删 {staging} 失败: {err_del}（继续上传）",
+                      flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"[gh-compat] 警告: 预删 {staging} 异常: {type(e).__name__}: {e}"
+              f"（继续上传）", flush=True)
     # staging 上传本身要重试（任务#138）：实测 api.github.com 会返回
     # `Post "https://api.github.com/graphql": unexpected EOF`，与 raw 通道
     # 同源——家宽到 GitHub 的连接整体不稳。单次失败就放弃，等于整轮白跑。
@@ -661,21 +731,44 @@ def upload_asset_safe(tag: str, path: str, asset_name: str, *,
     if st_err:
         return False, f"暂存失败（现网资产未受影响）: {st_err}"
     got = _asset_size_settled(tag, staging, local_size)
-    if got is not None and got != local_size:
+    # 2026-11-30：读不到远端大小 ≠ 校验通过。旧代码把 None 放行，于是列表
+    # 接口故障时「暂存成功」是未经验证的假设，随后就敢删正式名。
+    if got is None:
+        return False, "暂存校验无法确认（远端资产列表读取失败）"
+    if got != local_size:
         return False, f"暂存校验不符（远端 {got}B ≠ 本地 {local_size}B）"
+    _sha = _asset_sha256(tag, staging)
+    if _sha and _sha != local_sha:
+        return False, (f"暂存校验不符（远端摘要 {_sha[:12]} ≠ 本地 "
+                       f"{local_sha[:12]}）")
 
     last = ""
     for i in range(max(1, attempts)):
         ok, err = _upload_once(tag, path, asset_name, timeout)
         if ok:
             got = _asset_size_settled(tag, asset_name, local_size)
-            if got is None or got == local_size:
-                try:
-                    _delete_asset(tag, staging)
-                except Exception:
-                    pass
-                return True, ""
-            last = f"正式名校验不符（远端 {got}B ≠ 本地 {local_size}B）"
+            if got == local_size:
+                _sha = _asset_sha256(tag, asset_name)
+                if _sha and _sha != local_sha:
+                    last = (f"正式名校验不符（远端摘要 {_sha[:12]} ≠ 本地 "
+                            f"{local_sha[:12]}）")
+                else:
+                    try:
+                        ok_del, err_del = _delete_asset(tag, staging)
+                        if not ok_del:
+                            # 不影响本轮成功判定，但必须留痕：staging 残留就是
+                            # 这样积累的（2026-11-21~11-30 静默攒了 9 个）。
+                            print(f"[gh-compat] 警告: 清理 {staging} 失败: "
+                                  f"{err_del}（正式资产已就位，不受影响）",
+                                  flush=True)
+                    except Exception as e:  # noqa: BLE001
+                        print(f"[gh-compat] 警告: 清理 {staging} 异常: "
+                              f"{type(e).__name__}: {e}", flush=True)
+                    return True, ""
+            elif got is None:
+                last = "正式名校验无法确认（远端资产列表读取失败）"
+            else:
+                last = f"正式名校验不符（远端 {got}B ≠ 本地 {local_size}B）"
         else:
             last = err
         time.sleep(2 * (i + 1))
@@ -683,35 +776,144 @@ def upload_asset_safe(tag: str, path: str, asset_name: str, *,
                    f"可用 gh release upload 手工恢复）: {last}")
 
 
-def _delete_asset(tag: str, name: str) -> bool:
-    """删除指定资产（不存在视为成功）。REST 需要资产 id，故先列一遍。
+def _asset_numeric_id(a: dict) -> int | None:
+    """取资产的 REST 数字 id（`/releases/assets/<id>` 路径要用的那个）。
 
-    任务#140：优先走 gh api --method DELETE。实测自写的 REST DELETE
-    在这台机器上**静默失败**（返回 False，但无异常信息），导致遗留的
-    `.staging` 资产始终删不掉；而 `gh api --method DELETE` 一次就成功。
-    结果是 upload_asset_safe 每次都读到上一轮遗留的 staging 大小，
-    判「暂存校验不符」，四个格式资产连续多轮发不出去。
+    任务#142（2026-11-30）：`gh release view --json assets` 返回的 `id` 是
+    **GraphQL node id**（形如 `RA_kwDOVCIvlM4wSxig`），拼进 REST 路径必然
+    404。数字 id 只出现在 `apiUrl` 末尾。旧代码直接拿 node id 去删，删除
+    从未生效；而资产名又确实「查到了」，于是既不报错也不清理。实测 sub
+    release 里 9 个 `.staging`（9,554,494B，占资产总体积 48%）从 11-22 堆到
+    11-30，每轮上传都遗留一份。
     """
+    api_url = str(a.get("apiUrl") or "").rstrip("/")
+    tail = api_url.rsplit("/", 1)[-1] if api_url else ""
+    if tail.isdigit() and int(tail) > 0:
+        return int(tail)
+    raw = a.get("id")
+    if isinstance(raw, bool):          # bool 是 int 子类，先排除
+        return None
+    if isinstance(raw, int):
+        return raw if raw > 0 else None
+    if isinstance(raw, str) and raw.isdigit() and int(raw) > 0:
+        return int(raw)
+    return None
+
+
+def _rest_assets(tag: str) -> list[dict] | None:
+    """REST 资产列表；**无法确认时返回 None**（与「列表为空」严格区分）。
+
+    2026-11-30：旧实现把「列表失败」与「资产不存在」都表示成 []，删除确认
+    因此会把网络故障假报成「已删除」。删除是不可逆操作，必须能区分。
+    """
+    rid = _release_id(tag)
+    if rid is None:
+        return None
+    data = _json(f"{API}/repos/{repo()}/releases/{rid}/assets?per_page=100",
+                 timeout=60)
+    return data if isinstance(data, list) else None
+
+
+def _asset_http_status(aid: int) -> int | None:
+    """按数字 id 直读资产：200/404/其它 HTTP 码；无法判定返回 None。"""
+    if has_gh():
+        try:
+            r = subprocess.run(
+                [gh_bin(), "api", f"repos/{repo()}/releases/assets/{aid}"],
+                capture_output=True, text=True, encoding="utf-8",
+                errors="replace", timeout=60, env=_gh_env())
+            if r.returncode == 0:
+                return 200
+            err = (r.stderr or r.stdout or "")
+            m = re.search(r"HTTP (\d{3})", err)
+            if m:
+                return int(m.group(1))
+            if "Not Found" in err:
+                return 404
+        except subprocess.SubprocessError:
+            pass
+    try:
+        _req(f"{API}/repos/{repo()}/releases/assets/{aid}",
+             method="GET", timeout=30).close()
+        return 200
+    except urllib.error.HTTPError as e:
+        return int(e.code)
+    except (urllib.error.URLError, OSError):
+        return None
+
+
+def _delete_asset(tag: str, name: str) -> tuple[bool, str]:
+    """删除指定资产（不存在视为成功）。REST 需要**数字**资产 id。
+
+    任务#140：优先走 `gh api --method DELETE`——实测自写的 REST DELETE
+    在这台机器上**静默失败**，而 gh 一次就成功。
+    任务#142（2026-11-30）：id 必须取自 `apiUrl` 的数字形式（见
+    `_asset_numeric_id`）。删除后再列一次确认资产真的消失：GitHub 的删除
+    是最终一致的，且这里的失败过去正是被「列表读不到 = 已删除」掩盖的。
+    返回 (ok, 原因)：调用方（upload_asset_safe 的两处清理）必须落日志——
+    9 个 .staging 静默攒了九天的直接教训。
+    """
+    target = None
     for a in release_assets(tag) or []:
-        if a.get("name") == name and a.get("id"):
-            if has_gh():
-                try:
-                    r = subprocess.run(
-                        [gh_bin(), "api", "--method", "DELETE",
-                         f"repos/{repo()}/releases/assets/{a['id']}"],
-                        capture_output=True, text=True, encoding="utf-8",
-                        errors="replace", timeout=60, env=_gh_env())
-                    if r.returncode == 0:
-                        return True
-                except subprocess.SubprocessError:
-                    pass
-            try:
-                _req(f"{API}/repos/{repo()}/releases/assets/{a['id']}",
-                     method="DELETE", timeout=30).close()
-                return True
-            except (urllib.error.URLError, OSError):
-                return False
-    return True
+        if isinstance(a, dict) and a.get("name") == name:
+            target = a
+            break
+    if target is None:
+        # gh 列表可能整体读取失败：必须用 REST 复核后才能断言「不存在」。
+        rest = _rest_assets(tag)
+        if rest is None:
+            return False, "资产列表读取失败（无法确认存在性）"
+        for a in rest:
+            if isinstance(a, dict) and a.get("name") == name:
+                target = a
+                break
+        else:
+            return True, ""       # release 可读且名称确实不在
+    aid = _asset_numeric_id(target)
+    if aid is None:
+        # gh 的列表没带数字 id 时，用 REST 资产列表（一定带数字 id）再找一次
+        rest = _rest_assets(tag)
+        if rest is not None:
+            for a in rest:
+                if (isinstance(a, dict) and a.get("name") == name
+                        and isinstance(a.get("id"), int) and a["id"] > 0):
+                    aid = a["id"]
+                    break
+    if aid is None:
+        return False, "拿不到数字资产 id（无法安全删除）"
+    ok = False
+    if has_gh():
+        try:
+            r = subprocess.run(
+                [gh_bin(), "api", "--method", "DELETE",
+                 f"repos/{repo()}/releases/assets/{aid}"],
+                capture_output=True, text=True, encoding="utf-8",
+                errors="replace", timeout=60, env=_gh_env())
+            ok = r.returncode == 0
+        except subprocess.SubprocessError:
+            ok = False
+    if not ok:
+        try:
+            _req(f"{API}/repos/{repo()}/releases/assets/{aid}",
+                 method="DELETE", timeout=30).close()
+            ok = True
+        except (urllib.error.URLError, OSError):
+            ok = False
+    if not ok:
+        return False, f"DELETE 调用失败（id={aid}）"
+    # 确认资产真的消失（最多 ~6s）：先按数字 id 直读（404=已删除，判定最准），
+    # 直读不可用时退回列表。GitHub 的删除是最终一致的，列表可能滞后。
+    for i in range(3):
+        st = _asset_http_status(aid)
+        if st == 404:
+            return True, ""
+        if st is None and not any(
+                isinstance(a, dict) and a.get("name") == name
+                for a in (release_assets(tag) or [])):
+            return True, ""
+        if i < 2:
+            time.sleep(1.5)
+    return False, f"删除后资产仍在（id={aid}，确认超时）"
 
 
 def _release_id(tag: str, timeout: int = 60) -> int | None:

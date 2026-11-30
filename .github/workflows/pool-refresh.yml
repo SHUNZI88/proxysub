@@ -19,6 +19,20 @@ on:
     # 本机只要求池子「近」，不要求「准点」。
     - cron: '8,28,48 * * * *'
   workflow_dispatch:
+  # 2026-11-30：daily-update 结束后自动刷新池子（夜间保鲜的主通道）。
+  # workflow_run 由 GitHub 在上游 run 完成时生成，不经过 GITHUB_TOKEN，不受
+  # 其递归抑制、不需要 actions:write，也没有 dispatch API 的 EOF/5xx 失败面。
+  # 20 分钟 cron 实测十天仅 ~4.2%（163 条里 31 条 schedule）。夜间真正可靠的
+  # 锚点是 21:18Z 外部 repository_dispatch（近 50 次仅 2 次失败，最近 16/16）：
+  # 其 publish 于 21:43:54Z 结束，链过来的池子约 21:44Z 就绪，07:37(=23:37Z)
+  # 首轮龄期 ~1.89h < POOL_MAX_AGE_H(4h)。22:17Z 定时槽只能算「碰巧早到才有用」
+  # ——11-25/26/27 三天它分别在 00:45/00:22/00:36Z 才启动，晚于本机首轮。
+  # workflows 名称必须与 daily-update.yml 的 name: 完全一致（tests/test_workflows.py
+  # 有一致性契约，改名会静默断链）；只跟随默认分支 main 上的上游 run。
+  workflow_run:
+    workflows: ["Daily Clean Clash Subscription"]
+    types: [completed]
+    branches: [main]
   # 外部 cron 心跳（cron-job.org 等）可触发——GitHub 计划任务在同仓库高频
   # 工作流并存时常被推迟数十分钟，池子越旧本机产出率越低，需要一条可控通道。
   repository_dispatch:
@@ -35,6 +49,14 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # 由 workflow_run 链过来时，只跟随常规触发（schedule / repository_dispatch /
+    # push）：public 仓库的 workflow_dispatch 可被任意登录用户点击，不能让
+    # 手工点击上游工作流顺带消耗池子额度；被取消的上游 run 也不带。
+    # 自身被 schedule/dispatch 触发时不受此条件影响。
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event != 'workflow_dispatch'
+       && github.event.workflow_run.conclusion != 'cancelled')
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +70,16 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          # 与 tests.yml / daily-update.yml 同一口径：优先哈希锁（2026-11-30）。
+          # pool-refresh 是三条 workflow 里唯一还在装未锁定 requirements.txt 的，
+          # 而它跑在无人值守的 cron 上、又是候选池的供应链入口——上游包被投毒
+          # 的当天就会进池子。lock 缺包时（Linux 口径，含 pyyaml/requests）直接
+          # 红，正是想要的行为；else 分支保留应急回退。
+          if [ -f requirements.lock ]; then
+            pip install --require-hashes -r requirements.lock
+          else
+            pip install -r requirements.txt
+          fi
 
       - name: Build candidate pool
         env:
@@ -70,24 +101,54 @@ jobs:
           tag="pool"
           test -s pool.json.gz
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --title "candidate pool" \
-              --notes "Auto-refreshed candidate pool (fetched + parsed + deduped on CI; NOT China-tested). Consumed by the local probe."
+            ok=0
+            for i in 1 2 3; do
+              if gh release create "$tag" --title "candidate pool" \
+                --notes "Auto-refreshed candidate pool (fetched + parsed + deduped on CI; NOT China-tested). Consumed by the local probe."; then
+                ok=1; break
+              fi
+              echo "::warning::pool release 创建失败（第 $i 次），$((i*10))s 后重试"
+              if [ "$i" -lt 3 ]; then sleep $((i*10)); fi
+            done
+            [ "$ok" = 1 ] || { echo "ERROR: pool release 创建连续 3 次失败" >&2; exit 1; }
           fi
           # 只发布 gzip 版：本机到 GitHub 对象存储实测 23~30KB/s，
           # 1.68MB 原始 JSON 要 70~200s，gz 后 314KB / 约 14s。
-          gh release upload "$tag" pool.json.gz pool_stats.json --clobber
+          # 瞬时 5xx 重试（2026-11-30）：11-25T16:00Z / 16:01Z 两轮连续
+          # `HTTP 500 .../releases/assets/791989019`，下一次成功已是 19:10Z，
+          # 池子断档 3.2h。--clobber 幂等，重试无副作用。
+          # 口径要诚实：3 次、10~20s 间隔只覆盖**短抖动**，11-25 那种持续 3.1h
+          # 的故障救不了——那种情况靠本机每小时 pool_keepalive 继续 dispatch。
+          ok=0
+          for i in 1 2 3; do
+            if gh release upload "$tag" pool.json.gz pool_stats.json --clobber; then ok=1; break; fi
+            echo "::warning::pool 上传失败（第 $i 次），$((i*10))s 后重试"
+            if [ "$i" -lt 3 ]; then sleep $((i*10)); fi
+          done
+          [ "$ok" = 1 ] || { echo "ERROR: pool 上传连续 3 次失败" >&2; exit 1; }
 
           # 【关键】把 latest 标记让回订阅 tag。GitHub 的 releases/latest 按 release
-          # 创建时间排序——本 job 新建/刷新 pool 会把 latest 从 sub 抢走，而客户端
-          # 订阅地址形如 .../releases/latest/download/p_<token>_c.yaml，一旦 latest
-          # 指向 pool 就会 404（2026-11-20 事故：pool 创建后订阅全量 404）。
+          # 创建时间排序——本 job 新建/刷新 pool 会把 latest 从 sub 抢走。订阅
+          # **地址**用固定 tag（anti_crawl.py 明确要求 releases/download/<tag>/），
+          # 但 releases/latest 页面会被 pool 顶掉，误导用户（2026-11-20 事故的
+          # 表象是「订阅 404」，根因是当时客户端用了 latest 路径）。
           # daily-update 虽有同样的复位，但其 schedule 曾连续多轮不触发，不能单独依赖。
           # --clobber 只改资产不改创建时间，故仅首次 create 后需要复位；此处无条件
-          # 复位为幂等保险，代价是一次 API 调用。
+          # 复位为幂等保险，代价是一次 API 调用。edit 失败只告警：池子已上传成功，
+          # 不能因为展示层失败把本轮判死。
           sub_tag="$(python3 -c "import json; print(json.load(open('anti_crawl.json',encoding='utf-8')).get('release_tag') or 'sub')")"
           if gh release view "$sub_tag" >/dev/null 2>&1; then
-            gh release edit "$sub_tag" --latest
-            echo "已把 latest 标记复位到订阅 release: $sub_tag"
+            ok=0
+            for i in 1 2 3; do
+              if gh release edit "$sub_tag" --latest; then ok=1; break; fi
+              echo "::warning::latest 复位失败（第 $i 次），$((i*5))s 后重试"
+              if [ "$i" -lt 3 ]; then sleep $((i*5)); fi
+            done
+            if [ "$ok" = 1 ]; then
+              echo "已把 latest 标记复位到订阅 release: $sub_tag"
+            else
+              echo "::warning::latest 复位连续失败（订阅地址不依赖 latest，继续）"
+            fi
           fi
 
       - name: Summary

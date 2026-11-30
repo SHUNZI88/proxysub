@@ -684,6 +684,29 @@ def doc_round_id(path: str) -> str | None:
         return None
 
 
+def pending_asset_stamp(assets: list[dict], name: str) -> str | None:
+    """交接文档资产的时间戳（gh 为 updatedAt，REST 为 updated_at）。"""
+    for a in assets or []:
+        if isinstance(a, dict) and a.get("name") == name:
+            v = a.get("updatedAt") or a.get("updated_at")
+            return str(v) if v else None
+    return None
+
+
+def pending_unchanged(seen: dict | None, doc_round: str | None,
+                      stamp: str | None) -> bool:
+    """交接文档自上次轮次以来未变化 → 本轮不必轮询空等（2026-11-30）。
+
+    实测 CI 停摆时每轮白等 224s（5 轮/日 ≈ 18.7 分钟）；轮询的本意是
+    「新 CI 轮次可能马上落地」，但同一 round_id + 同一 updatedAt 说明
+    CI 根本没有新产出，等待只会挤占预算。缺任一信号都按「可能变化」处理。
+    """
+    if not seen or not doc_round or not stamp:
+        return False
+    return (str(seen.get("round") or "") == doc_round
+            and str(seen.get("updated_at") or "") == stamp)
+
+
 def resolve_tested_round(consumed_round: str | None,
                          last_round: str | None) -> str | None:
     """报告记录的 tested_round：本轮消费的轮次；未消费则继承上轮。
@@ -1247,7 +1270,8 @@ def note_source_yield(workdir: str, by_source: dict) -> dict:
 # source_yield.json 是 0.7 衰减 + int 截断的取样权重，单个 passed 下一轮即被
 # 抹成 0，且混入降级轮/试验轮，不能用来判「连续多轮 0 通过」。流水账逐轮原样
 # 记录，并带上本轮测试集口径，淘汰只认合格轮。
-ROUND_META: dict = {"testset": "unknown", "trial": False}
+ROUND_META: dict = {"testset": "unknown", "trial": False,
+                    "policy_stats": {}}
 LEDGER_FILE = "source_ledger.jsonl"
 RETIRE_ROUNDS_N = 6      # 合格轮中连续 0 通过的最少轮数
 RETIRE_MIN_TESTED = 150  # 这些轮累计测试数下限（真实 1% 源误判概率 < 25%）
@@ -1438,6 +1462,51 @@ def pool_sample(pool: list[dict], limit: int, yields: dict | None = None,
     return out
 
 
+def _pool_dispatch_stamp_path(workdir: str) -> str:
+    return os.path.join(workdir, "pool_keepalive.json")
+
+
+def _pool_last_dispatch(workdir: str) -> float:
+    try:
+        with open(_pool_dispatch_stamp_path(workdir), encoding="utf-8") as f:
+            return float((json.load(f) or {}).get("last_dispatch_ts") or 0)
+    except Exception:
+        return 0.0
+
+
+def _note_pool_dispatch(workdir: str, ts: float | None = None) -> None:
+    try:
+        with open(_pool_dispatch_stamp_path(workdir), "w", encoding="utf-8") as f:
+            json.dump({"last_dispatch_ts": time.time() if ts is None else float(ts)}, f)
+    except Exception:
+        pass
+
+
+def dispatch_pool_refresh(workdir: str, why: str, logger=None) -> bool | None:
+    """带冷却的 pool-refresh 触发（2026-11-30）。True/False；冷却中返回 None。
+
+    实证：池子缺失、下载失败、龄期未知这三条路径旧代码直接 return，既不
+    dispatch、也不留任何以后可重试的痕迹——而这恰恰是最需要重建的时候。
+    现在所有「拿不到可用池子」的路径统一走这里，用
+    POOL_DISPATCH_COOLDOWN_S（默认 30 分钟）冷却避免一轮内重复触发。
+    """
+    _log = logger or log
+    now = time.time()
+    last = _pool_last_dispatch(workdir)
+    cooldown = float(getattr(config, "POOL_DISPATCH_COOLDOWN_S", 1800) or 0)
+    if last and cooldown > 0 and now - last < cooldown:
+        _log(f"池子保活: {why}；{int(now - last)}s 前刚请求过重建，冷却中")
+        return None
+    try:
+        ok, msg = gh_compat.dispatch_workflow(
+            getattr(config, "POOL_WORKFLOW", "pool-refresh.yml"))
+    except Exception as e:  # noqa: BLE001 - 触发失败绝不能拖垮本轮
+        ok, msg = False, f"{type(e).__name__}: {e}"
+    _note_pool_dispatch(workdir, now)
+    _log(f"池子保活: {why} → 重建请求 {'成功' if ok else '失败'}：{msg}")
+    return ok
+
+
 def pool_keepalive(workdir: str, logger=None) -> float | None:
     """池子保活：不开跑实测也要检查 CI 池年龄，过旧就触发重建（2026-11-21）。
 
@@ -1474,18 +1543,16 @@ def pool_keepalive(workdir: str, logger=None) -> float | None:
             pass
 
     if age_h is None:
+        # 2026-11-30：读不到龄期通常意味着池子缺失/下载失败，此前直接 return，
+        # 池子永远不会被重建。
+        dispatch_pool_refresh(workdir, "池子缺失或龄期读取失败", logger=_log)
         return None
     trigger_h = float(getattr(config, "POOL_TRIGGER_AGE_H", 0.75))
     if age_h > trigger_h:
-        try:
-            ok, why = gh_compat.dispatch_workflow(
-                getattr(config, "POOL_WORKFLOW", "pool-refresh.yml"))
-            # 2026-11-23 补：ok 为 False 时旧代码照样打印「已请求重建」，把
-            # 「触发了」和「触发了但被拒」混为一谈，事后无法判断保活是否生效。
-            _log(f"池子保活: CI 池已 {age_h:.2f}h 未更新（> {trigger_h:.2f}h），"
-                 f"重建请求 {'成功' if ok else '失败'}：{why}")
-        except Exception as e:  # noqa: BLE001
-            _log(f"池子保活: 请求重建失败（{type(e).__name__}: {e}）")
+        dispatch_pool_refresh(
+            workdir,
+            f"CI 池已 {age_h:.2f}h 未更新（> {trigger_h:.2f}h）",
+            logger=_log)
     else:
         _log(f"池子保活: CI 池龄期 {age_h:.2f}h，无需重建")
     return age_h
@@ -1523,12 +1590,14 @@ def load_ci_pool(workdir: str, tag: str | None = None, max_age_h: float | None =
     # 家宽到 GitHub 对象存储也只有 10~30KB/s，一次抖动不该让整轮降级自抓。
     if not gh_download(tag, name, dest, retries=3):
         log(f"CI 候选池: 下载失败（release「{tag}」无 {name} 或网络不可用）")
+        dispatch_pool_refresh(workdir, "CI 候选池下载失败", logger=log)
         return []
     try:
         with gzip.open(dest, "rt", encoding="utf-8") as f:
             doc = json.load(f)
     except Exception as e:
         log(f"CI 候选池: 解析失败 {e}")
+        dispatch_pool_refresh(workdir, "CI 候选池解析失败", logger=log)
         return []
     ts = parse_ts(doc.get("generated_at"))
     age_h = None
@@ -1536,8 +1605,15 @@ def load_ci_pool(workdir: str, tag: str | None = None, max_age_h: float | None =
         age_h = (datetime.datetime.now(datetime.timezone.utc) - ts).total_seconds() / 3600
     limit_h = float(max_age_h if max_age_h is not None else
                     getattr(config, "POOL_MAX_AGE_H", 4.0))
-    if age_h is not None and age_h > limit_h:
+    if age_h is None:
+        # 2026-11-30：龄期未知 ≠ 新鲜。CI 的 pool_build 必定写 generated_at，
+        # 缺失只可能是文件损坏/来源不明；按不可用处理并触发重建。
+        log("CI 候选池: 龄期未知（generated_at 缺失/非法），不使用")
+        dispatch_pool_refresh(workdir, "CI 候选池龄期未知", logger=log)
+        return []
+    if age_h > limit_h:
         log(f"CI 候选池: 过旧（{age_h:.1f}h > {limit_h:.0f}h），不使用")
+        dispatch_pool_refresh(workdir, "CI 候选池过旧", logger=log)
         return []
     raw = doc.get("nodes") or []
     nodes = []
@@ -1563,15 +1639,11 @@ def load_ci_pool(workdir: str, tag: str | None = None, max_age_h: float | None =
     # 自愈：池子偏旧就自己拍一下 CI（GitHub 的 schedule 在本仓库从未触发过，
     # 见 gh_compat.dispatch_workflow 的说明）。只触发不等待——本轮用现有的，
     # 下一轮就有新的。失败只记一行，绝不影响本轮。
-    try:
-        _trigger_h = float(getattr(config, "POOL_TRIGGER_AGE_H", 0.75))
-        if age_h is not None and age_h > _trigger_h:
-            _ok, _why = gh_compat.dispatch_workflow(
-                getattr(config, "POOL_WORKFLOW", "pool-refresh.yml"))
-            log(f"CI 候选池已旧（{age_h:.1f}h > {_trigger_h:.2f}h），"
-                f"已请求 CI 重建：{_why}")
-    except Exception as e:  # noqa: BLE001 - 自愈失败绝不能拖垮整轮
-        log(f"提示: 请求 CI 重建失败（{type(e).__name__}），本轮照用现有池子")
+    _trigger_h = float(getattr(config, "POOL_TRIGGER_AGE_H", 0.75))
+    if age_h > _trigger_h:
+        dispatch_pool_refresh(
+            workdir, f"CI 候选池已旧（{age_h:.1f}h > {_trigger_h:.2f}h）",
+            logger=log)
     return nodes
 
 
@@ -1586,13 +1658,13 @@ def load_carryover(main_clash: str) -> list[dict]:
         log(f"警告: 解析主资产失败: {e}")
         return []
     nodes = []
-    # 地区屏蔽（用户 2026-11-20）：上一轮主资产里来自屏蔽地区的节点不再 carryover，
-    # 否则意大利节点靠滚动携带永久常驻，发布侧过滤也会被下一轮重新带回。
-    _block_regions = set(getattr(config, "BLOCK_REGIONS", ()) or ())
+    # 策略屏蔽（用户 2026-11-20；2026-11-30 加物理指纹）：上一轮主资产里被
+    # 屏蔽的节点不再 carryover，否则会靠滚动携带永久常驻，发布侧过滤也会被
+    # 下一轮重新带回。地区 + provider_key 同一口径。
     for p in cfg.get("proxies", []) or []:
         if not isinstance(p, dict) or not p.get("server"):
             continue
-        if _block_regions and region_of(str(p.get("name") or "")) in _block_regions:
+        if node_block_reason(p):
             continue
         nodes.append({
             "fp": common.fingerprint(p),
@@ -1632,8 +1704,14 @@ def load_slow_carryover(workdir: str, exclude_fps: set[str]) -> list[dict]:
         log(f"警告: 解析慢档资产失败: {e}")
         return []
     nodes = []
+    blocked = 0
     for p in cfg.get("proxies", []) or []:
         if not isinstance(p, dict) or not p.get("server"):
+            continue
+        # 2026-11-30：第二资产此前没有地区/指纹过滤，实测 7 个意大利节点
+        # 每轮被回炉复测、再被发布闸门剔除，形成空转循环。与主资产同一口径。
+        if node_block_reason(p):
+            blocked += 1
             continue
         fp = common.fingerprint(p)
         if fp in exclude_fps:
@@ -1647,8 +1725,12 @@ def load_slow_carryover(workdir: str, exclude_fps: set[str]) -> list[dict]:
             "final": False,
             "us_ok": False,
         })
-    if nodes:
-        log(f"慢档回炉: {len(nodes)} 个第二资产节点并入复测集（{os.path.basename(path)}）")
+    if nodes or blocked:
+        log(f"慢档回炉: {len(nodes)} 个第二资产节点并入复测集"
+            f"（{os.path.basename(path)}）"
+            + (f"；{blocked} 个被策略屏蔽（地区/物理指纹）不再回炉" if blocked else ""))
+        if blocked == 0 and nodes:
+            log_policy_canary({}, "慢档回炉")  # 命中 0 → 提示规则可能已失效
     return nodes
 
 
@@ -1766,16 +1848,16 @@ def load_node_library(workdir: str, exclude_fps: set[str], *,
     cands = []
     skipped_fresh = 0
     skipped_stale = 0
-    blocked_regions = set(getattr(config, "BLOCK_REGIONS", ()) or ())
     for fp, rec in lib.items():
         if fp in exclude_fps:
             continue
         p = rec.get("proxy")
         if not isinstance(p, dict) or not p.get("server"):
             continue
-        # 屏蔽地区的库节点不占复测名额（2026-11-24）：发布侧一定会被剔除，
-        # 捞回来测等于白烧一轮稳定性复测。与 load_carryover 的口径保持一致。
-        if blocked_regions and region_of(str(p.get("name") or "")) in blocked_regions:
+        # 被策略屏蔽（地区/物理指纹）的库节点不占复测名额（2026-11-24，
+        # 2026-11-30 扩到 provider_key）：发布侧一定会被剔除，捞回来测等于
+        # 白烧一轮稳定性复测。与 load_carryover 的口径保持一致。
+        if node_block_reason(p):
             continue
         bad_ts = float(rec.get("usability_bad_ts") or 0)
         if bad_ts and now - bad_ts < float(getattr(config, "USABILITY_BAD_QUIET_D", 7)) * 86400:
@@ -2858,6 +2940,111 @@ def provider_key(p: dict) -> str:
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
+def node_block_reason(proxy: dict) -> str:
+    """节点被策略屏蔽的原因；空串 = 不屏蔽（2026-11-30）。
+
+    地区屏蔽（BLOCK_REGIONS）只能识别「名字写着意大利」的节点；实测同一家
+    机房会把同一批端点改名成数字/德国/荷兰，而 dedup 与发布过滤都按测试名
+    判断，region_of 因此被绕过。物理指纹补上这一层：
+      * BLOCK_PROVIDER_KEYS：同凭据指纹（type|port|cipher|credential）；
+      * BLOCK_PROVIDER_C24：IPv4 /24 快照（可选，默认关闭）。
+    返回可读原因（region/provider/c24），供日志与报告统计；不修改节点。
+    """
+    p = proxy if isinstance(proxy, dict) else {}
+    regions = set(getattr(config, "BLOCK_REGIONS", ()) or ())
+    if regions and region_of(str(p.get("name") or "")) in regions:
+        return "region"
+    keys = set(getattr(config, "BLOCK_PROVIDER_KEYS", ()) or ())
+    if keys and provider_key(p) in keys:
+        return "provider"
+    nets = set(getattr(config, "BLOCK_PROVIDER_C24", ()) or ())
+    if nets:
+        c24 = _c24_of(str(p.get("server") or "").strip().lower())
+        if c24 and c24 in nets:
+            return "c24"
+    return ""
+
+
+def node_block_reason_of(node: dict) -> str:
+    """测试/发布节点（{name, proxy}）的屏蔽原因。
+
+    发布侧以节点名（测试名）为准——与改写前 region_of(n["name"]) 的口径
+    一致；代理里可能残留 pool/库里的旧名，不能让它决定去留。
+    """
+    n = node if isinstance(node, dict) else {}
+    p = dict(n.get("proxy") or {})
+    if n.get("name"):
+        p["name"] = n.get("name")
+    return node_block_reason(p)
+
+
+def apply_physical_cap(nodes: list[dict], per_provider: int | None = None,
+                       per_c24: int | None = None) -> tuple[list[dict], list[dict]]:
+    """按物理指纹给主资产限额（纯函数，2026-11-30）。
+
+    与 apply_diversity_cap 分开：后者被 LEGACY_STRICT_GATES=False 整体旁路，
+    连带把 MAX_NODES_PER_PROVIDER / MAX_NODES_PER_C24_FINAL 也关了。这两条
+    是物理集中度安全网（同一机场的批量入口一损俱损），应独立于旧闸门常开。
+    只做 provider_key 与 /24 两个维度；域名端点不参与 /24 归并。
+    保持入参顺序（调用方已按 verified_rank 排好），返回 (kept, dropped)。
+    """
+    cap_p = int(per_provider if per_provider is not None
+                else getattr(config, "MAX_NODES_PER_PROVIDER", 4))
+    cap_c24 = int(per_c24 if per_c24 is not None
+                  else getattr(config, "MAX_NODES_PER_C24_FINAL", 4))
+    kept: list[dict] = []
+    dropped: list[dict] = []
+    by_p: dict[str, int] = {}
+    by_c: dict[str, int] = {}
+    for n in nodes:
+        p = n.get("proxy") or {}
+        pk = provider_key(p)
+        c24 = _c24_of(str(p.get("server") or "").strip().lower())
+        if pk and by_p.get(pk, 0) >= cap_p:
+            dropped.append(n)
+            continue
+        if c24 and by_c.get(c24, 0) >= cap_c24:
+            dropped.append(n)
+            continue
+        if pk:
+            by_p[pk] = by_p.get(pk, 0) + 1
+        if c24:
+            by_c[c24] = by_c.get(c24, 0) + 1
+        kept.append(n)
+    return kept, dropped
+
+
+def policy_canary_stats(nodes: list[dict]) -> dict:
+    """BLOCK_* 在给定节点集合上的命中统计（轮换 canary，2026-11-30）。
+
+    为什么要有它：BLOCK_PROVIDER_KEYS 按凭据指纹判死节点，机场一旦换密码/
+    端口，指纹自动失效——从外面看管线「一切正常」，屏蔽却已经静默失效。
+    每轮把候选集/慢档的命中数写进 report["policy_stats"] 并在日志里给出
+    「命中归零」警告，让失效从静默变成一行可检索的证据。纯只读，不改节点。
+    """
+    out: dict[str, int] = {}
+    for n in nodes:
+        r = node_block_reason_of(n)
+        if r:
+            out[r] = out.get(r, 0) + 1
+    return out
+
+
+def log_policy_canary(stats: dict, where: str) -> None:
+    """canary 告警入口：命中数为 0 时提示规则可能已失效（只告警不阻断）。"""
+    keys = set(getattr(config, "BLOCK_REGIONS", ()) or ())
+    keys |= set(getattr(config, "BLOCK_PROVIDER_KEYS", ()) or ())
+    keys |= set(getattr(config, "BLOCK_PROVIDER_C24", ()) or ())
+    if not keys:
+        return
+    total = sum(stats.values())
+    if total == 0:
+        log(f"策略 canary: {where} 命中 0 个——若连续多轮为 0，多半是机场已"
+            f"换凭据/改名，BLOCK_* 规则静默失效，需重新评估（config.py）")
+    else:
+        log(f"策略 canary: {where} 命中 {total} 个（{stats}）")
+
+
 def apply_diversity_cap(nodes: list[dict], per_server: int | None = None,
                         per_region: int | None = None,
                         per_family: int | None = None,
@@ -3302,6 +3489,105 @@ def client_grade_verify(nodes: list[dict], workdir: str) -> tuple[list[dict], di
         r = verdicts[n["fp"]]
         log(f"  · 延迟高 中位{r['median_ms']}ms: {str(n.get('name'))[:38]}")
     return kept, verdicts
+
+
+def dedupe_delay_passed(nodes: list[dict], results: dict) -> tuple[list[dict], int]:
+    """串行复测前按 server:port 去掉同端点别名（2026-11-30）。
+
+    最终发布去重本来就按端点只留一个；先把 53 个重复副本串行采样一遍
+    纯属浪费（实测 128 个 delay 通过里 53 个重复，7.73s/个 ≈ 410s/轮）。
+    保留 delay RTT 最低的别名；RTT 缺失或相同取先出现者，结果确定。
+    """
+    best: dict[tuple[str, str], tuple[int, str]] = {}
+    for n in nodes:
+        p = n.get("proxy") or {}
+        key = (str(p.get("server") or "").strip().lower(),
+               str(p.get("port") or ""))
+        lat = (results.get(n.get("probe_name")) or {}).get("latency_ms")
+        try:
+            lat_i = int(lat)
+        except (TypeError, ValueError):
+            lat_i = 10 ** 9
+        nm = str(n.get("probe_name") or "")
+        cur = best.get(key)
+        if cur is None or lat_i < cur[0]:
+            best[key] = (lat_i, nm)
+    keep = {v[1] for v in best.values()}
+    out = [n for n in nodes if str(n.get("probe_name") or "") in keep]
+    for n in nodes:
+        nm = str(n.get("probe_name") or "")
+        if nm not in keep:
+            results.setdefault(nm, {})["deduped_alias"] = True
+    return out, len(nodes) - len(out)
+
+
+def serial_latency_recheck_multi(groups: list[tuple[int, list[dict]]],
+                                 results: dict, delay_fn=None,
+                                 samples: int | None = None,
+                                 min_pass: int | None = None) -> dict:
+    """多分片版稳定性复测：**组内串行、组间并行**（2026-11-30）。
+
+    每片一个独立 mihomo 实例（端口不同），片内仍按「多次采样取中位 +
+    通过数≥min_pass」的原有判据；并行度只来自分片数，不引入线程级并发
+    采样。返回结构与 serial_latency_recheck 相同。
+    """
+    fn = delay_fn or (lambda port, name: delay_once(port, name))
+    samples = samples if samples is not None else getattr(
+        config, "SERIAL_LATENCY_SAMPLES", 5)
+    min_pass = min_pass if min_pass is not None else getattr(
+        config, "SERIAL_LATENCY_MIN_PASS", 4)
+    lock = threading.Lock()
+    stats = {"fixed": 0, "unstable": [], "checked": 0}
+
+    def worker(port: int, group: list[dict]) -> None:
+        fixed, unstable, checked = 0, [], 0
+        for n in group:
+            key = n["probe_name"]
+            cur = (results.get(key) or {}).get("latency_ms")
+            ok: list[int] = []
+            for _ in range(max(1, samples)):
+                one = fn(port, key)
+                if one.get("ok") and one.get("latency_ms"):
+                    ok.append(int(one["latency_ms"]))
+            checked += 1
+            if len(ok) < min_pass:
+                unstable.append(key)
+                continue
+            ok.sort()
+            new = ok[len(ok) // 2]
+            if cur is None or new != cur:
+                with lock:
+                    results.setdefault(key, {})["latency_ms"] = new
+                fixed += 1
+        with lock:
+            stats["fixed"] += fixed
+            stats["unstable"].extend(unstable)
+            stats["checked"] += checked
+
+    threads = [threading.Thread(target=worker, args=(port, grp), daemon=True)
+               for port, grp in groups if grp]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return stats
+
+
+def serial_latency_recheck_sharded(nodes: list[dict], results: dict,
+                                   workdir: str, k: int = 6,
+                                   log=print) -> dict | None:
+    """启动 k 个独立 mihomo 实例做稳定性复测；启动失败返回 None 由调用方回退。"""
+    proxies = [dict(n["proxy"], name=n["probe_name"]) for n in nodes]
+    shards = start_shards(proxies, workdir, k)
+    if not shards:
+        return None
+    try:
+        log(f"串行复测改用 {len(shards)} 个独立分片（片内仍串行采样）")
+        groups = [(sh["api"], nodes[i::len(shards)])
+                  for i, sh in enumerate(shards)]
+        return serial_latency_recheck_multi(groups, results)
+    finally:
+        stop_shards(shards)
 
 
 def serial_latency_recheck(api_port: int, nodes: list[dict], results: dict,
@@ -3758,14 +4044,34 @@ def main() -> int:
         log("未找到上轮 verification_report.json（首轮或 CI 未发布）")
 
     fresh = False
+    # 提前取资产列表：轮询跳过与后面的 carryover 选择共用（少一次 API 往返）。
+    assets = release_assets(tag)
     doc_round = doc_round_id(pend_path) if gh_download(
         tag, config.PENDING_PROBE_FILE, pend_path) else None
+    seen_path = os.path.join(workdir, "ci_pending_seen.json")
+    # 命名必须与轮次起点的 stamp（datetime，3986 行）区分开。2026-11-30 23:00
+    # 轮事故：旧代码把交接文档时间戳也赋给 stamp，报告构建时 stamp.strftime
+    # 直接 AttributeError——整轮 25 分钟实测全部作废，且发布没跑。测试抓不到
+    # （main() 报告段没有端到端用例），只能靠命名隔离。
+    doc_stamp = pending_asset_stamp(assets, config.PENDING_PROBE_FILE)
     if gate_decision(doc_round, last_round) == "test":
         fresh = True
     else:
         why = "交接文档缺失" if doc_round is None else f"轮次 {doc_round} 已测过"
-        log(f"{why}，轮询等待 CI 新轮次至多 {args.max_wait} 分钟…")
-        deadline = time.time() + args.max_wait * 60
+        seen = None
+        try:
+            with open(seen_path, encoding="utf-8") as f:
+                seen = json.load(f)
+        except (OSError, ValueError):
+            seen = None
+        wait_min = args.max_wait
+        if pending_unchanged(seen, doc_round, doc_stamp):
+            wait_min = 0
+            log(f"{why}；交接文档自上次轮次未变化，跳过轮询等待"
+                f"（原为 {args.max_wait} 分钟）")
+        else:
+            log(f"{why}，轮询等待 CI 新轮次至多 {wait_min} 分钟…")
+        deadline = time.time() + wait_min * 60
         waited = 0
         while time.time() < deadline:
             time.sleep(60)
@@ -3774,10 +4080,19 @@ def main() -> int:
                 doc_round = doc_round_id(pend_path)
                 if gate_decision(doc_round, last_round) == "test":
                     fresh = True
+                    assets = release_assets(tag)
+                    doc_stamp = pending_asset_stamp(assets, config.PENDING_PROBE_FILE)
                     break
             if waited % 5 == 0:
                 log(f"仍在等待 CI 新轮次交接文档"
-                    f"（已等 {waited}/{args.max_wait} 分钟）")
+                    f"（已等 {waited}/{wait_min} 分钟）")
+    # 记录本次看到的交接版本：下一轮同 round/同 updatedAt 就不再空等。
+    if doc_round and doc_stamp:
+        try:
+            with open(seen_path, "w", encoding="utf-8") as f:
+                json.dump({"round": doc_round, "updated_at": doc_stamp}, f)
+        except OSError:
+            pass
     if fresh:
         if gh_download(tag, config.PENDING_RESCUE_FILE, rescue_path):
             log(f"交接文档轮次 {doc_round} 待测，进入实测")
@@ -3798,7 +4113,7 @@ def main() -> int:
             log("无新轮次且交接文档下载失败：本轮仅测 carryover")
 
     # 3) 测试集 = carryover ∪ pending ∪ rescue
-    assets = release_assets(tag)
+    # assets 已在轮次闸门前取过；为空才走下面的上轮报告反推兜底。
     if not assets:
         # 兜底（任务#121）：匿名 API 限流（60 次/小时，共享出口 IP 实测打满）
         # 或 gh 挂起时，资产列表会拿到空——carryover 随之全丢，只能测候选集，
@@ -3910,6 +4225,26 @@ def main() -> int:
                          ("pending", pend), ("rescue", resc)])
     if not nodes:
         log("无任何可测节点（无待测文档且主资产为空），退出")
+        return 4
+    # 3.35) 策略预过滤（2026-11-30）：pending/rescue 里已被 BLOCK_REGIONS /
+    # BLOCK_PROVIDER_KEYS 判死的节点不再占用拨测预算。实测基线（11-30 晚轮）：
+    # 一轮挡下约 100 个 pending/rescue，其中 88 个是 provider459 的死指纹，
+    # 它们过去每轮都白白过一遍 delay 初筛。carryover 在加载时已过滤，
+    # user_pool 是用户地面真相不预过滤；发布侧仍按同一策略做最后兜底。
+    _pre_blocked = [n for n in nodes
+                    if n.get("origin") in ("pending", "rescue")
+                    and node_block_reason_of(n)]
+    ROUND_META["policy_stats"] = policy_canary_stats(
+        [n for n in nodes if n.get("origin") in ("pending", "rescue")])
+    log_policy_canary(ROUND_META["policy_stats"], "候选集")
+    if _pre_blocked:
+        _pre_ids = set(map(id, _pre_blocked))
+        nodes = [n for n in nodes if id(n) not in _pre_ids]
+        _reasons = counts_by(_pre_blocked, node_block_reason_of)
+        log(f"策略预过滤: {len(_pre_blocked)} 个待测/救援节点被屏蔽"
+            f"（{dict(_reasons)}），不占拨测预算")
+    if not nodes:
+        log("无任何可测节点（全部被策略屏蔽），退出")
         return 4
     # 3.4) 初筛物理多样性去重（任务#138）：只作用于 pending。
     # carryover/user_pool 是订阅生命线与地面真相，必须原样进测试集；
@@ -4038,6 +4373,13 @@ def main() -> int:
             ckpt.flush(force=True)
             delay_passed = [n for n in nodes if results.get(n["probe_name"], {}).get("ok")]
             log(f"delay 初筛通过: {len(delay_passed)}/{len(nodes)}（{time.time() - t0:.0f}s）")
+            # 4.14) 串行前按端点预去重（2026-11-30）：最终发布去重本来只留
+            # 一个 server:port，重复别名做 3 次稳定性采样是纯浪费。
+            if delay_passed and getattr(config, "PREDEDUP_DELAY_PASSED", True):
+                delay_passed, _dup = dedupe_delay_passed(delay_passed, results)
+                if _dup:
+                    log(f"端点预去重: 去掉 {_dup} 个同 server:port 别名"
+                        f"（保留 delay 最低者），串行复测剩 {len(delay_passed)}")
 
             # 4.15) 延迟串行复测（任务#127）：初筛并发 16 会虚高 RTT，而后续
             # 所有延迟判据（3000ms 降级 / 1500ms 填充剔除 / 报告）都吃这个数。
@@ -4049,7 +4391,13 @@ def main() -> int:
             # 推特判据下改为只看 SERIAL_LATENCY_RECHECK 开关。
             if (delay_passed and getattr(config, "SERIAL_LATENCY_RECHECK", True)):
                 _t = time.time()
-                _r = serial_latency_recheck(api_port, delay_passed, results)
+                _k = int(getattr(config, "SERIAL_LATENCY_SHARDS", 1))
+                _r = None
+                if _k > 1 and len(delay_passed) >= _k * 2:
+                    _r = serial_latency_recheck_sharded(
+                        delay_passed, results, workdir, k=_k, log=log)
+                if _r is None:
+                    _r = serial_latency_recheck(api_port, delay_passed, results)
                 if _r["unstable"]:
                     _bad = {k for k in _r["unstable"]}
                     delay_passed = [n for n in delay_passed
@@ -4539,25 +4887,50 @@ def main() -> int:
     log("生效闸门: " + " / ".join(f"{k}={getattr(config, k, None)}" for k in (
         "GOOGLE_ONLY_GATE", "TARGET_TEST_ENABLED", "SERIAL_LATENCY_RECHECK",
         "CLIENT_GRADE_ENABLED", "DROP_INSECURE_NODES", "NODE_LIBRARY_PER_SERVER",
-        "TARGET_GATE_HARD", "LEGACY_STRICT_GATES", "PUBLISH_PER_SERVER")))
+        "TARGET_GATE_HARD", "LEGACY_STRICT_GATES", "PUBLISH_PER_SERVER",
+        "PHYSICAL_CAP_ENABLED")))
 
-    # 6.69d) 地区屏蔽（用户 2026-11-20 明确要求：满屏意大利节点，屏蔽意大利）
-    # 与 Google-only 判据正交：判据回答「能不能连 Google」，地区屏蔽回答「从哪来」。
-    # 用户要的是节点多样性，不是「一损俱损的同一批意大利机场机器」——这批节点
-    # 同 /24(202.50.253.0/24)、同端口 19999、同密码、同 ASN 30088，只是换了 6 种
-    # 家族名（ITA/freeSub/dokng/v2nodes/IT_speednode/IPV4），靠 carryover 滚动常驻。
-    # 按名字解析地区（region_of 能识别 🇮🇹/ITA/意大利/IT_ 全部写法），在发布集过滤；
-    # load_carryover 同步过滤，防止下一轮又把意大利带回来（滚动携带绕过屏蔽）。
-    _block_regions = set(getattr(config, "BLOCK_REGIONS", ()) or ())
-    if _block_regions:
-        _blocked = [n for n in verified
-                    if region_of(n.get("name", "")) in _block_regions]
-        if _blocked:
-            _blocked_set = set(map(id, _blocked))
-            verified = [n for n in verified if id(n) not in _blocked_set]
-            degraded = degraded + _blocked
-            log(f"地区屏蔽: {len(_blocked)} 个节点来自屏蔽地区 "
-                f"{sorted(_block_regions)} → 从发布集移除（退回第二资产，不删除）")
+    # 6.69d) 策略屏蔽（用户 2026-11-20；2026-11-30 叠加物理指纹）
+    # 与 Google-only 判据正交：判据回答「能不能连 Google」，屏蔽回答「从哪来」。
+    # 实测最近两轮所有 final 的意大利端点都来自同一家机场（provider_key=
+    # 459e1353bc6e6063）；该机房还会把端点改名成数字/德国/荷兰，靠 region_of
+    # 识别不了。因此这里同时按「名字地区 + 凭据指纹（+可选 /24）」过滤；
+    # load_carryover / load_slow_carryover / load_node_library 同一口径，
+    # 防止下一轮靠滚动携带或回炉复测把屏蔽节点带回来。
+    _blocked = [n for n in verified if node_block_reason_of(n)]
+    if _blocked:
+        _blocked_set = set(map(id, _blocked))
+        verified = [n for n in verified if id(n) not in _blocked_set]
+        degraded = degraded + _blocked
+        _why = counts_by(_blocked, node_block_reason_of)
+        log(f"策略屏蔽: {len(_blocked)} 个节点被移除（{dict(_why)}）"
+            f" → 退回第二资产，不删除")
+
+    # 6.69d2) 物理指纹上限（2026-11-30）：与 LEGACY_STRICT_GATES 解耦，默认常开。
+    # 必须在 region/skip-cert 等硬门之后（否则被筛掉的节点会白占配额），
+    # 且必须在 carryover 配额之前（配额应看到真实存活集）。
+    # user_pool 豁免（2026-11-30 复核）：用户自备节点是地面真相，数量本来就
+    # 少，不该被供应商上限剪掉，也不该消耗上限名额——先摘出来，上限只在
+    # 其余（CI/池/库来源）节点上计算，再把豁免者接回。
+    if verified and getattr(config, "PHYSICAL_CAP_ENABLED", False):
+        _exempt = [n for n in verified if n.get("origin") == "user_pool"]
+        _capped_in = [n for n in verified if n.get("origin") != "user_pool"]
+        _pkept, _pkdrop = apply_physical_cap(_capped_in)
+        if _exempt:
+            _pkept = _pkept + _exempt
+        if _pkdrop:
+            verified = _pkept
+            degraded = degraded + _pkdrop
+            _pk = counts_by(_pkdrop,
+                            lambda n: provider_key(n.get("proxy") or {}) or "-")
+            _pnet = counts_by(
+                _pkdrop,
+                lambda n: _c24_of(str((n.get("proxy") or {}).get("server") or "")
+                                  .lower()) or "-")
+            log(f"物理指纹上限: {len(_pkdrop)} 个节点退回第二资产"
+                f"（供应商 ≤{getattr(config, 'MAX_NODES_PER_PROVIDER', 4)} / "
+                f"/24 ≤{getattr(config, 'MAX_NODES_PER_C24_FINAL', 4)}）；"
+                f"供应商 {dict(list(_pk.items())[:4])}，网段 {dict(list(_pnet.items())[:4])}")
 
     # 6.69f) 库节点配额（必须在**所有硬性排除之后**执行）
     #
@@ -4739,6 +5112,10 @@ def main() -> int:
             "unrecoverable": _pool_unrecoverable(workdir),
         },
         "published": False,
+        # 策略 canary（2026-11-30）：BLOCK_* 在「进测试集之前」的候选面上的
+        # 命中数。凭据轮换会让 provider 规则静默失效，这里就是失效的取证点
+        # ——连续多轮全 0 时 config.py 的屏蔽规则需要重新评估。
+        "policy_stats": {},
     }
     # 继承主资产归属信号（2026-10-17 修复）：从 release 现有 report 读取最近
     # 一次有效发布的时间/通过数。本轮通过数不足时，只要该信号仍新鲜，就保留
@@ -4748,6 +5125,16 @@ def main() -> int:
     mp_passed = int((prev_report or {}).get("main_asset_passed", 0) or 0)
     report["main_asset_published_at"] = mp_at
     report["main_asset_passed"] = mp_passed
+    # 策略 canary 落报告（2026-11-30）：候选集命中数在 3.35 步已算好；
+    # 这里再补一份「本轮最终集合」的命中数（应为 0——发布侧兜底已挡掉），
+    # 两份都写，凭据轮换时能立刻看出「候选命中归零 vs 最终命中>0」的差异方向。
+    report["policy_stats"] = {
+        "candidates": dict(ROUND_META.get("policy_stats") or {}),
+        "final": policy_canary_stats(verified),
+    }
+    if report["policy_stats"]["final"]:
+        log(f"警告: 策略屏蔽在最终集合仍有命中 {report['policy_stats']['final']}"
+            f"（发布侧兜底漏网？检查 node_block_reason_of 调用点）")
     report_path = os.path.join(workdir, config.VERIFICATION_REPORT_FILE)
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
@@ -4841,15 +5228,17 @@ def main() -> int:
             report["degraded_count"] = len(deg_sorted)
         else:
             log(f"警告: 第二资产上传失败（已重试）: {err}")
-    _upload_report(tag, report_path)
-    report["published"] = bool(uploaded)
-    report["main_assets"] = uploaded
+    # 2026-11-30：这里只记录「上传动作」的结果，**不写成功时间戳**。
+    # 旧代码在自校验之前就无条件写 main_asset_published_at=本轮起点，
+    # 发布失败（主资产缺失/为空）时 round_guard 也会把该轮当成功：清空
+    # fail_streak，并按资产新鲜跳过最多 4h（夜间 +8h）——订阅就停在旧内容
+    # 甚至 404 上。成功字段统一由下方自校验之后的 finalize 写入。
+    report["published"] = False
+    report["main_assets"] = list(uploaded)
     # 任务#116：记录上传失败的格式，便于排查「各格式内容不一致」
     # （实证 clash 502 后停留在上一轮 12 个旧节点，其余格式已是新的 2 个）。
     _want = [asset_by_fmt[f] for f in paths if asset_by_fmt.get(f)]
     report["main_assets_missing"] = [a for a in _want if a not in uploaded]
-    report["main_asset_published_at"] = stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
-    report["main_asset_passed"] = len(verified)
     # 节点库存档（任务#117）：把本轮通过 + 慢档的完整配置写进库，供后续轮次
     # 跨源复测。没有这层，节点滑出最近两轮资产后配置即永久丢失（实测 781 个
     # 历史通过节点全部失联），订阅数量只能随源波动。
@@ -4968,13 +5357,45 @@ def main() -> int:
             f"——客户端会拿不到订阅" +
             ("（主资产缺失，本轮判失败以便重试）" if _main_target in _missing else ""))
 
+    # 2026-11-30：自校验定成败，成功字段最后写。只有主 clash 在线且非空
+    # 才算本轮成功；成功时间用「校验通过时刻」而不是轮次起点（stamp）。
+    # 失败时保留继承的 mp_at/passed——round_guard 以该字段是否变化判刷新，
+    # 失败绝不能推进它（否则退避与「资产新鲜」判断同时失效）。
+    _pub_ok = bool(_main_target) and _main_target not in _missing
+    report["publish_ok"] = _pub_ok
+    report["published"] = _pub_ok
+    report["main_assets"] = [n for n in _expect
+                             if n != config.VERIFICATION_REPORT_FILE
+                             and n not in _missing]
+    report["main_assets_missing"] = [n for n in _expect
+                                     if n != config.VERIFICATION_REPORT_FILE
+                                     and n in _missing]
+    if _pub_ok:
+        report["main_asset_published_at"] = time.strftime(
+            "%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        report["main_asset_passed"] = len(verified)
+    else:
+        report["main_asset_published_at"] = mp_at
+        report["main_asset_passed"] = mp_passed
+    try:
+        with open(report_path, "w", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=1)
+        _upload_report(tag, report_path)
+    except Exception as e:  # noqa: BLE001 - 报告失败不能掩盖发布判定
+        log(f"警告: 最终报告写入/上传失败: {type(e).__name__}: {e}")
+
     # 断点续跑检查点清理（任务#120）：本轮已走完发布流程，检查点使命结束。
     # 必须清掉——否则下一轮若测试集签名恰好相同（如纯 carryover 轮），
     # 就会复用上一轮的判定结论，而项目口径是「活性由实时拨测决定」。
     if ckpt is not None:
         ckpt.clear()
     _pub_sandbox = len(verified) - len(pool_add)
-    if _missing and _main_target in _missing:
+    if not _pub_ok:
+        if _main_target is None:
+            log("发布失败: 未解析出主 clash 资产名，本轮判失败以便守护重试")
+        else:
+            log(f"发布失败: 主资产 {_main_target} 未在线"
+                f"（缺 {', '.join(_missing) or '未知'}），本轮判失败以便守护重试")
         return 5
     log(f"发布完成: {len(verified)} 个节点（发布集内沙箱来源 {_pub_sandbox} + "
         f"用户实测保活 {len(pool_add)}；本轮沙箱拨测通过 {len(passed)}），"

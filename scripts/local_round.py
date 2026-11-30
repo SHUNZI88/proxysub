@@ -28,6 +28,9 @@
 from __future__ import annotations
 
 import argparse
+import datetime
+import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -83,6 +86,161 @@ def health_need_ok(checked: int) -> int:
     return min(checked, max(2, (checked * 3 + 3) // 4))
 
 
+def stale_pool_wait_s(pool_age_h, max_age_h=None, wait_s=None) -> int:
+    """池子过旧时，启动 cn_probe 前等待 CI 重建的秒数（否则 0）。
+
+    2026-11-30：01:00 计划关机、07:30 开机，07:37 首轮池龄 5.28h。
+    pool_keepalive 刚发出重建请求，cn_probe 却立即在 load_ci_pool 判旧并
+    降级本机自抓（live_only）。CI 实测 build 17s + upload 3s，本机下载
+    10~30s，90s 足够；只影响「离线后首轮且池子 > POOL_MAX_AGE_H」。
+    """
+    max_age = float(max_age_h if max_age_h is not None
+                    else getattr(cn_probe.config, "POOL_MAX_AGE_H", 4.0))
+    wait = int(wait_s if wait_s is not None
+               else getattr(cn_probe.config, "POOL_STALE_WAIT_S", 0) or 0)
+    if pool_age_h is None or wait <= 0 or max_age <= 0:
+        return 0
+    return wait if float(pool_age_h) > max_age else 0
+
+
+def online_main_asset_problem(workdir: str) -> str:
+    """线上主资产是否缺失/与本地不一致；空串 = 未发现问题（2026-11-30）。
+
+    健康抽查原先只看本地 verified_clash.yaml：发布失败时本地是新的、线上仍是
+    旧内容或 404，抽查可能判「健康」，而 round_guard 又会被失败轮误写的成功
+    时间戳骗过，订阅就停在旧内容上。这里在抽查前先核对线上：
+      * 上一轮报告声明 main_assets_missing → 直接异常；
+      * 报告里的主资产在 release 上不存在/为空 → 异常；
+      * 主 clash 与本地大小不同（有 digest 时再比摘要）→ 异常。
+    没有本地报告时保持旧行为（返回空串），避免把报告缺失误判成发布失败。
+    """
+    try:
+        with open(os.path.join(workdir,
+                               cn_probe.config.VERIFICATION_REPORT_FILE),
+                  encoding="utf-8") as f:
+            rep = json.load(f) or {}
+    except Exception:
+        return ""
+    missing = [n for n in (rep.get("main_assets_missing") or [])
+               if str(n).startswith("p_")]
+    if missing:
+        return f"上一轮报告主资产缺失 {', '.join(missing[:3])}"
+    names = [n for n in (rep.get("main_assets") or []) if str(n).startswith("p_")]
+    if not names:
+        return ""
+    try:
+        assets = {a.get("name"): a for a in
+                  (cn_probe.gh_compat.release_assets(cn_probe.default_tag()) or [])}
+    except Exception as e:  # noqa: BLE001 - 读不到按异常处理，方向保守
+        return f"线上资产列表读取失败（{type(e).__name__}）"
+    if not assets:
+        return "线上资产列表为空或读取失败"
+    for name in names:
+        a = assets.get(name)
+        if a is None:
+            return f"线上主资产缺失 {name}"
+        if not str(name).endswith("_c.yaml"):
+            continue
+        local = os.path.join(workdir, "verified_clash.yaml")
+        if not os.path.exists(local):
+            continue
+        local_size = os.path.getsize(local)
+        remote_size = int(a.get("size") or 0)
+        if remote_size != local_size:
+            return f"线上 {name} 大小 {remote_size}B ≠ 本地 {local_size}B"
+        digest = str(a.get("digest") or "")
+        if digest.startswith("sha256:"):
+            with open(local, "rb") as f:
+                local_sha = hashlib.sha256(f.read()).hexdigest()
+            if local_sha != digest.split(":", 1)[1]:
+                return f"线上 {name} 内容摘要不一致"
+    return ""
+
+
+def ci_handoff_age_h() -> float | None:
+    """sub release 里 pending_probe.json 的龄期（小时）；读不到返回 None。
+
+    为什么看 pending_probe 而不是 dashboard.html（2026-11-30）：两者都由
+    daily-update 的 publish job 写，但 dashboard 那一步 continue-on-error=true
+    且写在发布之后——pending 在、dashboard 旧只是面板旧；pending 旧才是
+    整条 CI 管线（候选集/交接/状态文件）停了。
+    """
+    assets = cn_probe.release_assets(cn_probe.default_tag())
+    stamp = cn_probe.pending_asset_stamp(
+        assets or [], cn_probe.config.PENDING_PROBE_FILE)
+    ts = cn_probe.parse_ts(stamp) if stamp else None
+    if ts is None:
+        return None
+    return (datetime.datetime.now(datetime.timezone.utc)
+            - ts).total_seconds() / 3600.0
+
+
+def _ci_publish_enabled() -> bool:
+    """anti_crawl.json 是否真的期望 CI 发布；读不到按 True 处理（不空转补触发）。
+
+    daily-update 的发布步骤在配置损坏时现在会 exit 1（2026-11-30 分诊改造），
+    也就是说「配置坏了」在 GitHub 侧是红的、可见的；本机心跳只在「发布被
+    人为关掉」时跳过补触发，其余情况照常触发。
+    """
+    try:
+        with open(os.path.join(cn_probe.REPO_ROOT, "anti_crawl.json"),
+                  encoding="utf-8") as f:
+            cfg = json.load(f)
+        return bool(cfg.get("enabled") and cfg.get("publish_release", True))
+    except Exception:
+        return True
+
+
+def ci_handoff_keepalive(workdir: str, logger=None,
+                         now_h: float | None = None) -> str:
+    """CI 心跳自愈（2026-11-30）：daily-update 断链超过阈值时补触发。
+
+    实证断链无人发现：2026-11-30 14:53Z pending_probe.json 龄期 15.81h，
+    当天 04:17Z/10:17Z 两个定时槽都没响，本机小时轮每小时都在跑却从不读
+    这个信号。与 pool_keepalive 平级：一次资产列表读取 + 必要时一次
+    workflow_dispatch（与池子共用 gh_compat.dispatch_workflow 的重试与
+    分类），失败只写一行，绝不影响本轮决策。冷却落在 workdir 盖章文件里。
+    """
+    _log = logger or (lambda m: None)
+    if not getattr(cn_probe.config, "CI_HANDOFF_STALE_H", 0):
+        return "关闭（CI_HANDOFF_STALE_H=0）"
+    if not _ci_publish_enabled():
+        return "跳过（发布被人为关闭）"
+    try:
+        age = ci_handoff_age_h()
+    except Exception as e:  # noqa: BLE001 - 心跳失败绝不影响本轮
+        return f"读取龄期失败（{type(e).__name__}: {e}）"
+    if age is None:
+        return "pending_probe.json 不在 release 上（CI 从未成功发布过），不触发"
+    stale_h = float(getattr(cn_probe.config, "CI_HANDOFF_STALE_H", 9.0))
+    if age <= stale_h:
+        return f"正常（龄期 {age:.1f}h ≤ {stale_h}h）"
+    # 过旧 → 补触发（带冷却）。盖章文件与 round_guard 状态同目录。
+    cd_h = float(getattr(cn_probe.config, "CI_HANDOFF_COOLDOWN_H", 3.0))
+    stamp_path = os.path.join(workdir, "ci_handoff_dispatch.json")
+    now = now_h if now_h is not None else time.time() / 3600.0
+    try:
+        with open(stamp_path, encoding="utf-8") as f:
+            last = float((json.load(f) or {}).get("ts_epoch_h") or 0.0)
+    except Exception:
+        last = 0.0
+    if last and cd_h > 0 and now - last < cd_h:
+        return f"过旧（{age:.1f}h > {stale_h}h），{now - last:.1f}h 前刚补触发，冷却中"
+    ok, msg = True, ""
+    try:
+        ok, msg = cn_probe.gh_compat.dispatch_workflow(
+            getattr(cn_probe.config, "DAILY_WORKFLOW", "daily-update.yml"))
+    except Exception as e:  # noqa: BLE001
+        ok, msg = False, f"{type(e).__name__}: {e}"
+    try:
+        with open(stamp_path, "w", encoding="utf-8") as f:
+            json.dump({"ts_epoch_h": now, "ok": bool(ok), "msg": msg[:200]}, f)
+    except OSError:
+        pass
+    return (f"过旧（{age:.1f}h > {stale_h}h）→ 补触发 daily-update "
+            f"{'成功' if ok else '失败'}：{msg}")
+
+
 def quick_health(workdir: str, sample: int = 0, ttfb_max: int | None = None,
                 timeout: float = 3.0) -> dict:
     """抽查已发布集合，判断列表是否已经「腐烂」（任务#137）。
@@ -102,6 +260,11 @@ def quick_health(workdir: str, sample: int = 0, ttfb_max: int | None = None,
     **健康线 2026-11-27 从 2/3 提到 3/4**：用户实测 32 个里 20+ 超时是明确
     不可接受；6 个里 4 个可用不再是健康，而是「已经死了一大批」。
     """
+    _online = online_main_asset_problem(workdir)
+    if _online:
+        # 本地再健康也没用——客户端读的是线上资产。
+        return {"checked": 0, "usable": 0, "degraded": True,
+                "why": f"线上主资产异常（{_online}）→ 提前重发"}
     lim = int(ttfb_max or getattr(cn_probe.config, "TARGET_TTFB_MAX_MS", 2000))
     probe_url = cn_probe.GENERATE_204
     path = os.path.join(workdir, "verified_clash.yaml")
@@ -223,12 +386,23 @@ def main(argv: list[str] | None = None) -> int:
     # 无人接收，于是保活是否生效在 local_round.log 里**完全不可见**——今早
     # 池子 4.5h 没刷新却查不到任何痕迹，就是这么来的。此处把返回值落到
     # local_round.log，让「保活跑了 / 没跑 / 龄期多少」永久可审计。
+    _age = None
     try:
         _age = cn_probe.pool_keepalive(workdir, logger=log)
         log("池子保活：" + (f"CI 池龄期 {_age:.2f}h" if _age is not None
                             else "读取龄期失败（下载 pool.json.gz 未成功）"))
     except Exception as e:  # noqa: BLE001 - 保活失败绝不影响本轮决策
         log(f"池子保活失败（{type(e).__name__}: {e}），不影响本轮决策")
+
+    # CI 心跳自愈（2026-11-30）：pool_keepalive 只看 pool.json.gz 的龄期；
+    # pending_probe.json 的龄期才是「daily-update 主链是否活着」的信号。
+    # 实证 2026-11-30：该资产停更 15.8h（当天两个定时槽都没响）而池子保活
+    # 一直在正常触发——链路下半截活着掩盖了上半截死了。阈值/冷却见
+    # config.CI_HANDOFF_STALE_H / CI_HANDOFF_COOLDOWN_H。
+    try:
+        log("CI 心跳：" + ci_handoff_keepalive(workdir, logger=log))
+    except Exception as e:  # noqa: BLE001 - 心跳失败绝不影响本轮决策
+        log(f"CI 心跳失败（{type(e).__name__}: {e}），不影响本轮决策")
 
     if not args.force:
         ok, why = round_guard.decide(workdir, stale_h=args.stale_h)
@@ -262,6 +436,15 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
         if ok:
             log(f"决策：补跑（{why}）")
+
+    # 离线后首轮兜底（2026-11-30）：池子超过可用上限时，pool_keepalive 刚发出
+    # 重建请求；直接开跑会被 cn_probe 判旧并降级本机自抓。只在这种情况下等。
+    _wait_s = stale_pool_wait_s(_age)
+    if _wait_s:
+        _max_age = float(getattr(cn_probe.config, "POOL_MAX_AGE_H", 4.0))
+        log(f"池子过旧（{_age:.2f}h > {_max_age:.1f}h），"
+            f"等待 CI 重建 {_wait_s}s 后再开跑")
+        time.sleep(_wait_s)
 
     round_guard.note_attempt(workdir)
     env = dict(os.environ)
