@@ -9,17 +9,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 100,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-27",
-          "count": 96,
-          "usable": 5,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-11-28",
           "count": 96,
@@ -67,6 +60,13 @@
           "count": 103,
           "usable": 8,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 104,
+          "usable": 5,
+          "unique_new": 2,
           "tamper": 0
         }
       ]
@@ -80,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 100,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-27",
-          "count": 96,
-          "usable": 5,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-11-28",
           "count": 96,
@@ -139,6 +132,13 @@
           "usable": 8,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 104,
+          "usable": 5,
+          "unique_new": 2,
+          "tamper": 0
         }
       ]
     },
@@ -151,17 +151,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 23,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-27",
-          "count": 23,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-11-28",
           "count": 23,
@@ -207,6 +200,13 @@
         {
           "date": "2026-11-29",
           "count": 41,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 30,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
@@ -222,17 +222,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 23,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-27",
-          "count": 23,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-11-28",
           "count": 23,
@@ -281,6 +274,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 30,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -293,17 +293,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 24,
-      "runs": 8,
-      "good_streak": 0,
+      "runs": 9,
+      "good_streak": 1,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-27",
-          "count": 24,
-          "usable": 4,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-11-28",
           "count": 24,
@@ -352,6 +345,13 @@
           "usable": 3,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 29,
+          "usable": 8,
+          "unique_new": 7,
+          "tamper": 0
         }
       ]
     },
@@ -364,17 +364,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 24,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-27",
-          "count": 24,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-11-28",
           "count": 25,
@@ -420,6 +413,13 @@
         {
           "date": "2026-11-29",
           "count": 39,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 30,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
@@ -435,17 +435,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 24,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-27",
-          "count": 24,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-11-28",
           "count": 25,
@@ -494,6 +487,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 30,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -506,7 +506,7 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 2476,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -558,6 +558,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 2500,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -570,7 +577,7 @@
       "required_runs": 5,
       "first_seen": "2026-11-27",
       "initial_nodes": 542,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -622,6 +629,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 598,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -634,7 +648,7 @@
       "required_runs": 3,
       "first_seen": "2026-11-27",
       "initial_nodes": 100,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -686,6 +700,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 100,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -698,7 +719,7 @@
       "required_runs": 3,
       "first_seen": "2026-11-27",
       "initial_nodes": 786,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -750,6 +771,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 786,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -762,7 +790,7 @@
       "required_runs": 3,
       "first_seen": "2026-11-27",
       "initial_nodes": 47,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -810,6 +838,13 @@
         },
         {
           "date": "2026-11-29",
+          "count": 47,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
           "count": 47,
           "usable": 0,
           "unique_new": 0,
@@ -826,7 +861,7 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 818,
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -870,6 +905,13 @@
           "count": 693,
           "usable": 19,
           "unique_new": 3,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 694,
+          "usable": 12,
+          "unique_new": 0,
           "tamper": 0
         }
       ]
@@ -883,7 +925,7 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 818,
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -928,6 +970,13 @@
           "usable": 19,
           "unique_new": 3,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 694,
+          "usable": 12,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -940,7 +989,7 @@
       "required_runs": 3,
       "first_seen": "2026-11-28",
       "initial_nodes": 1552,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -971,6 +1020,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 1863,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -983,7 +1039,7 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 965,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -1014,6 +1070,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 787,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -1026,7 +1089,7 @@
       "required_runs": 3,
       "first_seen": "2026-11-28",
       "initial_nodes": 11759,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -1057,6 +1120,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 11814,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -1069,7 +1139,7 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 500,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -1089,6 +1159,13 @@
         },
         {
           "date": "2026-11-29",
+          "count": 500,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
           "count": 500,
           "usable": 0,
           "unique_new": 0,
@@ -1105,13 +1182,20 @@
       "required_runs": 3,
       "first_seen": "2026-11-28",
       "initial_nodes": 1326,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-11-29",
           "count": 1454,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 1401,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
@@ -1127,8 +1211,8 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 129,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -1136,6 +1220,13 @@
           "count": 153,
           "usable": 15,
           "unique_new": 6,
+          "tamper": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 160,
+          "usable": 20,
+          "unique_new": 9,
           "tamper": 0
         }
       ]

@@ -1,24 +1,24 @@
 # proxysub 健康报告
 
-更新时间：2026-11-29 23:05 UTC
+更新时间：2026-11-30 15:52 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**209**（合规 96，高风险隔离 113）
-- 真实拨测通过率：**34.2%**（368/1077）
-- TCP 存活：6191 | 正式源 37 个 | 候选源 21 个
+- 最终节点：**213**（合规 143，高风险隔离 70）
+- 真实拨测通过率：**34.7%**（382/1100）
+- TCP 存活：5825 | 正式源 37 个 | 候选源 21 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| Hysteria2 | 75 |
-| VLESS-Reality | 72 |
-| VLESS-TLS | 37 |
-| Anytls | 12 |
-| Trojan | 9 |
-| Ss | 4 |
+| VLESS-Reality | 128 |
+| VLESS-TLS | 34 |
+| Hysteria2 | 23 |
+| Anytls | 13 |
+| Trojan | 12 |
+| Ss | 3 |
 
 ## 区域分布
 
@@ -28,27 +28,26 @@
 | 🇯🇵 日本 | 35 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇭🇰 香港 | 25 |
-| 🇹🇼 台湾 | 11 |
-| 🇰🇷 韩国 | 10 |
+| 🇭🇰 香港 | 27 |
+| 🇹🇼 台湾 | 14 |
+| 🇰🇷 韩国 | 9 |
 | 🇬🇧 英国 | 8 |
 
 ## 源贡献 Top 10（正式源）
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `Au1rxx/free-vpn-subscriptions` | 102 | 68 | 604 |
-| `Au1rxx/free-vpn-subscriptions` | 99 | 462 | 967 |
-| `Au1rxx/free-vpn-subscriptions` | 95 | 274 | 573 |
-| `FlyingDashie/Free-node-autotest` | 78 | 135 | 242 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 62 | 206 | 966 |
-| `yy1588133/proxy-pool` | 50 | 4 | 485 |
-| `https://git.io/emzclash` | 47 | 0 | 245 |
-| `yafeisun/v2raynode` | 37 | 735 | 918 |
-| `kooker/FreeSubsCheck` | 31 | 19 | 267 |
-| `ermaozi/get_subscribe` | 30 | 56 | 281 |
+| `Au1rxx/free-vpn-subscriptions` | 199 | 570 | 885 |
+| `Au1rxx/free-vpn-subscriptions` | 66 | 34 | 464 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 51 | 30 | 1042 |
+| `Au1rxx/free-vpn-subscriptions` | 49 | 196 | 608 |
+| `FlyingDashie/Free-node-autotest` | 36 | 108 | 242 |
+| `yy1588133/proxy-pool` | 35 | 6 | 411 |
+| `kooker/FreeSubsCheck` | 23 | 25 | 285 |
+| `ermaozi/get_subscribe` | 23 | 18 | 301 |
+| `https://git.io/emzclash` | 23 | 8 | 247 |
+| `bily1258-design/beimi` | 22 | 407 | 469 |
 
 ## 警告
 
 - 本轮无源被淘汰
-- 可疑源结构：Au1rxx: template_cluster:fbc280a6:118.253.167.0/24(27/27),template_cluster:5482e58f:42.51.25.0/24(22/22); mfuu: cluster_24:202.50.253.0/24,template_cluster:e67f6d48:202.50.253.0/24(25/29); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(78/152)
