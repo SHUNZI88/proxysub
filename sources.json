@@ -15,13 +15,6 @@
       "probation_runs": 3
     },
     {
-      "url": "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml",
-      "origin": "rehab",
-      "added": "2026-11-06",
-      "rehab_from": "zero_unique_contribution:16runs",
-      "rehab_date": "2026-11-06"
-    },
-    {
       "url": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml",
       "origin": "rehab",
       "added": "2026-11-06",
@@ -232,6 +225,13 @@
       "added": "2026-11-24",
       "repo": "v2raydog-node/free-nodes",
       "probation_runs": 8
+    },
+    {
+      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml",
+      "origin": "discovered",
+      "added": "2026-12-01",
+      "repo": "haiwanai/free-nodes",
+      "probation_runs": 5
     }
   ],
   "removed": [
@@ -371,6 +371,12 @@
       "url": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.yml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-11-25",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2026-12-01",
       "mv": 3
     }
   ],
