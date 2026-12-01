@@ -1,25 +1,24 @@
 # proxysub 健康报告
 
-更新时间：2026-11-30 21:42 UTC
+更新时间：2026-12-01 07:20 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**203**（合规 115，高风险隔离 88）
-- 真实拨测通过率：**40.5%**（445/1100）
-- TCP 存活：5519 | 正式源 37 个 | 候选源 22 个
+- 最终节点：**212**（合规 149，高风险隔离 63）
+- 真实拨测通过率：**32.7%**（368/1127）
+- TCP 存活：5850 | 正式源 35 个 | 候选源 31 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 95 |
-| Hysteria2 | 52 |
-| VLESS-TLS | 36 |
-| Anytls | 11 |
-| Trojan | 6 |
-| Ss | 2 |
-| Tuic | 1 |
+| VLESS-Reality | 133 |
+| VLESS-TLS | 43 |
+| Anytls | 12 |
+| Trojan | 11 |
+| Hysteria2 | 8 |
+| Ss | 5 |
 
 ## 区域分布
 
@@ -29,27 +28,27 @@
 | 🇯🇵 日本 | 35 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇭🇰 香港 | 26 |
-| 🇰🇷 韩国 | 8 |
+| 🇭🇰 香港 | 24 |
+| 🇹🇼 台湾 | 13 |
+| 🇰🇷 韩国 | 12 |
 | 🇬🇧 英国 | 8 |
-| 🇹🇼 台湾 | 6 |
 
 ## 源贡献 Top 10（正式源）
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `Au1rxx/free-vpn-subscriptions` | 209 | 447 | 756 |
-| `Au1rxx/free-vpn-subscriptions` | 91 | 463 | 833 |
-| `Au1rxx/free-vpn-subscriptions` | 85 | 52 | 446 |
-| `FlyingDashie/Free-node-autotest` | 69 | 100 | 218 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 50 | 11 | 1030 |
-| `yy1588133/proxy-pool` | 38 | 58 | 407 |
-| `https://git.io/emzclash` | 29 | 1 | 244 |
-| `Leechuihui/FreeHarbor` | 28 | 60 | 109 |
-| `bily1258-design/beimi` | 26 | 407 | 465 |
-| `ermaozi/get_subscribe` | 23 | 69 | 296 |
+| `Au1rxx/free-vpn-subscriptions` | 103 | 492 | 741 |
+| `FlyingDashie/Free-node-autotest` | 74 | 125 | 254 |
+| `OgdenThomas/freesub` | 66 | 167 | 203 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 35 | 120 | 1026 |
+| `Au1rxx/free-vpn-subscriptions` | 34 | 68 | 519 |
+| `yy1588133/proxy-pool` | 31 | 52 | 404 |
+| `free18/v2ray` | 28 | 134 | 250 |
+| `Au1rxx/free-vpn-subscriptions` | 25 | 583 | 1013 |
+| `https://git.io/emzclash` | 23 | 10 | 239 |
+| `kooker/FreeSubsCheck` | 19 | 35 | 263 |
 
 ## 警告
 
 - 本轮无源被淘汰
-- 可疑源结构：Au1rxx: template_cluster:fbc280a6:118.253.167.0/24(31/31),template_cluster:3b58884b:45.67.201.0/24(12/21),template_cluster:5482e58f:42.51.25.0/24(22/22)
+- 可疑源结构：bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/22); Au1rxx: template_cluster:fbc280a6:118.253.167.0/24(33/33),template_cluster:3b58884b:45.67.201.0/24(12/23),template_cluster:5482e58f:42.51.25.0/24(22/22)
