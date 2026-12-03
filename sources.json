@@ -214,12 +214,6 @@
       "rehab_reason": "cn_judgement_invalidated_20261121"
     },
     {
-      "url": "https://raw.githubusercontent.com/ovmvo/FreeSub/main/sub/permanent/mihomo.yaml",
-      "origin": "rehab",
-      "added": "2026-11-21",
-      "rehab_reason": "cn_judgement_invalidated_20261121"
-    },
-    {
       "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
       "origin": "discovered",
       "added": "2026-11-24",
@@ -384,6 +378,12 @@
       "url": "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-01",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ovmvo/FreeSub/main/sub/permanent/mihomo.yaml",
+      "reason": "zero_real_ok:4runs",
+      "date": "2026-12-03",
       "mv": 3
     }
   ],

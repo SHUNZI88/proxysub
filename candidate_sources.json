@@ -1,147 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt": {
-      "repo": "chenzhihan1751-cyber/node-sub-zixf",
-      "stars": 10,
-      "repo_created": "2026-10-10T09:35:42Z",
-      "reputation": "low",
-      "reputation_note": "stars=10,age=48d",
-      "required_runs": 5,
-      "first_seen": "2026-11-28",
-      "initial_nodes": 818,
-      "runs": 15,
-      "good_streak": 1,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-11-30",
-          "count": 694,
-          "usable": 17,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-01",
-          "count": 863,
-          "usable": 12,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-01",
-          "count": 863,
-          "usable": 18,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 845,
-          "usable": 11,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 845,
-          "usable": 46,
-          "unique_new": 32,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 845,
-          "usable": 44,
-          "unique_new": 23,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 845,
-          "usable": 16,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 782,
-          "usable": 39,
-          "unique_new": 22,
-          "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt": {
-      "repo": "chenzhihan1751-cyber/node-sub-zixf",
-      "stars": 10,
-      "repo_created": "2026-10-10T09:35:42Z",
-      "reputation": "low",
-      "reputation_note": "stars=10,age=48d",
-      "required_runs": 5,
-      "first_seen": "2026-11-28",
-      "initial_nodes": 818,
-      "runs": 15,
-      "good_streak": 1,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-11-30",
-          "count": 694,
-          "usable": 17,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-01",
-          "count": 863,
-          "usable": 12,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-01",
-          "count": 863,
-          "usable": 18,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 845,
-          "usable": 11,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 845,
-          "usable": 46,
-          "unique_new": 32,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-02",
-          "count": 845,
-          "usable": 44,
-          "unique_new": 23,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 845,
-          "usable": 16,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 782,
-          "usable": 39,
-          "unique_new": 22,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/proxy-free/free-proxy-list/main/proxies.json": {
       "repo": "proxy-free/free-proxy-list",
       "stars": 21,
@@ -151,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-11-28",
       "initial_nodes": 1552,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-30",
-          "count": 1863,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-01",
           "count": 1696,
@@ -210,6 +61,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 1430,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -222,18 +80,11 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 965,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
-          "date": "2026-11-30",
-          "count": 787,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-01",
           "count": 787,
           "usable": 0,
@@ -263,6 +114,13 @@
         },
         {
           "date": "2026-12-02",
+          "count": 787,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
           "count": 787,
           "usable": 0,
           "unique_new": 0,
@@ -293,17 +151,10 @@
       "required_runs": 3,
       "first_seen": "2026-11-28",
       "initial_nodes": 11759,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-30",
-          "count": 11814,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-01",
           "count": 11855,
@@ -352,6 +203,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 11777,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -364,18 +222,11 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 500,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
-          "date": "2026-11-30",
-          "count": 500,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-01",
           "count": 500,
           "usable": 0,
@@ -405,6 +256,13 @@
         },
         {
           "date": "2026-12-02",
+          "count": 500,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
           "count": 500,
           "usable": 0,
           "unique_new": 0,
@@ -435,17 +293,10 @@
       "required_runs": 3,
       "first_seen": "2026-11-28",
       "initial_nodes": 1326,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-11-30",
-          "count": 1423,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-01",
           "count": 1537,
@@ -494,6 +345,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 1355,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -506,8 +364,8 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 129,
-      "runs": 5,
-      "good_streak": 1,
+      "runs": 6,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -544,6 +402,13 @@
           "usable": 36,
           "unique_new": 24,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 137,
+          "usable": 26,
+          "unique_new": 15,
+          "tamper": 0
         }
       ]
     },
@@ -556,7 +421,7 @@
       "required_runs": 3,
       "first_seen": "2026-11-30",
       "initial_nodes": 134,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -587,6 +452,13 @@
           "usable": 16,
           "unique_new": 2,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 97,
+          "usable": 11,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -599,7 +471,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -615,6 +487,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -628,7 +507,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -645,6 +524,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -657,8 +543,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 47,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -666,6 +552,13 @@
           "count": 40,
           "usable": 6,
           "unique_new": 6,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 26,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -679,8 +572,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 47,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -688,6 +581,13 @@
           "count": 40,
           "usable": 6,
           "unique_new": 6,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 26,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -701,7 +601,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -710,6 +610,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -723,7 +630,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -732,6 +639,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -745,10 +659,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 354,
-      "runs": 0,
-      "good_streak": 0,
+      "runs": 1,
+      "good_streak": 1,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-03",
+          "count": 200,
+          "usable": 45,
+          "unique_new": 33,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt": {
       "repo": "Leechuihui/FreeHarbor",
@@ -759,38 +681,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 325,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
-    },
-    "https://raw.githubusercontent.com/nimazolfaghari66-sketch/iran-vpn-radar/main/subscriptions/candidates/all": {
-      "repo": "nimazolfaghari66-sketch/iran-vpn-radar",
-      "stars": 1,
-      "repo_created": "2026-11-10T03:40:57Z",
-      "reputation": "low",
-      "reputation_note": "stars=1,age=21d",
-      "required_runs": 5,
-      "first_seen": "2026-12-01",
-      "initial_nodes": 2922,
-      "runs": 0,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": []
-    },
-    "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/nodetest/nodetest.txt": {
-      "repo": "mhmdxahmd/mafly",
-      "stars": 174,
-      "repo_created": "2026-07-06T11:06:18Z",
-      "reputation": "ok",
-      "reputation_note": "stars=174,age=148d",
-      "required_runs": 3,
-      "first_seen": "2026-12-02",
-      "initial_nodes": 85,
-      "runs": 0,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-03",
+          "count": 181,
+          "usable": 4,
+          "unique_new": 4,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/cx/Base64": {
       "repo": "mhmdxahmd/mafly",
@@ -801,10 +703,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-02",
       "initial_nodes": 25,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-03",
+          "count": 25,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/all.txt": {
       "repo": "Z-ikko/ZikkO-Vpn-configs",
@@ -1100,6 +1010,30 @@
       "reason": "no_stable_contribution",
       "date": "2026-12-03",
       "repo": "yafeisun/v2raynode",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-03",
+      "repo": "chenzhihan1751-cyber/node-sub-zixf",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/v2ray.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-03",
+      "repo": "chenzhihan1751-cyber/node-sub-zixf",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/nimazolfaghari66-sketch/iran-vpn-radar/main/subscriptions/candidates/all": {
+      "reason": "honeypot_structure:template_cluster:769e88a9:23.191.200.0/24(67/67);template_cluster:5b48490c:103.106.229.0/24(18/34);template_cluster:585a0253:157.254.38.0/24(14/23);template_cluster:fbc280a6:118.253.167.0/24(20/20);template_cluster:5482e58f:42.51.25.0/24(22/22)",
+      "date": "2026-12-03",
+      "repo": "nimazolfaghari66-sketch/iran-vpn-radar",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/mhmdxahmd/mafly/main/nodetest/nodetest.txt": {
+      "reason": "honeypot_structure:shared_cred:85/85",
+      "date": "2026-12-03",
+      "repo": "mhmdxahmd/mafly",
       "mv": 3
     }
   }
