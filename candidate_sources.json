@@ -9,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-11-28",
       "initial_nodes": 1326,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-02",
-          "count": 1354,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-02",
           "count": 1228,
@@ -68,6 +61,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 1154,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-11-28",
       "initial_nodes": 129,
-      "runs": 9,
-      "good_streak": 2,
+      "runs": 10,
+      "good_streak": 3,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-02",
-          "count": 160,
-          "usable": 29,
-          "unique_new": 20,
-          "tamper": 0
-        },
         {
           "date": "2026-12-02",
           "count": 148,
@@ -139,6 +132,13 @@
           "usable": 34,
           "unique_new": 20,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 122,
+          "usable": 31,
+          "unique_new": 17,
+          "tamper": 0
         }
       ]
     },
@@ -151,17 +151,10 @@
       "required_runs": 3,
       "first_seen": "2026-11-30",
       "initial_nodes": 134,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-02",
-          "count": 111,
-          "usable": 9,
-          "unique_new": 1,
-          "tamper": 0
-        },
         {
           "date": "2026-12-02",
           "count": 90,
@@ -210,6 +203,13 @@
           "usable": 12,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 87,
+          "usable": 13,
+          "unique_new": 2,
+          "tamper": 0
         }
       ]
     },
@@ -222,7 +222,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -266,6 +266,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -279,6 +286,184 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
+      "runs": 7,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "count": 20,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 20,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt": {
+      "repo": "grisha-seleznev/free-vless-keys-russia",
+      "stars": 6,
+      "repo_created": "2026-11-02T20:50:07Z",
+      "reputation": "low",
+      "reputation_note": "stars=6,age=28d",
+      "required_runs": 5,
+      "first_seen": "2026-12-01",
+      "initial_nodes": 47,
+      "runs": 6,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "count": 40,
+          "usable": 6,
+          "unique_new": 6,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 26,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 13,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 2,
+          "unique_new": 2,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 18,
+          "usable": 2,
+          "unique_new": 2,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt": {
+      "repo": "grisha-seleznev/free-vless-keys-russia",
+      "stars": 6,
+      "repo_created": "2026-11-02T20:50:07Z",
+      "reputation": "low",
+      "reputation_note": "stars=6,age=28d",
+      "required_runs": 5,
+      "first_seen": "2026-12-01",
+      "initial_nodes": 47,
+      "runs": 6,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [
+        {
+          "date": "2026-12-03",
+          "count": 40,
+          "usable": 6,
+          "unique_new": 6,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 26,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 13,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 2,
+          "unique_new": 2,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 18,
+          "usable": 2,
+          "unique_new": 2,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/base64.txt": {
+      "repo": "Andrejewild/happ-v2rayng-configs",
+      "stars": 5,
+      "repo_created": "2026-10-20T13:03:45Z",
+      "reputation": "low",
+      "reputation_note": "stars=5,age=41d",
+      "required_runs": 5,
+      "first_seen": "2026-12-01",
+      "initial_nodes": 20,
       "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
@@ -293,13 +478,6 @@
         {
           "date": "2026-12-03",
           "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 20,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -324,155 +502,12 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt": {
-      "repo": "grisha-seleznev/free-vless-keys-russia",
-      "stars": 6,
-      "repo_created": "2026-11-02T20:50:07Z",
-      "reputation": "low",
-      "reputation_note": "stars=6,age=28d",
-      "required_runs": 5,
-      "first_seen": "2026-12-01",
-      "initial_nodes": 47,
-      "runs": 5,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-03",
-          "count": 40,
-          "usable": 6,
-          "unique_new": 6,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 26,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
         },
         {
           "date": "2026-12-04",
-          "count": 13,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 18,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt": {
-      "repo": "grisha-seleznev/free-vless-keys-russia",
-      "stars": 6,
-      "repo_created": "2026-11-02T20:50:07Z",
-      "reputation": "low",
-      "reputation_note": "stars=6,age=28d",
-      "required_runs": 5,
-      "first_seen": "2026-12-01",
-      "initial_nodes": 47,
-      "runs": 5,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-03",
-          "count": 40,
-          "usable": 6,
-          "unique_new": 6,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
-          "count": 26,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 13,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 18,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/base64.txt": {
-      "repo": "Andrejewild/happ-v2rayng-configs",
-      "stars": 5,
-      "repo_created": "2026-10-20T13:03:45Z",
-      "reputation": "low",
-      "reputation_note": "stars=5,age=41d",
-      "required_runs": 5,
-      "first_seen": "2026-12-01",
-      "initial_nodes": 20,
-      "runs": 5,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-03",
-          "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-03",
           "count": 20,
           "usable": 1,
           "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 0,
-          "unique_new": 0,
           "tamper": 0
         }
       ]
@@ -486,7 +521,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -524,48 +559,12 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml": {
-      "repo": "Leechuihui/FreeHarbor",
-      "stars": 2,
-      "repo_created": "2026-11-20T18:20:24Z",
-      "reputation": "low",
-      "reputation_note": "stars=2,age=10d",
-      "required_runs": 5,
-      "first_seen": "2026-12-01",
-      "initial_nodes": 354,
-      "runs": 4,
-      "good_streak": 4,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-03",
-          "count": 200,
-          "usable": 45,
-          "unique_new": 33,
-          "tamper": 0
         },
         {
           "date": "2026-12-04",
-          "count": 200,
-          "usable": 45,
-          "unique_new": 33,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 200,
-          "usable": 39,
-          "unique_new": 29,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 200,
-          "usable": 36,
-          "unique_new": 21,
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -579,8 +578,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 325,
-      "runs": 4,
-      "good_streak": 2,
+      "runs": 5,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -610,6 +609,13 @@
           "usable": 8,
           "unique_new": 8,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 184,
+          "usable": 3,
+          "unique_new": 3,
+          "tamper": 0
         }
       ]
     },
@@ -622,12 +628,19 @@
       "required_runs": 3,
       "first_seen": "2026-12-02",
       "initial_nodes": 25,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-03",
+          "count": 25,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
           "count": 25,
           "usable": 0,
           "unique_new": 0,
@@ -665,8 +678,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-02",
       "initial_nodes": 1228,
-      "runs": 3,
-      "good_streak": 3,
+      "runs": 4,
+      "good_streak": 4,
       "fail_streak": 0,
       "history": [
         {
@@ -689,6 +702,13 @@
           "usable": 35,
           "unique_new": 24,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 1433,
+          "usable": 34,
+          "unique_new": 23,
+          "tamper": 0
         }
       ]
     },
@@ -701,7 +721,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-02",
       "initial_nodes": 120,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -725,6 +745,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 120,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -737,7 +764,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-02",
       "initial_nodes": 120,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -761,6 +788,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 120,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -773,7 +807,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-03",
       "initial_nodes": 179,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -797,6 +831,13 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 186,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -809,7 +850,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-03",
       "initial_nodes": 179,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -818,6 +859,13 @@
           "count": 184,
           "usable": 1,
           "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 186,
+          "usable": 0,
+          "unique_new": 0,
           "tamper": 0
         }
       ]
@@ -831,8 +879,8 @@
       "required_runs": 3,
       "first_seen": "2026-12-03",
       "initial_nodes": 467,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -841,10 +889,46 @@
           "usable": 30,
           "unique_new": 26,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 434,
+          "usable": 24,
+          "unique_new": 18,
+          "tamper": 0
         }
       ]
     },
     "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt": {
+      "repo": "ProblemTheCode/SylphNet-public",
+      "stars": 15,
+      "repo_created": "2026-09-06T18:44:02Z",
+      "reputation": "ok",
+      "reputation_note": "stars=15,age=88d",
+      "required_runs": 3,
+      "first_seen": "2026-12-04",
+      "initial_nodes": 319,
+      "runs": 2,
+      "good_streak": 2,
+      "fail_streak": 0,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "count": 209,
+          "usable": 23,
+          "unique_new": 13,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 209,
+          "usable": 26,
+          "unique_new": 16,
+          "tamper": 0
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub_plain.txt": {
       "repo": "ProblemTheCode/SylphNet-public",
       "stars": 15,
       "repo_created": "2026-09-06T18:44:02Z",
@@ -860,25 +944,11 @@
         {
           "date": "2026-12-04",
           "count": 209,
-          "usable": 23,
-          "unique_new": 13,
+          "usable": 26,
+          "unique_new": 16,
           "tamper": 0
         }
       ]
-    },
-    "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub_plain.txt": {
-      "repo": "ProblemTheCode/SylphNet-public",
-      "stars": 15,
-      "repo_created": "2026-09-06T18:44:02Z",
-      "reputation": "ok",
-      "reputation_note": "stars=15,age=88d",
-      "required_runs": 3,
-      "first_seen": "2026-12-04",
-      "initial_nodes": 319,
-      "runs": 0,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": []
     },
     "https://raw.githubusercontent.com/mehrdadmb2/V2ray_Sub/main/Mix.txt": {
       "repo": "mehrdadmb2/V2ray_Sub",
