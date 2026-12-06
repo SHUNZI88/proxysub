@@ -1,76 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt": {
-      "repo": "haiwanai/free-nodes",
-      "stars": 1,
-      "repo_created": "2026-11-19T09:09:23Z",
-      "reputation": "low",
-      "reputation_note": "stars=1,age=9d",
-      "required_runs": 5,
-      "first_seen": "2026-11-28",
-      "initial_nodes": 129,
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-04",
-          "count": 137,
-          "usable": 21,
-          "unique_new": 11,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 122,
-          "usable": 34,
-          "unique_new": 20,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 122,
-          "usable": 31,
-          "unique_new": 17,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 122,
-          "usable": 18,
-          "unique_new": 10,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 86,
-          "usable": 14,
-          "unique_new": 2,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 87,
-          "usable": 17,
-          "unique_new": 2,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 87,
-          "usable": 11,
-          "unique_new": 3,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-06",
-          "count": 87,
-          "usable": 10,
-          "unique_new": 3,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt": {
       "repo": "roosterkid/openproxylist",
       "stars": 960,
@@ -80,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-11-30",
       "initial_nodes": 134,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 107,
-          "usable": 10,
-          "unique_new": 1,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 77,
@@ -139,6 +61,13 @@
           "usable": 6,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 95,
+          "usable": 12,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -151,7 +80,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -165,13 +94,6 @@
         {
           "date": "2026-12-04",
           "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -202,6 +124,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         },
         {
@@ -222,17 +151,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 20,
@@ -281,6 +203,13 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -293,17 +222,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 47,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 18,
@@ -352,6 +274,13 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 35,
+          "usable": 3,
+          "unique_new": 3,
+          "tamper": 0
         }
       ]
     },
@@ -364,17 +293,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 47,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 18,
@@ -423,6 +345,13 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 35,
+          "usable": 3,
+          "unique_new": 3,
+          "tamper": 0
         }
       ]
     },
@@ -435,7 +364,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -449,13 +378,6 @@
         {
           "date": "2026-12-04",
           "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -486,6 +408,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         },
         {
@@ -506,17 +435,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 20,
@@ -565,6 +487,13 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -577,17 +506,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 325,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 185,
-          "usable": 5,
-          "unique_new": 5,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 185,
@@ -636,6 +558,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 181,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -648,7 +577,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-02",
       "initial_nodes": 25,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -667,13 +596,6 @@
           "tamper": 0
         },
         {
-          "date": "2026-12-04",
-          "count": 25,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-05",
           "count": 25,
           "usable": 0,
@@ -696,6 +618,13 @@
         },
         {
           "date": "2026-12-05",
+          "count": 25,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
           "count": 25,
           "usable": 0,
           "unique_new": 0,
@@ -719,17 +648,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-02",
       "initial_nodes": 120,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 120,
-          "usable": 2,
-          "unique_new": 1,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 120,
@@ -778,6 +700,13 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 120,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -790,20 +719,13 @@
       "required_runs": 5,
       "first_seen": "2026-12-02",
       "initial_nodes": 120,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-04",
           "count": 120,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 120,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
@@ -838,6 +760,13 @@
         },
         {
           "date": "2026-12-05",
+          "count": 120,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
           "count": 120,
           "usable": 0,
           "unique_new": 0,
@@ -861,17 +790,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-03",
       "initial_nodes": 179,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 178,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 184,
@@ -919,6 +841,13 @@
           "count": 184,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 177,
+          "usable": 4,
+          "unique_new": 4,
           "tamper": 0
         }
       ]
@@ -932,7 +861,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-03",
       "initial_nodes": 179,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -984,6 +913,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 177,
+          "usable": 4,
+          "unique_new": 4,
+          "tamper": 0
         }
       ]
     },
@@ -996,7 +932,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-04",
       "initial_nodes": 212,
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -1034,91 +970,12 @@
           "usable": 3,
           "unique_new": 0,
           "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/clash.yaml": {
-      "repo": "zueston/proxy-hub",
-      "stars": 3,
-      "repo_created": "2026-10-27T00:39:34Z",
-      "reputation": "low",
-      "reputation_note": "stars=3,age=38d",
-      "required_runs": 5,
-      "first_seen": "2026-12-04",
-      "initial_nodes": 694,
-      "runs": 4,
-      "good_streak": 4,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-05",
-          "count": 701,
-          "usable": 114,
-          "unique_new": 54,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 626,
-          "usable": 107,
-          "unique_new": 62,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 626,
-          "usable": 80,
-          "unique_new": 45,
-          "tamper": 0
         },
         {
           "date": "2026-12-06",
-          "count": 800,
-          "usable": 108,
-          "unique_new": 39,
-          "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/proxies_only.yaml": {
-      "repo": "zueston/proxy-hub",
-      "stars": 3,
-      "repo_created": "2026-10-27T00:39:34Z",
-      "reputation": "low",
-      "reputation_note": "stars=3,age=38d",
-      "required_runs": 5,
-      "first_seen": "2026-12-04",
-      "initial_nodes": 694,
-      "runs": 4,
-      "good_streak": 4,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-05",
-          "count": 701,
-          "usable": 114,
-          "unique_new": 54,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 626,
-          "usable": 107,
-          "unique_new": 62,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 626,
-          "usable": 80,
-          "unique_new": 45,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-06",
-          "count": 800,
-          "usable": 108,
-          "unique_new": 39,
+          "count": 148,
+          "usable": 8,
+          "unique_new": 3,
           "tamper": 0
         }
       ]
@@ -1132,10 +989,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 533,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-06",
+          "count": 533,
+          "usable": 3,
+          "unique_new": 3,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/dongchengjie/airport/main/subs/clashnodev2ray.yaml": {
       "repo": "dongchengjie/airport",
@@ -1146,10 +1011,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 108,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-06",
+          "count": 108,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/tglaoshiji/nodeshare/main/v2ray.txt": {
       "repo": "tglaoshiji/nodeshare",
@@ -1160,10 +1033,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 24,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-06",
+          "count": 24,
+          "usable": 2,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml": {
       "repo": "freenodess/freenodess",
@@ -1519,6 +1400,12 @@
       "reason": "honeypot_structure:shared_cred:25/40",
       "date": "2026-12-05",
       "repo": "vincent20240707/free-v2ray-nodes",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-06",
+      "repo": "haiwanai/free-nodes",
       "mv": 3
     }
   }

@@ -168,13 +168,6 @@
       "rehab_date": "2026-11-21"
     },
     {
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
-      "origin": "rehab",
-      "added": "2026-11-21",
-      "rehab_from": "cn_low_pass_rate:0/159",
-      "rehab_date": "2026-11-21"
-    },
-    {
       "url": "https://raw.githubusercontent.com/hamzawih0/zorVPN/main/clash.yaml",
       "origin": "rehab",
       "added": "2026-11-21",
@@ -268,6 +261,20 @@
       "added": "2026-12-05",
       "repo": "ProblemTheCode/SylphNet-public",
       "probation_runs": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/clash.yaml",
+      "origin": "discovered",
+      "added": "2026-12-06",
+      "repo": "zueston/proxy-hub",
+      "probation_runs": 5
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/proxies_only.yaml",
+      "origin": "discovered",
+      "added": "2026-12-06",
+      "repo": "zueston/proxy-hub",
+      "probation_runs": 5
     }
   ],
   "removed": [
@@ -419,6 +426,12 @@
       "url": "https://raw.githubusercontent.com/ovmvo/FreeSub/main/sub/permanent/mihomo.yaml",
       "reason": "zero_real_ok:4runs",
       "date": "2026-12-03",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+      "reason": "zero_real_ok:4runs",
+      "date": "2026-12-06",
       "mv": 3
     }
   ],
