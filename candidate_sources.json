@@ -1,76 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt": {
-      "repo": "roosterkid/openproxylist",
-      "stars": 960,
-      "repo_created": "2021-04-11T06:35:07Z",
-      "reputation": "ok",
-      "reputation_note": "stars=960,age=2059d",
-      "required_runs": 3,
-      "first_seen": "2026-11-30",
-      "initial_nodes": 134,
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-04",
-          "count": 77,
-          "usable": 12,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 87,
-          "usable": 13,
-          "unique_new": 2,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 130,
-          "usable": 7,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 103,
-          "usable": 14,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 96,
-          "usable": 13,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-05",
-          "count": 79,
-          "usable": 5,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-06",
-          "count": 122,
-          "usable": 6,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-06",
-          "count": 95,
-          "usable": 12,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/base64.txt": {
       "repo": "Andrejewild/hiddify-singbox-configs-ru",
       "stars": 10,
@@ -80,20 +9,13 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-04",
           "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -124,6 +46,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         },
         {
@@ -151,20 +80,13 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-04",
           "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -195,6 +117,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         },
         {
@@ -222,17 +151,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 47,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 18,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 20,
@@ -281,6 +203,13 @@
           "usable": 3,
           "unique_new": 3,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 27,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -293,17 +222,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 47,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 18,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 20,
@@ -352,6 +274,13 @@
           "usable": 3,
           "unique_new": 3,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 27,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -364,20 +293,13 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-04",
           "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -408,6 +330,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         },
         {
@@ -435,20 +364,13 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 20,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-04",
           "count": 20,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-04",
-          "count": 20,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -479,6 +401,13 @@
           "count": 20,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 20,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         },
         {
@@ -506,17 +435,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-01",
       "initial_nodes": 325,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 185,
-          "usable": 8,
-          "unique_new": 8,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 184,
@@ -565,6 +487,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 186,
+          "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -577,7 +506,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-02",
       "initial_nodes": 25,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -589,13 +518,6 @@
           "tamper": 0
         },
         {
-          "date": "2026-12-04",
-          "count": 25,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-05",
           "count": 25,
           "usable": 0,
@@ -618,6 +540,13 @@
         },
         {
           "date": "2026-12-05",
+          "count": 25,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
           "count": 25,
           "usable": 0,
           "unique_new": 0,
@@ -648,17 +577,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-02",
       "initial_nodes": 120,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 120,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 120,
@@ -699,6 +621,13 @@
           "count": 120,
           "usable": 1,
           "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 120,
+          "usable": 0,
+          "unique_new": 0,
           "tamper": 0
         },
         {
@@ -719,7 +648,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-02",
       "initial_nodes": 120,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -731,13 +660,6 @@
           "tamper": 0
         },
         {
-          "date": "2026-12-04",
-          "count": 120,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-05",
           "count": 120,
           "usable": 0,
@@ -760,6 +682,13 @@
         },
         {
           "date": "2026-12-05",
+          "count": 120,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
           "count": 120,
           "usable": 0,
           "unique_new": 0,
@@ -790,17 +719,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-03",
       "initial_nodes": 179,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 184,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 186,
@@ -848,6 +770,13 @@
           "count": 177,
           "usable": 4,
           "unique_new": 4,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 191,
+          "usable": 2,
+          "unique_new": 2,
           "tamper": 0
         }
       ]
@@ -861,17 +790,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-03",
       "initial_nodes": 179,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-04",
-          "count": 184,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
-        },
         {
           "date": "2026-12-04",
           "count": 186,
@@ -920,6 +842,13 @@
           "usable": 4,
           "unique_new": 4,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 191,
+          "usable": 2,
+          "unique_new": 2,
+          "tamper": 0
         }
       ]
     },
@@ -932,7 +861,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-04",
       "initial_nodes": 212,
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -977,6 +906,13 @@
           "usable": 8,
           "unique_new": 3,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-06",
+          "count": 148,
+          "usable": 9,
+          "unique_new": 2,
+          "tamper": 0
         }
       ]
     },
@@ -989,10 +925,17 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 533,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
+        {
+          "date": "2026-12-06",
+          "count": 533,
+          "usable": 3,
+          "unique_new": 3,
+          "tamper": 0
+        },
         {
           "date": "2026-12-06",
           "count": 533,
@@ -1011,10 +954,17 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 108,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
+        {
+          "date": "2026-12-06",
+          "count": 108,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
         {
           "date": "2026-12-06",
           "count": 108,
@@ -1033,10 +983,17 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 24,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
+        {
+          "date": "2026-12-06",
+          "count": 24,
+          "usable": 2,
+          "unique_new": 0,
+          "tamper": 0
+        },
         {
           "date": "2026-12-06",
           "count": 24,
@@ -1055,24 +1012,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 1727,
-      "runs": 0,
-      "good_streak": 0,
+      "runs": 1,
+      "good_streak": 1,
       "fail_streak": 0,
-      "history": []
-    },
-    "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/v2ray-base64.txt": {
-      "repo": "freenodess/freenodess",
-      "stars": 24,
-      "repo_created": "2026-09-04T05:29:42Z",
-      "reputation": "ok",
-      "reputation_note": "stars=24,age=93d",
-      "required_runs": 3,
-      "first_seen": "2026-12-06",
-      "initial_nodes": 1727,
-      "runs": 0,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-06",
+          "count": 1781,
+          "usable": 90,
+          "unique_new": 8,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/3000S-HTTP/sNSub/main/output/best59_base64.txt": {
       "repo": "3000S-HTTP/sNSub",
@@ -1083,10 +1034,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-06",
       "initial_nodes": 59,
-      "runs": 0,
-      "good_streak": 0,
+      "runs": 1,
+      "good_streak": 1,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-06",
+          "count": 59,
+          "usable": 13,
+          "unique_new": 11,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/3000S-HTTP/sNSub/main/output/best59.txt": {
       "repo": "3000S-HTTP/sNSub",
@@ -1406,6 +1365,18 @@
       "reason": "no_stable_contribution",
       "date": "2026-12-06",
       "repo": "haiwanai/free-nodes",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-06",
+      "repo": "roosterkid/openproxylist",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/v2ray-base64.txt": {
+      "reason": "honeypot_structure:template_cluster:1383c09a:158.101.151.0/24(12/21);template_cluster:99fa1b6e:169.40.42.0/24(261/271)",
+      "date": "2026-12-06",
+      "repo": "freenodess/freenodess",
       "mv": 3
     }
   }
