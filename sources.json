@@ -57,12 +57,6 @@
       "note": "任务#138：目标站实测 4/12 可达（chatgpt 200×4、youtube 3/12），隧道 12/12；边际新增 557 个唯一 host:port。"
     },
     {
-      "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
-      "origin": "manual",
-      "added": "2026-11-20",
-      "note": "本机实测 9/15 目标站可达（60%）——ss 解析修复后才显现"
-    },
-    {
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "origin": "manual",
       "added": "2026-11-20",
@@ -446,6 +440,12 @@
       "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
       "reason": "zero_real_ok:4runs",
       "date": "2026-12-06",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
+      "reason": "zero_real_ok:4runs",
+      "date": "2026-12-08",
       "mv": 3
     }
   ],
