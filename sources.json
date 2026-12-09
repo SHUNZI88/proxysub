@@ -243,20 +243,6 @@
       "probation_runs": 3
     },
     {
-      "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt",
-      "origin": "discovered",
-      "added": "2026-12-05",
-      "repo": "ProblemTheCode/SylphNet-public",
-      "probation_runs": 4
-    },
-    {
-      "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub_plain.txt",
-      "origin": "discovered",
-      "added": "2026-12-05",
-      "repo": "ProblemTheCode/SylphNet-public",
-      "probation_runs": 3
-    },
-    {
       "url": "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/clash.yaml",
       "origin": "discovered",
       "added": "2026-12-06",
@@ -446,6 +432,18 @@
       "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "reason": "zero_real_ok:4runs",
       "date": "2026-12-08",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub.txt",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2026-12-09",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ProblemTheCode/SylphNet-public/main/sub/sub_plain.txt",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2026-12-09",
       "mv": 3
     }
   ],
