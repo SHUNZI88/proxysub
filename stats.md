@@ -1,24 +1,24 @@
 # proxysub 健康报告
 
-更新时间：2026-12-10 20:09 UTC
+更新时间：2026-12-10 21:40 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**220**（合规 120，高风险隔离 100）
-- 真实拨测通过率：**24.9%**（300/1205）
-- TCP 存活：6663 | 正式源 38 个 | 候选源 4 个
+- 最终节点：**212**（合规 108，高风险隔离 104）
+- 真实拨测通过率：**29.6%**（311/1052）
+- TCP 存活：5960 | 正式源 38 个 | 候选源 4 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 123 |
-| Hysteria2 | 60 |
-| Trojan | 15 |
+| VLESS-Reality | 102 |
+| Hysteria2 | 78 |
 | Anytls | 14 |
-| VLESS-TLS | 5 |
-| Ss | 3 |
+| Trojan | 9 |
+| VLESS-TLS | 7 |
+| Ss | 2 |
 
 ## 区域分布
 
@@ -26,30 +26,29 @@
 |---|---|
 | 🌐 其他 | 60 |
 | 🇯🇵 日本 | 35 |
-| 🇭🇰 香港 | 30 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇹🇼 台湾 | 17 |
-| 🇰🇷 韩国 | 10 |
+| 🇭🇰 香港 | 27 |
+| 🇹🇼 台湾 | 14 |
+| 🇰🇷 韩国 | 8 |
 | 🇬🇧 英国 | 8 |
 
 ## 源贡献 Top 10（正式源）
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `Au1rxx/free-vpn-subscriptions` | 67 | 100 | 479 |
-| `Au1rxx/free-vpn-subscriptions` | 66 | 475 | 752 |
-| `FlyingDashie/Free-node-autotest` | 66 | 94 | 234 |
-| `Au1rxx/free-vpn-subscriptions` | 62 | 32 | 311 |
-| `freenodess/freenodess` | 57 | 82 | 486 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 38 | 656 | 1171 |
-| `yy1588133/proxy-pool` | 34 | 158 | 440 |
-| `Leechuihui/FreeHarbor` | 32 | 158 | 242 |
-| `OgdenThomas/freesub` | 29 | 106 | 120 |
-| `https://git.io/emzclash` | 21 | 0 | 246 |
+| `Au1rxx/free-vpn-subscriptions` | 96 | 34 | 309 |
+| `Au1rxx/free-vpn-subscriptions` | 95 | 479 | 750 |
+| `freenodess/freenodess` | 78 | 94 | 489 |
+| `Au1rxx/free-vpn-subscriptions` | 75 | 104 | 479 |
+| `FlyingDashie/Free-node-autotest` | 66 | 100 | 228 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 33 | 669 | 1167 |
+| `yy1588133/proxy-pool` | 32 | 133 | 436 |
+| `OgdenThomas/freesub` | 27 | 109 | 122 |
+| `Leechuihui/FreeHarbor` | 26 | 145 | 217 |
+| `kooker/FreeSubsCheck` | 21 | 34 | 259 |
 
 ## 警告
 
-- 淘汰源 `https://raw.githubusercontent.com/zueston/proxy-hub/main/out/clash.yaml`：zero_unique_contribution:16runs
-- 淘汰源 `https://raw.githubusercontent.com/zueston/proxy-hub/main/out/proxies_only.yaml`：zero_unique_contribution:16runs
-- 可疑源结构：bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/22); Ruk1ng001: template_cluster:e67f6d48:202.50.253.0/24(39/46); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(50/94),template_cluster:fbc280a6:118.253.167.0/24(28/28),template_cluster:3b58884b:45.67.201.0/24(13/23),template_cluster:5482e58f:42.51.25.0/24(21/21); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(48/87); Z-ikko: template_cluster:53dff80f:5.23.53.0/24(28/28),template_cluster:24715a46:104.20.0.0/24(15/25); zueston: template_cluster:afb8e2bc:57.129.130.0/24(15/21); zueston: template_cluster:afb8e2bc:57.129.130.0/24(15/21)
+- 本轮无源被淘汰
+- 可疑源结构：bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/22); Ruk1ng001: template_cluster:e67f6d48:202.50.253.0/24(39/46); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(50/94),template_cluster:fbc280a6:118.253.167.0/24(28/28),template_cluster:3b58884b:45.67.201.0/24(13/23),template_cluster:5482e58f:42.51.25.0/24(21/21); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(48/87); Z-ikko: template_cluster:53dff80f:5.23.53.0/24(28/28),template_cluster:24715a46:104.20.0.0/24(15/25)
