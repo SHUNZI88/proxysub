@@ -9,17 +9,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-06",
       "initial_nodes": 529,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-09",
-          "count": 535,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-09",
           "count": 527,
@@ -68,6 +61,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 525,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-07",
       "initial_nodes": 102,
-      "runs": 14,
-      "good_streak": 3,
+      "runs": 15,
+      "good_streak": 4,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-09",
-          "count": 62,
-          "usable": 20,
-          "unique_new": 20,
-          "tamper": 0
-        },
         {
           "date": "2026-12-09",
           "count": 85,
@@ -139,6 +132,13 @@
           "usable": 28,
           "unique_new": 28,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 28,
+          "usable": 14,
+          "unique_new": 14,
+          "tamper": 0
         }
       ]
     },
@@ -151,17 +151,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-07",
       "initial_nodes": 73,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-09",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-09",
           "count": 73,
@@ -210,8 +203,82 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 73,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
+    },
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml": {
+      "repo": "0xRadikal/Free-v2ray-Configs",
+      "stars": 991,
+      "repo_created": "2026-06-06T08:44:26Z",
+      "reputation": "ok",
+      "reputation_note": "stars=991,age=188d",
+      "required_runs": 3,
+      "first_seen": "2026-12-11",
+      "initial_nodes": 10205,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/light/clash.yaml": {
+      "repo": "0xRadikal/Free-v2ray-Configs",
+      "stars": 991,
+      "repo_created": "2026-06-06T08:44:26Z",
+      "reputation": "ok",
+      "reputation_note": "stars=991,age=188d",
+      "required_runs": 3,
+      "first_seen": "2026-12-11",
+      "initial_nodes": 6445,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml": {
+      "repo": "wzmwayne/proxy-node",
+      "stars": 27,
+      "repo_created": "2026-07-14T15:27:48Z",
+      "reputation": "ok",
+      "reputation_note": "stars=27,age=149d",
+      "required_runs": 3,
+      "first_seen": "2026-12-11",
+      "initial_nodes": 1796,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/au1rxx/clash.yaml": {
+      "repo": "wzmwayne/proxy-node",
+      "stars": 27,
+      "repo_created": "2026-07-14T15:27:48Z",
+      "reputation": "ok",
+      "reputation_note": "stars=27,age=149d",
+      "required_runs": 3,
+      "first_seen": "2026-12-11",
+      "initial_nodes": 1552,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://api-e1.subsyncsoft.com/sd/4605d2672522af3ebe35c05a33ec058e": {
+      "channel": "telegram:fq5211",
+      "origin": "channel_telegram",
+      "added": "2026-12-11",
+      "first_seen": "2026-12-11",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
     }
   },
   "rejected": {
