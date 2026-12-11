@@ -1,76 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt": {
-      "repo": "q31r/Qode-free-v2ray-proxy",
-      "stars": 2,
-      "repo_created": "2026-11-06T22:43:54Z",
-      "reputation": "low",
-      "reputation_note": "stars=2,age=29d",
-      "required_runs": 5,
-      "first_seen": "2026-12-06",
-      "initial_nodes": 529,
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-08",
-          "count": 535,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-09",
-          "count": 535,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-09",
-          "count": 527,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-09",
-          "count": 527,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 527,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 527,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 525,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 525,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated.txt": {
       "repo": "q31r/Qode-free-v2ray-proxy",
       "stars": 2,
@@ -80,17 +9,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-06",
       "initial_nodes": 529,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-08",
-          "count": 535,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-09",
           "count": 535,
@@ -135,6 +57,13 @@
         },
         {
           "date": "2026-12-10",
+          "count": 525,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-11",
           "count": 525,
           "usable": 0,
           "unique_new": 0,
@@ -151,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-07",
       "initial_nodes": 102,
-      "runs": 13,
-      "good_streak": 2,
+      "runs": 14,
+      "good_streak": 3,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-08",
-          "count": 27,
-          "usable": 4,
-          "unique_new": 4,
-          "tamper": 0
-        },
         {
           "date": "2026-12-09",
           "count": 62,
@@ -210,6 +132,13 @@
           "usable": 10,
           "unique_new": 10,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 53,
+          "usable": 28,
+          "unique_new": 28,
+          "tamper": 0
         }
       ]
     },
@@ -222,18 +151,11 @@
       "required_runs": 5,
       "first_seen": "2026-12-07",
       "initial_nodes": 73,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
-          "date": "2026-12-08",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-09",
           "count": 73,
           "usable": 0,
@@ -277,6 +199,13 @@
         },
         {
           "date": "2026-12-10",
+          "count": 73,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-11",
           "count": 73,
           "usable": 0,
           "unique_new": 0,
@@ -286,18 +215,6 @@
     }
   },
   "rejected": {
-    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/clash.yaml": {
-      "reason": "honeypot_structure:template_cluster:5482e58f:42.51.25.0/24(40/40);template_cluster:4cb9815e:51.38.65.0/24(83/83);template_cluster:6961396e:171.15.37.0/24(28/28);template_cluster:fbc280a6:118.253.167.0/24(44/44);template_cluster:7e0be0a5:52.195.225.0/24(25/42);template_cluster:7c4b093b:79.141.164.0/24(10/20);template_cluster:17c50ca7:199.232.78.0/24(85/159);template_cluster:a70dd68f:153.52.255.0/24(35/43);template_cluster:779e6414:69.46.46.0/24(20/20)",
-      "date": "2026-11-10",
-      "repo": "0xRadikal/Free-v2ray-Configs",
-      "mv": 2
-    },
-    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/heavy/clash.yaml": {
-      "reason": "honeypot_structure:template_cluster:5482e58f:42.51.25.0/24(40/40);template_cluster:4cb9815e:51.38.65.0/24(83/83);template_cluster:6961396e:171.15.37.0/24(28/28);template_cluster:fbc280a6:118.253.167.0/24(44/44);template_cluster:7e0be0a5:52.195.225.0/24(25/42);template_cluster:17c50ca7:199.232.78.0/24(85/159);template_cluster:a70dd68f:153.52.255.0/24(33/41);template_cluster:779e6414:69.46.46.0/24(20/20)",
-      "date": "2026-11-10",
-      "repo": "0xRadikal/Free-v2ray-Configs",
-      "mv": 2
-    },
     "https://raw.githubusercontent.com/LalatinaHub/LatinaSub/main/result/clash.yaml": {
       "reason": "honeypot_structure:shared_cred:75/124",
       "date": "2026-11-14",
@@ -668,6 +585,12 @@
       "reason": "no_stable_contribution",
       "date": "2026-12-10",
       "repo": "tglaoshiji/nodeshare",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated_Base64.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-11",
+      "repo": "q31r/Qode-free-v2ray-proxy",
       "mv": 3
     }
   }
