@@ -9,7 +9,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1552,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -33,6 +33,13 @@
           "usable": 24,
           "unique_new": 3,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 414,
+          "usable": 15,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -45,7 +52,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-12",
       "initial_nodes": 166,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -53,6 +60,13 @@
           "date": "2026-12-12",
           "count": 166,
           "usable": 30,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 186,
+          "usable": 37,
           "unique_new": 0,
           "tamper": 0
         }
