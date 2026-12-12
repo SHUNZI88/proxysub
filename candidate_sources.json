@@ -1,34 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml": {
-      "repo": "wzmwayne/proxy-node",
-      "stars": 27,
-      "repo_created": "2026-07-14T15:27:48Z",
-      "reputation": "ok",
-      "reputation_note": "stars=27,age=149d",
-      "required_runs": 3,
-      "first_seen": "2026-12-11",
-      "initial_nodes": 1796,
-      "runs": 2,
-      "good_streak": 2,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-11",
-          "count": 1796,
-          "usable": 93,
-          "unique_new": 49,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-12",
-          "count": 1304,
-          "usable": 69,
-          "unique_new": 6,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/au1rxx/clash.yaml": {
       "repo": "wzmwayne/proxy-node",
       "stars": 27,
@@ -38,8 +9,8 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1552,
-      "runs": 2,
-      "good_streak": 2,
+      "runs": 3,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -55,6 +26,13 @@
           "usable": 30,
           "unique_new": 4,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 414,
+          "usable": 24,
+          "unique_new": 3,
+          "tamper": 0
         }
       ]
     },
@@ -67,10 +45,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-12",
       "initial_nodes": 166,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-12",
+          "count": 166,
+          "usable": 30,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     }
   },
   "rejected": {
