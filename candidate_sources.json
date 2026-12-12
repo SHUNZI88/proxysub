@@ -1,98 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/qqqqqqqqq1122/no_more_walls/main/list.txt": {
-      "repo": "qqqqqqqqq1122/no_more_walls",
-      "stars": 0,
-      "repo_created": "2025-08-01T02:30:57Z",
-      "reputation": "low",
-      "reputation_note": "stars=0,age=493d",
-      "required_runs": 5,
-      "first_seen": "2026-12-07",
-      "initial_nodes": 73,
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-09",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-10",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-11",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-11",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-11",
-          "count": 73,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/light/clash.yaml": {
-      "repo": "0xRadikal/Free-v2ray-Configs",
-      "stars": 991,
-      "repo_created": "2026-06-06T08:44:26Z",
-      "reputation": "ok",
-      "reputation_note": "stars=991,age=188d",
-      "required_runs": 3,
-      "first_seen": "2026-12-11",
-      "initial_nodes": 6445,
-      "runs": 1,
-      "good_streak": 1,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-11",
-          "count": 6094,
-          "usable": 62,
-          "unique_new": 27,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml": {
       "repo": "wzmwayne/proxy-node",
       "stars": 27,
@@ -102,8 +9,8 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1796,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -111,6 +18,13 @@
           "count": 1796,
           "usable": 93,
           "unique_new": 49,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 1304,
+          "usable": 69,
+          "unique_new": 6,
           "tamper": 0
         }
       ]
@@ -124,8 +38,8 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1552,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -134,8 +48,29 @@
           "usable": 75,
           "unique_new": 49,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 414,
+          "usable": 30,
+          "unique_new": 4,
+          "tamper": 0
         }
       ]
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt": {
+      "repo": "SoliSpirit/SolVPN",
+      "stars": 62,
+      "repo_created": "2026-02-18T10:12:47Z",
+      "reputation": "ok",
+      "reputation_note": "stars=62,age=296d",
+      "required_runs": 3,
+      "first_seen": "2026-12-12",
+      "initial_nodes": 166,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
     }
   },
   "rejected": {
@@ -539,6 +474,18 @@
       "reason": "honeypot_structure:shared_cred:16/18",
       "date": "2026-12-11",
       "repo": null,
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/qqqqqqqqq1122/no_more_walls/main/list.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-12",
+      "repo": "qqqqqqqqq1122/no_more_walls",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/light/clash.yaml": {
+      "reason": "honeypot_structure:template_cluster:5157ce15:3.169.167.0/24(21/31)",
+      "date": "2026-12-12",
+      "repo": "0xRadikal/Free-v2ray-Configs",
       "mv": 3
     }
   }
