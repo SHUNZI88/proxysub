@@ -9,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1552,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-12",
-          "count": 414,
-          "usable": 24,
-          "unique_new": 3,
-          "tamper": 0
-        },
         {
           "date": "2026-12-12",
           "count": 414,
@@ -68,6 +61,13 @@
           "usable": 68,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 1639,
+          "usable": 86,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-12",
       "initial_nodes": 166,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-12",
-          "count": 166,
-          "usable": 30,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-12",
           "count": 186,
@@ -139,6 +132,13 @@
           "usable": 31,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 175,
+          "usable": 70,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -151,8 +151,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-14",
       "initial_nodes": 793,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -160,6 +160,13 @@
           "count": 794,
           "usable": 77,
           "unique_new": 13,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 794,
+          "usable": 112,
+          "unique_new": 20,
           "tamper": 0
         }
       ]
@@ -173,8 +180,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-14",
       "initial_nodes": 646,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -183,8 +190,114 @@
           "usable": 71,
           "unique_new": 29,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 604,
+          "usable": 116,
+          "unique_new": 9,
+          "tamper": 0
         }
       ]
+    },
+    "https://raw.githubusercontent.com/free18/v2ray/HEAD/v.txt": {
+      "channel": "web:https://jiedianleida.com/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/anaer/Sub/HEAD/proxies.yaml": {
+      "channel": "web:https://jiedianleida.com/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/itsyebekhe/PSG/HEAD/config.txt": {
+      "channel": "web:https://jiedianleida.com/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml": {
+      "channel": "web:https://jichangfast.com/free-nodes/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.yml": {
+      "channel": "web:https://jichangfast.com/free-nodes/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt": {
+      "channel": "web:https://jichangfast.com/free-nodes/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://clashnodefree.com/sub/clash.yml": {
+      "channel": "web:https://mahu.blog/article/mianfei-clash/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://clashnodefree.com/sub/v2ray.txt": {
+      "channel": "web:https://mahu.blog/article/mianfei-clash/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://clashnodefree.com/sub/shadowrocket.txt": {
+      "channel": "web:https://mahu.blog/article/mianfei-clash/",
+      "origin": "channel_web",
+      "added": "2026-12-14",
+      "first_seen": "2026-12-14",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
     }
   },
   "rejected": {
