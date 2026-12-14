@@ -9,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1552,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-11",
-          "count": 1552,
-          "usable": 75,
-          "unique_new": 49,
-          "tamper": 0
-        },
         {
           "date": "2026-12-12",
           "count": 414,
@@ -68,6 +61,13 @@
           "usable": 69,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 1639,
+          "usable": 93,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,7 +80,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-12",
       "initial_nodes": 166,
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -125,8 +125,43 @@
           "usable": 36,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 175,
+          "usable": 35,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
+    },
+    "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml": {
+      "repo": "guhaoxin123/dsh-vpn",
+      "stars": 1,
+      "repo_created": "2026-11-11T04:18:48Z",
+      "reputation": "low",
+      "reputation_note": "stars=1,age=33d",
+      "required_runs": 5,
+      "first_seen": "2026-12-14",
+      "initial_nodes": 793,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/v2rayng.txt": {
+      "repo": "guhaoxin123/dsh-vpn",
+      "stars": 1,
+      "repo_created": "2026-11-11T04:18:48Z",
+      "reputation": "low",
+      "reputation_note": "stars=1,age=33d",
+      "required_runs": 5,
+      "first_seen": "2026-12-14",
+      "initial_nodes": 646,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
     }
   },
   "rejected": {
