@@ -40,6 +40,7 @@ CHANNEL_MAX_PER_SOURCE = 3         # 单个频道 / 网页每轮最多取几个�
 CHANNEL_FETCH_TIMEOUT = 25
 CHANNEL_SCAN_ANCHORS = 300         # 每页最多扫描的 <a href> / 文本 URL 数
 CHANNEL_MIN_NODES = 20             # 候选源需解析出至少这么多节点（与 GitHub 路径一致）
+CHANNEL_SKIP_SAME_REPO = True      # 拒绝「同 owner/repo 已有正式源」的路径变体（防白占试用窗口）
 CHANNEL_WEB_VALIDATE_MAX = 12      # 单个网页每轮最多送检的候选链接数（防误判链接长尾串行耗时）
 CHANNEL_WEB_WORKERS = 4            # 单网页内候选校验并发度
 TELEGRAM_SLEEP = 3.0               # Telegram 限流（t.me/s 易被限流）
@@ -117,6 +118,43 @@ def _looks_like_sub(url: str) -> bool:
 def _repo_of(url: str) -> str | None:
     m = re.match(r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/", url)
     return m.group(1).lower() if m else None
+
+
+# github.com/<owner>/<repo> 网页形态（候选也可能是 blob 页而不是 raw 链接）
+GH_PAGE_RE = re.compile(r"https?://(?:www\.)?github\.com/([^/?#\s]+/[^/?#\s]+)", re.I)
+
+
+def _repo_of_any(url: str) -> str | None:
+    """owner/repo（raw 或 github.com 网页形态），小写；非 GitHub 链接返回 None。"""
+    r = _repo_of(url or "")
+    if r:
+        return r
+    m = GH_PAGE_RE.match((url or "").strip())
+    return m.group(1).removesuffix(".git").lower() if m else None
+
+
+def _official_repo_map(sources: dict) -> dict[str, str]:
+    """正式源的 owner/repo -> 首个入口 URL。
+
+    同一仓库的其它路径（``/HEAD/`` 分支、``list.yml``、``sub_merge.txt`` 等）不构成
+    新货源：节点集高度重叠，却各占一个候选名额与 3 轮试用窗口。2026-12-14 实测：
+    本轮 9 个 Web 候选里 5 个属于这种同仓变体，真增量只有 4 个。
+    """
+    out: dict[str, str] = {}
+    for it in sources.get("official", []) or []:
+        u = it.get("url") if isinstance(it, dict) else it
+        r = _repo_of_any(u or "")
+        if r:
+            out.setdefault(r, u)
+    return out
+
+
+def _same_repo_dup(url: str, official_repos: dict[str, str]) -> str | None:
+    """候选与正式源同仓时返回已有入口 URL（供过滤 / 记录拒绝原因）。"""
+    if not CHANNEL_SKIP_SAME_REPO:
+        return None
+    r = _repo_of_any(url)
+    return official_repos.get(r) if r else None
 
 
 def _candidate_priority(url: str) -> tuple:
@@ -235,6 +273,7 @@ def discover_telegram(
     """抓取配置的 Telegram 频道公开消息（t.me/s/<频道>），提取订阅源与节点链接。"""
     rep = {"channels_scanned": 0, "urls_found": 0, "added": [], "rejected": {}, "errors": [], "nodes": 0}
     cfg = load_channels()
+    off_repos = _official_repo_map(sources)
     for ch in cfg.get("telegram", []):
         if budget["left"] <= 0:
             break
@@ -263,6 +302,10 @@ def discover_telegram(
                 break
             if u in known or _recently_removed(sources, u) or _denied(deny, u):
                 continue
+            dup = _same_repo_dup(u, off_repos)
+            if dup:
+                rep["rejected"][u] = f"same_repo:{dup}"
+                continue
             ok, why = _validate_candidate(u, parse_fn)
             if not ok:
                 rep["rejected"][u] = why
@@ -284,6 +327,7 @@ def discover_web(
     """抓取配置的网页，提取订阅源 URL 与节点链接（博客 / 聚合页 / 论坛帖等）。"""
     rep = {"pages_scanned": 0, "urls_found": 0, "added": [], "rejected": {}, "errors": [], "nodes": 0}
     cfg = load_channels()
+    off_repos = _official_repo_map(sources)
     for page in cfg.get("web", []):
         if budget["left"] <= 0:
             break
@@ -316,10 +360,15 @@ def discover_web(
         # 去重过滤 → 按命中置信度排序 → 截断送检名额 → 并发校验。
         # 串行逐个校验在 Page 含几十个误判链接时会拖到分钟级（每个失败链接等满
         # 超时），并发 + 排序后最坏耗时约 ceil(12/4) * CHANNEL_FETCH_TIMEOUT。
-        todo = [
-            u for u in sorted(subs)
-            if u not in known and not _recently_removed(sources, u) and not _denied(deny, u)
-        ]
+        todo: list[str] = []
+        for u in sorted(subs):
+            if u in known or _recently_removed(sources, u) or _denied(deny, u):
+                continue
+            dup = _same_repo_dup(u, off_repos)
+            if dup:
+                rep["rejected"][u] = f"same_repo:{dup}"
+                continue
+            todo.append(u)
         todo.sort(key=_candidate_priority)
         todo = todo[:CHANNEL_WEB_VALIDATE_MAX]
         picked = 0
@@ -366,6 +415,7 @@ def discover_channels(
     budget = {"left": CHANNEL_MAX_NEW}
 
     # 1) 手工静态源：用户从任意渠道搜集到的源可直接粘到 channels.json，等同手工源直接转正
+    off_repos = _official_repo_map(sources)
     for u in cfg.get("static_sources", []):
         u = _norm_url(u)
         if not u:
@@ -374,11 +424,18 @@ def discover_channels(
             continue
         if _recently_removed(sources, u) or _denied(deny, u):
             continue
+        dup = _same_repo_dup(u, off_repos)
+        if dup:
+            report["static_rejected"][u] = f"same_repo:{dup}"
+            continue
         ok, why = _validate_candidate(u, parse_fn)
         if not ok:
             report["static_rejected"][u] = why
             continue
         sources["official"].append({"url": u, "origin": "static_channel", "added": _today()})
+        r = _repo_of_any(u)
+        if r:
+            off_repos.setdefault(r, u)
         report["static_added"].append(u)
         report["added"].append(u)
         log(f"[static] 加入正式源: {u}")

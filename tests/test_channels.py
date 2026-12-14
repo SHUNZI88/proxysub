@@ -256,3 +256,79 @@ def test_recently_removed_and_deny_respected(tmp_path, fake_get, monkeypatch):
     channels.discover_channels(sources, cands, common.parse_subscription_text, print)
     # 该 URL 在 removed 冷却期内，不应被重新收录
     assert removed_url not in cands["candidates"]
+
+
+# ---------------- 同仓变体去重 ----------------
+
+def test_repo_of_any_forms():
+    assert channels._repo_of_any(
+        "https://raw.githubusercontent.com/Foo/Bar/main/x.yaml") == "foo/bar"
+    assert channels._repo_of_any(
+        "https://github.com/Foo/Bar/blob/main/x.yaml") == "foo/bar"
+    assert channels._repo_of_any("https://github.com/foo/bar.git") == "foo/bar"
+    # 独立站 / 非 GitHub 页不参与同仓判定
+    assert channels._repo_of_any("https://clashnodefree.com/sub/clash.yml") is None
+    assert channels._repo_of_any("https://gist.github.com/a/b") is None
+
+
+def test_same_repo_variant_rejected_in_web(tmp_path, fake_get, monkeypatch):
+    """同 owner/repo 的路径变体（/HEAD/、list.yml）不得占用候选名额。"""
+    monkeypatch.chdir(tmp_path)
+    official_url = "https://raw.githubusercontent.com/baz/qux/main/mihomo.yaml"
+    page = (
+        "<html><body>"
+        "https://raw.githubusercontent.com/baz/qux/HEAD/mihomo.yaml\n"
+        "https://raw.githubusercontent.com/baz/qux/master/list.yml\n"
+        "https://raw.githubusercontent.com/brandnew/repo/main/clash.yaml\n"
+        "</body></html>"
+    )
+    _write_channels(tmp_path, {"enabled": True, "telegram": [],
+                               "web": ["https://seed2.example.com/nodes"],
+                               "static_sources": []})
+    orig_get = channels.requests.get
+
+    def _get(url, *a, **kw):
+        if "seed2.example.com" in url:
+            return FakeResp(page)
+        return orig_get(url, *a, **kw)
+
+    monkeypatch.setattr(channels.requests, "get", _get)
+    sources = {"official": [{"url": official_url, "origin": "manual"}],
+               "removed": [], "deny_repos": []}
+    cands = {"candidates": {}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+
+    head = "https://raw.githubusercontent.com/baz/qux/HEAD/mihomo.yaml"
+    lyml = "https://raw.githubusercontent.com/baz/qux/master/list.yml"
+    rej = rep["web"]["rejected"]
+    assert rej[head].startswith("same_repo:")
+    assert rej[lyml].startswith("same_repo:")
+    assert head not in cands["candidates"] and lyml not in cands["candidates"]
+    # 真正的新仓仍应被收录
+    assert "https://raw.githubusercontent.com/brandnew/repo/main/clash.yaml" in cands["candidates"]
+
+
+def test_static_same_repo_variant_rejected(tmp_path, fake_get, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    base = "https://raw.githubusercontent.com/static/feed/main/clash.yaml"
+    dup = "https://raw.githubusercontent.com/static/feed/HEAD/clash.yaml"
+    _write_channels(tmp_path, {"enabled": True, "telegram": [], "web": [],
+                               "static_sources": [base, dup]})
+    sources = {"official": [], "removed": [], "deny_repos": []}
+    cands = {"candidates": {}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+    assert base in rep["static_added"]
+    assert rep["static_rejected"][dup].startswith("same_repo:")
+
+
+def test_same_repo_check_can_be_disabled(tmp_path, fake_get, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(channels, "CHANNEL_SKIP_SAME_REPO", False)
+    base = "https://raw.githubusercontent.com/x/y/main/clash.yaml"
+    dup = "https://raw.githubusercontent.com/x/y/HEAD/clash.yaml"
+    _write_channels(tmp_path, {"enabled": True, "telegram": [], "web": [],
+                               "static_sources": [base, dup]})
+    sources = {"official": [], "removed": [], "deny_repos": []}
+    cands = {"candidates": {}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+    assert dup in rep["static_added"]
