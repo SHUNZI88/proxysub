@@ -9,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1552,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-12",
-          "count": 414,
-          "usable": 30,
-          "unique_new": 4,
-          "tamper": 0
-        },
         {
           "date": "2026-12-12",
           "count": 414,
@@ -68,6 +61,13 @@
           "usable": 93,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 1639,
+          "usable": 68,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,7 +80,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-12",
       "initial_nodes": 166,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -132,6 +132,13 @@
           "usable": 35,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 174,
+          "usable": 31,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -144,10 +151,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-14",
       "initial_nodes": 793,
-      "runs": 0,
-      "good_streak": 0,
+      "runs": 1,
+      "good_streak": 1,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-14",
+          "count": 794,
+          "usable": 77,
+          "unique_new": 13,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/v2rayng.txt": {
       "repo": "guhaoxin123/dsh-vpn",
@@ -158,10 +173,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-14",
       "initial_nodes": 646,
-      "runs": 0,
-      "good_streak": 0,
+      "runs": 1,
+      "good_streak": 1,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-14",
+          "count": 604,
+          "usable": 71,
+          "unique_new": 29,
+          "tamper": 0
+        }
+      ]
     }
   },
   "rejected": {
