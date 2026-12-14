@@ -21,6 +21,7 @@ from __future__ import annotations
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from typing import Callable
 
@@ -34,11 +35,13 @@ CHANNELS_FILE = "channels.json"
 COLLECTED_NODES_FILE = "collected_nodes.txt"
 
 # ---- knobs ----
-CHANNEL_MAX_NEW = 10               # 所有渠道每轮新增候选源上限
+CHANNEL_MAX_NEW = 16               # 所有渠道每轮新增候选源上限（实测单种子页可产 40+ 有效源，10 会成瓶颈）
 CHANNEL_MAX_PER_SOURCE = 3         # 单个频道 / 网页每轮最多取几个候选 URL
 CHANNEL_FETCH_TIMEOUT = 25
 CHANNEL_SCAN_ANCHORS = 300         # 每页最多扫描的 <a href> / 文本 URL 数
 CHANNEL_MIN_NODES = 20             # 候选源需解析出至少这么多节点（与 GitHub 路径一致）
+CHANNEL_WEB_VALIDATE_MAX = 12      # 单个网页每轮最多送检的候选链接数（防误判链接长尾串行耗时）
+CHANNEL_WEB_WORKERS = 4            # 单网页内候选校验并发度
 TELEGRAM_SLEEP = 3.0               # Telegram 限流（t.me/s 易被限流）
 WEB_SLEEP = 1.5
 CHANNEL_PROBATION_RUNS = 3         # 渠道候选源试用期（与正常候选一致）
@@ -55,6 +58,19 @@ YAML_EXT_RE = re.compile(r'\.(ya?ml|txt|json)$', re.I)
 # 订阅端点常含的路径 / 主机关键字（含糊其辞的 token 式短链可能漏判，由 fetch 校验兜底）
 SUB_PATH_RE = re.compile(
     r'(clash|mihomo|meta|subscribe|sub|v2ray|proxy|proxies|node|nodes|list|api|raw|feed|subscription)',
+    re.I,
+)
+# 高置信度订阅签名（借自 wzdnzd/aggregator 的 SUB_REGEX，2026-12-14）：
+# 公开面板大量使用 v2board 家族接口，链接形态固定且带随机 token，关键词
+# 启发式（上面的 SUB_PATH_RE）对它们精度低——"api""list" 在普通网页里随处可见。
+# 签名式按「路径 + 参数形态」判定，命中即可认定是订阅端点，无需再猜关键词。
+# 复用边界：仅用于识别链接形态；不含任何账号注册/续期逻辑。
+SUB_SIGNATURE_RE = re.compile(
+    r'https?://(?:[a-zA-Z0-9\u4e00-\u9fa5\-]+\.)+[a-zA-Z0-9\u4e00-\u9fa5\-]+(?::\d+)?(?:'
+    r'/(?:index\.php/)?api/v1/client/subscribe\?token=[a-zA-Z0-9]{16,32}'
+    r'|/link/[a-zA-Z0-9]+\?(?:sub|mu|clash)=\d+'
+    r'|/(?:s|sub)/[a-zA-Z0-9]{32}'
+    r')',
     re.I,
 )
 
@@ -89,6 +105,8 @@ def _norm_url(url: str) -> str | None:
 
 def _looks_like_sub(url: str) -> bool:
     """启发式：是否为「订阅源」而非普通网页 / 图片 / 社交帖。"""
+    if SUB_SIGNATURE_RE.search(url):
+        return True
     if GITHUB_RE.search(url):
         return YAML_EXT_RE.search(url) is not None
     if YAML_EXT_RE.search(url) and SUB_PATH_RE.search(url):
@@ -99,6 +117,20 @@ def _looks_like_sub(url: str) -> bool:
 def _repo_of(url: str) -> str | None:
     m = re.match(r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/", url)
     return m.group(1).lower() if m else None
+
+
+def _candidate_priority(url: str) -> tuple:
+    """候选送检排序：高置信订阅签名 > 订阅文件扩展名 > 其它关键词命中。
+
+    页面里 ``SUB_PATH_RE`` 会误抓大量 ``fonts.googleapis.com`` / ``api.w.org`` 这类
+    链接；送检名额与超时预算有限，必须让最可能成真的链接先送检，否则有效源会被
+    一串必然失败的误判链接挤出 ``CHANNEL_WEB_VALIDATE_MAX`` 窗口。
+    """
+    if SUB_SIGNATURE_RE.search(url):
+        return (0, len(url))
+    if YAML_EXT_RE.search(url):
+        return (1, len(url))
+    return (2, len(url))
 
 
 def _recently_removed(sources: dict, url: str) -> bool:
@@ -280,22 +312,32 @@ def discover_web(
         rep["urls_found"] += len(subs)
         if nodes:
             rep["nodes"] += _append_node_links(nodes)
+
+        # 去重过滤 → 按命中置信度排序 → 截断送检名额 → 并发校验。
+        # 串行逐个校验在 Page 含几十个误判链接时会拖到分钟级（每个失败链接等满
+        # 超时），并发 + 排序后最坏耗时约 ceil(12/4) * CHANNEL_FETCH_TIMEOUT。
+        todo = [
+            u for u in sorted(subs)
+            if u not in known and not _recently_removed(sources, u) and not _denied(deny, u)
+        ]
+        todo.sort(key=_candidate_priority)
+        todo = todo[:CHANNEL_WEB_VALIDATE_MAX]
         picked = 0
-        for u in sorted(subs):
-            if budget["left"] <= 0 or picked >= CHANNEL_MAX_PER_SOURCE:
-                break
-            if u in known or _recently_removed(sources, u) or _denied(deny, u):
-                continue
-            ok, why = _validate_candidate(u, parse_fn)
-            if not ok:
-                rep["rejected"][u] = why
-                continue
-            cands["candidates"][u] = _make_candidate(page, "web")
-            known.add(u)
-            budget["left"] -= 1
-            picked += 1
-            rep["added"].append(u)
-            log(f"[Web] 发现候选源: {u}")
+        if todo:
+            with ThreadPoolExecutor(max_workers=min(CHANNEL_WEB_WORKERS, len(todo))) as ex:
+                results = list(ex.map(lambda u: (u, *_validate_candidate(u, parse_fn)), todo))
+            for u, ok, why in results:
+                if not ok:
+                    rep["rejected"][u] = why
+                    continue
+                if budget["left"] <= 0 or picked >= CHANNEL_MAX_PER_SOURCE:
+                    continue
+                cands["candidates"][u] = _make_candidate(page, "web")
+                known.add(u)
+                budget["left"] -= 1
+                picked += 1
+                rep["added"].append(u)
+                log(f"[Web] 发现候选源: {u}")
         time.sleep(WEB_SLEEP)
     return rep
 

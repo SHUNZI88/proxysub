@@ -100,6 +100,29 @@ def test_looks_like_sub_heuristics():
     assert not channels._looks_like_sub("https://x.com/photo.jpg")
 
 
+def test_sub_signature_high_confidence():
+    """订阅签名：带随机 token 的固定路径形态，应直接判为订阅端点。"""
+    sig_urls = (
+        "https://panel.example.com/api/v1/client/subscribe?token=abc123def4567890abcd",
+        "https://a.b.com/index.php/api/v1/client/subscribe?token=0123456789abcdef0123",
+        "https://x.com/link/AbC123?clash=1",
+        "https://x.com/s/0123456789abcdef0123456789abcdef",
+        "https://x.com/sub/0123456789abcdef0123456789abcdef",
+    )
+    for url in sig_urls:
+        # 直接断言签名正则本身，避免被 SUB_PATH_RE 的关键词兜底掩盖失配
+        assert channels.SUB_SIGNATURE_RE.search(url), url
+        assert channels._looks_like_sub(url), url
+    # 反例：token 形态不成立、参数不是订阅形态、普通页面
+    for url in (
+        "https://panel.example.com/p/get/page",
+        "https://x.com/link/abc?other=1",
+        "https://e.com/s/nothex",
+        "https://e.com/about",
+    ):
+        assert not channels._looks_like_sub(url), url
+
+
 def test_extract_sub_and_nodes():
     subs, nodes = channels._extract_sub_and_nodes(TG_HTML)
     assert "https://raw.githubusercontent.com/foo/bar/main/clash.yaml" in subs
@@ -180,6 +203,44 @@ def test_static_sources_promoted_to_official(tmp_path, fake_get, monkeypatch):
     rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
     assert static_url in rep["static_added"]
     assert any(s.get("url") == static_url and s.get("origin") == "static_channel" for s in sources["official"])
+
+
+def test_discover_web_prefers_probable_subs_under_junk_flood(tmp_path, fake_get, monkeypatch):
+    """页面含大量误判链接时：高优先链接仍在送检名额内，且送检总数有界（并发防长尾）。"""
+    monkeypatch.chdir(tmp_path)
+    junk = "\n".join(f"https://junk{i:02d}.example.com/api/v2ray" for i in range(20))
+    page = ("<html><body>" + junk
+            + "\nhttps://raw.githubusercontent.com/baz/qux/master/mihomo.yaml"
+            + "</body></html>")
+    _write_channels(tmp_path, {"enabled": True, "telegram": [],
+                               "web": ["https://seed.example.com/nodes"],
+                               "static_sources": []})
+    calls = {"junk": 0}
+    orig_get = channels.requests.get
+
+    def _get(url, *a, **kw):
+        if "seed.example.com" in url:
+            return FakeResp(page)
+        if "junk" in url:
+            calls["junk"] += 1
+            return FakeResp("nope", status=200)
+        return orig_get(url, *a, **kw)
+
+    monkeypatch.setattr(channels.requests, "get", _get)
+    sources = {"official": [], "removed": [], "deny_repos": []}
+    cands = {"candidates": {}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+    assert "https://raw.githubusercontent.com/baz/qux/master/mihomo.yaml" in cands["candidates"]
+    assert rep["web"]["added"]
+    assert calls["junk"] <= channels.CHANNEL_WEB_VALIDATE_MAX
+
+
+def test_candidate_priority_orders_signature_then_ext_then_other():
+    sig = channels._candidate_priority(
+        "https://panel.example.com/api/v1/client/subscribe?token=abc123def4567890abcd")
+    ym = channels._candidate_priority("https://raw.githubusercontent.com/a/b/main/clash.yaml")
+    other = channels._candidate_priority("https://fonts.googleapis.com/css2")
+    assert sig < ym < other
 
 
 def test_recently_removed_and_deny_respected(tmp_path, fake_get, monkeypatch):
