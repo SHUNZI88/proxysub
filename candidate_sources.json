@@ -9,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-11",
       "initial_nodes": 1552,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-13",
-          "count": 1661,
-          "usable": 83,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-13",
           "count": 1661,
@@ -68,6 +61,13 @@
           "usable": 59,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 1698,
+          "usable": 68,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-12",
       "initial_nodes": 166,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-13",
-          "count": 186,
-          "usable": 36,
-          "unique_new": 1,
-          "tamper": 0
-        },
         {
           "date": "2026-12-13",
           "count": 193,
@@ -139,91 +132,12 @@
           "usable": 63,
           "unique_new": 0,
           "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml": {
-      "repo": "guhaoxin123/dsh-vpn",
-      "stars": 1,
-      "repo_created": "2026-11-11T04:18:48Z",
-      "reputation": "low",
-      "reputation_note": "stars=1,age=33d",
-      "required_runs": 5,
-      "first_seen": "2026-12-14",
-      "initial_nodes": 793,
-      "runs": 4,
-      "good_streak": 4,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-14",
-          "count": 794,
-          "usable": 77,
-          "unique_new": 13,
-          "tamper": 0
         },
         {
-          "date": "2026-12-14",
-          "count": 794,
-          "usable": 112,
-          "unique_new": 20,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 794,
-          "usable": 91,
-          "unique_new": 24,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 794,
-          "usable": 95,
-          "unique_new": 25,
-          "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/v2rayng.txt": {
-      "repo": "guhaoxin123/dsh-vpn",
-      "stars": 1,
-      "repo_created": "2026-11-11T04:18:48Z",
-      "reputation": "low",
-      "reputation_note": "stars=1,age=33d",
-      "required_runs": 5,
-      "first_seen": "2026-12-14",
-      "initial_nodes": 646,
-      "runs": 4,
-      "good_streak": 4,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-14",
-          "count": 604,
-          "usable": 71,
-          "unique_new": 29,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 604,
-          "usable": 116,
-          "unique_new": 9,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 604,
-          "usable": 125,
-          "unique_new": 21,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 604,
-          "usable": 129,
-          "unique_new": 22,
+          "date": "2026-12-15",
+          "count": 187,
+          "usable": 39,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -233,8 +147,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
-      "good_streak": 2,
+      "runs": 3,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -250,6 +164,13 @@
           "usable": 37,
           "unique_new": 18,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 181,
+          "usable": 4,
+          "unique_new": 3,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -259,7 +180,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -276,6 +197,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 37,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -285,8 +213,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
-      "good_streak": 2,
+      "runs": 3,
+      "good_streak": 3,
       "fail_streak": 0,
       "history": [
         {
@@ -302,6 +230,13 @@
           "usable": 13,
           "unique_new": 5,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 288,
+          "usable": 7,
+          "unique_new": 5,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -311,7 +246,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -326,6 +261,13 @@
           "date": "2026-12-14",
           "count": 129,
           "usable": 63,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 129,
+          "usable": 37,
           "unique_new": 0,
           "tamper": 0
         }
@@ -337,7 +279,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -354,6 +296,13 @@
           "usable": 63,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 129,
+          "usable": 37,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -363,8 +312,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
-      "good_streak": 2,
+      "runs": 3,
+      "good_streak": 3,
       "fail_streak": 0,
       "history": [
         {
@@ -380,6 +329,13 @@
           "usable": 91,
           "unique_new": 18,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 4437,
+          "usable": 55,
+          "unique_new": 17,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -389,8 +345,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
-      "good_streak": 2,
+      "runs": 3,
+      "good_streak": 3,
       "fail_streak": 0,
       "history": [
         {
@@ -406,6 +362,13 @@
           "usable": 33,
           "unique_new": 16,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 4015,
+          "usable": 19,
+          "unique_new": 15,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -415,8 +378,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
-      "good_streak": 2,
+      "runs": 3,
+      "good_streak": 3,
       "fail_streak": 0,
       "history": [
         {
@@ -431,6 +394,13 @@
           "count": 4015,
           "usable": 91,
           "unique_new": 18,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 4015,
+          "usable": 55,
+          "unique_new": 17,
           "tamper": 0
         }
       ],
@@ -441,8 +411,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
-      "good_streak": 2,
+      "runs": 3,
+      "good_streak": 3,
       "fail_streak": 0,
       "history": [
         {
@@ -458,6 +428,13 @@
           "usable": 91,
           "unique_new": 18,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 4015,
+          "usable": 55,
+          "unique_new": 17,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -467,13 +444,20 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-14",
           "count": 5635,
+          "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 5653,
           "usable": 1,
           "unique_new": 0,
           "tamper": 0
@@ -486,8 +470,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -495,6 +479,13 @@
           "count": 2381,
           "usable": 145,
           "unique_new": 32,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 2381,
+          "usable": 80,
+          "unique_new": 33,
           "tamper": 0
         }
       ],
@@ -505,8 +496,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -514,6 +505,13 @@
           "count": 4403,
           "usable": 91,
           "unique_new": 18,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 4403,
+          "usable": 55,
+          "unique_new": 17,
           "tamper": 0
         }
       ],
@@ -524,14 +522,21 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-14",
           "count": 594,
           "usable": 89,
+          "unique_new": 17,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 594,
+          "usable": 54,
           "unique_new": 17,
           "tamper": 0
         }
@@ -543,8 +548,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 1,
-      "good_streak": 0,
+      "runs": 2,
+      "good_streak": 1,
       "fail_streak": 0,
       "history": [
         {
@@ -552,6 +557,13 @@
           "count": 20,
           "usable": 5,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 26,
+          "usable": 8,
+          "unique_new": 5,
           "tamper": 0
         }
       ],
@@ -562,10 +574,18 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-15",
+          "count": 181,
+          "usable": 4,
+          "unique_new": 3,
+          "tamper": 0
+        }
+      ],
       "required_runs": 3
     },
     "https://ghfast.top/https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/c.yaml": {
@@ -573,10 +593,18 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-15",
+          "count": 162,
+          "usable": 12,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ],
       "required_runs": 3
     },
     "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/HEAD/Config/vless.txt": {
@@ -622,15 +650,42 @@
       "fail_streak": 0,
       "history": [],
       "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/wiki/gfpcom/free-proxy-list/lists/anytls.txt": {
+      "channel": "web:https://jiedianleida.com/",
+      "origin": "channel_web",
+      "added": "2026-12-15",
+      "first_seen": "2026-12-15",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/barry-far/V2ray-Config/HEAD/All_Configs_Sub.txt": {
+      "channel": "web:https://jiedianleida.com/",
+      "origin": "channel_web",
+      "added": "2026-12-15",
+      "first_seen": "2026-12-15",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/HEAD/Protocols/vless.txt": {
+      "channel": "web:https://jiedianleida.com/",
+      "origin": "channel_web",
+      "added": "2026-12-15",
+      "first_seen": "2026-12-15",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
     }
   },
   "rejected": {
-    "https://raw.githubusercontent.com/LalatinaHub/LatinaSub/main/result/clash.yaml": {
-      "reason": "honeypot_structure:shared_cred:75/124",
-      "date": "2026-11-14",
-      "repo": "LalatinaHub/LatinaSub",
-      "mv": 2
-    },
     "https://raw.githubusercontent.com/share-daily/node/main/clash.yaml": {
       "reason": "honeypot_structure:cluster_24:202.50.253.0/24;template_cluster:e67f6d48:202.50.253.0/24(19/20)",
       "date": "2026-11-15",
