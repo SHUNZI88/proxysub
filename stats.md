@@ -1,30 +1,31 @@
 # proxysub 健康报告
 
-更新时间：2026-12-15 07:24 UTC
+更新时间：2026-12-15 08:03 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**245**（合规 182，高风险隔离 63）
-- 真实拨测通过率：**39.8%**（555/1393）
-- TCP 存活：7957 | 正式源 41 个 | 候选源 25 个
+- 最终节点：**240**（合规 149，高风险隔离 91）
+- 真实拨测通过率：**35.6%**（458/1288）
+- TCP 存活：8030 | 正式源 43 个 | 候选源 26 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 141 |
-| Trojan | 41 |
-| Hysteria2 | 27 |
-| VLESS-TLS | 20 |
-| Anytls | 16 |
+| VLESS-Reality | 92 |
+| Hysteria2 | 58 |
+| Trojan | 44 |
+| VLESS-TLS | 25 |
+| Anytls | 19 |
+| Ss | 2 |
 
 ## 区域分布
 
 | 区域 | 数量 |
 |---|---|
 | 🌐 其他 | 60 |
-| 🇭🇰 香港 | 40 |
+| 🇭🇰 香港 | 35 |
 | 🇯🇵 日本 | 35 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
@@ -36,16 +37,16 @@
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `FlyingDashie/Free-node-autotest` | 111 | 122 | 255 |
-| `wzmwayne/proxy-node` | 95 | 361 | 1272 |
-| `Au1rxx/free-vpn-subscriptions` | 81 | 52 | 552 |
-| `freenodess/freenodess` | 80 | 81 | 502 |
-| `Leechuihui/FreeHarbor` | 79 | 236 | 321 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 76 | 406 | 833 |
-| `yy1588133/proxy-pool` | 67 | 63 | 442 |
-| `https://git.io/emzclash` | 54 | 0 | 256 |
-| `kooker/FreeSubsCheck` | 45 | 33 | 288 |
-| `ermaozi/get_subscribe` | 45 | 19 | 292 |
+| `guhaoxin123/dsh-vpn` | 121 | 229 | 462 |
+| `FlyingDashie/Free-node-autotest` | 112 | 96 | 247 |
+| `guhaoxin123/dsh-vpn` | 109 | 36 | 476 |
+| `Au1rxx/free-vpn-subscriptions` | 106 | 444 | 736 |
+| `Au1rxx/free-vpn-subscriptions` | 104 | 26 | 322 |
+| `wzmwayne/proxy-node` | 87 | 356 | 1275 |
+| `freenodess/freenodess` | 86 | 73 | 502 |
+| `yy1588133/proxy-pool` | 84 | 27 | 442 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 75 | 407 | 833 |
+| `Au1rxx/free-vpn-subscriptions` | 68 | 32 | 553 |
 
 ## 警告
 
