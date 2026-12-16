@@ -290,6 +290,13 @@
       "added": "2026-12-15",
       "repo": null,
       "probation_runs": 4
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/HEAD/Protocols/ss.txt",
+      "origin": "discovered",
+      "added": "2026-12-16",
+      "repo": null,
+      "probation_runs": 3
     }
   ],
   "removed": [
@@ -444,12 +451,6 @@
       "mv": 3
     },
     {
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
-      "reason": "zero_real_ok:4runs",
-      "date": "2026-12-06",
-      "mv": 3
-    },
-    {
       "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "reason": "zero_real_ok:4runs",
       "date": "2026-12-08",
@@ -477,6 +478,12 @@
       "url": "https://raw.githubusercontent.com/zueston/proxy-hub/main/out/proxies_only.yaml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-10",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+      "reason": "zero_real_ok:4runs",
+      "date": "2026-12-16",
       "mv": 3
     }
   ],

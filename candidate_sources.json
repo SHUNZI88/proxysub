@@ -1,83 +1,12 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt": {
-      "repo": "SoliSpirit/SolVPN",
-      "stars": 62,
-      "repo_created": "2026-02-18T10:12:47Z",
-      "reputation": "ok",
-      "reputation_note": "stars=62,age=296d",
-      "required_runs": 3,
-      "first_seen": "2026-12-12",
-      "initial_nodes": 166,
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-14",
-          "count": 174,
-          "usable": 31,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 175,
-          "usable": 70,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 175,
-          "usable": 65,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-14",
-          "count": 210,
-          "usable": 63,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-15",
-          "count": 187,
-          "usable": 39,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-15",
-          "count": 188,
-          "usable": 51,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-15",
-          "count": 249,
-          "usable": 52,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 224,
-          "usable": 29,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/free18/v2ray/HEAD/v.txt": {
       "channel": "web:https://jiedianleida.com/",
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
-      "good_streak": 1,
+      "runs": 7,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -121,6 +50,13 @@
           "usable": 10,
           "unique_new": 8,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 210,
+          "usable": 7,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -130,7 +66,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -175,6 +111,13 @@
           "usable": 1,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 37,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -184,7 +127,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -229,6 +172,13 @@
           "usable": 1,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 284,
+          "usable": 6,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -238,7 +188,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -281,6 +231,13 @@
           "date": "2026-12-16",
           "count": 181,
           "usable": 30,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 181,
+          "usable": 56,
           "unique_new": 0,
           "tamper": 0
         }
@@ -292,7 +249,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -337,6 +294,13 @@
           "usable": 30,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 181,
+          "usable": 56,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -346,7 +310,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -391,6 +355,13 @@
           "usable": 4,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4023,
+          "usable": 22,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -400,7 +371,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -443,6 +414,13 @@
           "date": "2026-12-16",
           "count": 4023,
           "usable": 31,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4023,
+          "usable": 73,
           "unique_new": 0,
           "tamper": 0
         }
@@ -454,7 +432,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -499,6 +477,13 @@
           "usable": 31,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4023,
+          "usable": 73,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -508,7 +493,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -546,6 +531,13 @@
           "usable": 1,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 5818,
+          "usable": 2,
+          "unique_new": 1,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -555,7 +547,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -593,6 +585,13 @@
           "usable": 30,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4442,
+          "usable": 75,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -602,7 +601,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -640,6 +639,13 @@
           "usable": 29,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 595,
+          "usable": 71,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -649,7 +655,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -687,6 +693,13 @@
           "usable": 6,
           "unique_new": 2,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 19,
+          "usable": 6,
+          "unique_new": 2,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -696,8 +709,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 4,
-      "good_streak": 1,
+      "runs": 5,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -727,6 +740,13 @@
           "usable": 10,
           "unique_new": 8,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 210,
+          "usable": 7,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -736,7 +756,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -767,6 +787,13 @@
           "usable": 32,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 206,
+          "usable": 17,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -776,7 +803,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -800,6 +827,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 263,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -809,7 +843,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -833,31 +867,12 @@
           "usable": 27,
           "unique_new": 0,
           "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
-    "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/HEAD/Protocols/ss.txt": {
-      "channel": "web:https://jiedianleida.com/",
-      "origin": "channel_web",
-      "added": "2026-12-14",
-      "first_seen": "2026-12-14",
-      "runs": 2,
-      "good_streak": 2,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-15",
-          "count": 1194,
-          "usable": 100,
-          "unique_new": 4,
-          "tamper": 0
         },
         {
           "date": "2026-12-16",
-          "count": 1195,
-          "usable": 74,
-          "unique_new": 6,
+          "count": 146,
+          "usable": 53,
+          "unique_new": 0,
           "tamper": 0
         }
       ],
@@ -868,7 +883,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -885,6 +900,13 @@
           "usable": 30,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 200,
+          "usable": 72,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -894,13 +916,20 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2026-12-16",
           "count": 46,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 40,
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
@@ -1061,6 +1090,48 @@
       "required_runs": 5,
       "first_seen": "2026-12-16",
       "initial_nodes": 172,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt": {
+      "repo": "F0rc3Run/F0rc3Run",
+      "stars": 347,
+      "repo_created": "2025-07-09T01:22:05Z",
+      "reputation": "ok",
+      "reputation_note": "stars=347,age=525d",
+      "required_runs": 3,
+      "first_seen": "2026-12-16",
+      "initial_nodes": 337,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/xituimao/spider-clash/main/output/subscribe_all.txt": {
+      "repo": "xituimao/spider-clash",
+      "stars": 7,
+      "repo_created": "2025-12-12T10:40:01Z",
+      "reputation": "ok",
+      "reputation_note": "stars=7,age=368d",
+      "required_runs": 3,
+      "first_seen": "2026-12-16",
+      "initial_nodes": 285,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/xituimao/spider-clash/main/output/subscribe.txt": {
+      "repo": "xituimao/spider-clash",
+      "stars": 7,
+      "repo_created": "2025-12-12T10:40:01Z",
+      "reputation": "ok",
+      "reputation_note": "stars=7,age=368d",
+      "required_runs": 3,
+      "first_seen": "2026-12-16",
+      "initial_nodes": 92,
       "runs": 0,
       "good_streak": 0,
       "fail_streak": 0,
@@ -1486,6 +1557,12 @@
       "reason": "no_stable_contribution",
       "date": "2026-12-15",
       "repo": "wzmwayne/proxy-node",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-16",
+      "repo": "SoliSpirit/SolVPN",
       "mv": 3
     }
   }
