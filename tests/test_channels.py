@@ -332,3 +332,58 @@ def test_same_repo_check_can_be_disabled(tmp_path, fake_get, monkeypatch):
     cands = {"candidates": {}, "rejected": {}}
     rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
     assert dup in rep["static_added"]
+
+
+def test_repo_of_any_mirror_wrapped_and_false_positives():
+    """镜像/代理前缀包装的 GitHub URL 也要识别出 owner/repo；相似域名不算。"""
+    assert channels._repo_of_any(
+        "https://ghfast.top/https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/v.txt"
+    ) == "free18/v2ray"
+    assert channels._repo_of_any(
+        "https://ghproxy.net/https://github.com/Foo/Bar/blob/main/x.yaml"
+    ) == "foo/bar"
+    assert channels._repo_of_any("https://gist.github.com/a/b") is None
+    assert channels._repo_of_any("https://notgithub.com/a/b") is None
+
+
+def test_same_repo_mirror_and_pending_candidate_variants_rejected(tmp_path, fake_get, monkeypatch):
+    """镜像包装 URL 与在试候选的同仓变体都不得再占候选名额；同页同仓只留一条。"""
+    monkeypatch.chdir(tmp_path)
+    official_url = "https://raw.githubusercontent.com/baz/qux/main/mihomo.yaml"
+    pending_url = "https://raw.githubusercontent.com/brandnew/repo/main/clash.yaml"
+    mirror = "https://ghfast.top/https://raw.githubusercontent.com/baz/qux/refs/heads/main/mihomo.yaml"
+    variant = "https://raw.githubusercontent.com/brandnew/repo/HEAD/variant.txt"
+    fresh_a = "https://raw.githubusercontent.com/fresh/one/main/a.yaml"
+    fresh_b = "https://raw.githubusercontent.com/fresh/one/HEAD/b.yaml"
+    page = "<html><body>" + "\n".join([mirror, variant, fresh_a, fresh_b]) + "</body></html>"
+    _write_channels(tmp_path, {"enabled": True, "telegram": [],
+                               "web": ["https://seed3.example.com/nodes"],
+                               "static_sources": []})
+    orig_get = channels.requests.get
+
+    def _get(url, *a, **kw):
+        if "seed3.example.com" in url:
+            return FakeResp(page)
+        return orig_get(url, *a, **kw)
+
+    monkeypatch.setattr(channels.requests, "get", _get)
+    sources = {"official": [{"url": official_url, "origin": "manual"}],
+               "removed": [], "deny_repos": []}
+    cands = {"candidates": {pending_url: {"origin": "channel_web", "runs": 1}}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+
+    rej = rep["web"]["rejected"]
+    assert rej[mirror].startswith("same_repo:")
+    assert rej[variant].startswith("same_repo:")
+    assert mirror not in cands["candidates"] and variant not in cands["candidates"]
+    # 同页两条同仓 URL 只收录一条，另一条记 same_repo
+    assert (fresh_a in cands["candidates"]) != (fresh_b in cands["candidates"])
+    loser = fresh_b if fresh_a in cands["candidates"] else fresh_a
+    assert rej[loser].startswith("same_repo:")
+
+
+def test_denied_matches_mirror_and_page_forms():
+    assert channels._denied(
+        {"foo/bar"}, "https://ghfast.top/https://raw.githubusercontent.com/Foo/Bar/main/x.yaml")
+    assert channels._denied({"foo/bar"}, "https://github.com/foo/bar")
+    assert not channels._denied({"foo/bar"}, "https://gist.github.com/foo/bar")

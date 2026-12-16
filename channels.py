@@ -115,26 +115,26 @@ def _looks_like_sub(url: str) -> bool:
     return SUB_PATH_RE.search(url) is not None
 
 
-def _repo_of(url: str) -> str | None:
-    m = re.match(r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/", url)
-    return m.group(1).lower() if m else None
-
-
-# github.com/<owner>/<repo> 网页形态（候选也可能是 blob 页而不是 raw 链接）
-GH_PAGE_RE = re.compile(r"https?://(?:www\.)?github\.com/([^/?#\s]+/[^/?#\s]+)", re.I)
+# GitHub 仓库形态：raw 链接、github.com 页面，以及被 ghfast.top 等镜像/代理
+# 多包了一层前缀的 URL（2026-12-14 实测 web 通道收进了
+# https://ghfast.top/https://raw.githubusercontent.com/free18/v2ray/... 这类变体，
+# 前缀域名不剥掉就会漏过同仓去重）。用 search + 负向回顾断言，避免把
+# gist.github.com / notgithub.com 误认成仓库地址。
+GH_EMBED_RE = re.compile(
+    r"(?<![A-Za-z0-9.-])(?:raw\.githubusercontent\.com|(?:www\.)?github\.com)/"
+    r"([^/?#\s]+/[^/?#\s]+)",
+    re.I,
+)
 
 
 def _repo_of_any(url: str) -> str | None:
-    """owner/repo（raw 或 github.com 网页形态），小写；非 GitHub 链接返回 None。"""
-    r = _repo_of(url or "")
-    if r:
-        return r
-    m = GH_PAGE_RE.match((url or "").strip())
+    """owner/repo（raw / github.com 页面 / 镜像包装 URL），小写；非 GitHub 返回 None。"""
+    m = GH_EMBED_RE.search((url or "").strip())
     return m.group(1).removesuffix(".git").lower() if m else None
 
 
-def _official_repo_map(sources: dict) -> dict[str, str]:
-    """正式源的 owner/repo -> 首个入口 URL。
+def _official_repo_map(sources: dict, extra_urls=()) -> dict[str, str]:
+    """正式源（及可选追加的 URL，如在试候选）的 owner/repo -> 首个入口 URL。
 
     同一仓库的其它路径（``/HEAD/`` 分支、``list.yml``、``sub_merge.txt`` 等）不构成
     新货源：节点集高度重叠，却各占一个候选名额与 3 轮试用窗口。2026-12-14 实测：
@@ -143,6 +143,10 @@ def _official_repo_map(sources: dict) -> dict[str, str]:
     out: dict[str, str] = {}
     for it in sources.get("official", []) or []:
         u = it.get("url") if isinstance(it, dict) else it
+        r = _repo_of_any(u or "")
+        if r:
+            out.setdefault(r, u)
+    for u in extra_urls:
         r = _repo_of_any(u or "")
         if r:
             out.setdefault(r, u)
@@ -180,7 +184,7 @@ def _recently_removed(sources: dict, url: str) -> bool:
 
 
 def _denied(deny: set, url: str) -> bool:
-    repo = _repo_of(url)
+    repo = _repo_of_any(url)
     return bool(repo and repo in deny)
 
 
@@ -273,7 +277,8 @@ def discover_telegram(
     """抓取配置的 Telegram 频道公开消息（t.me/s/<频道>），提取订阅源与节点链接。"""
     rep = {"channels_scanned": 0, "urls_found": 0, "added": [], "rejected": {}, "errors": [], "nodes": 0}
     cfg = load_channels()
-    off_repos = _official_repo_map(sources)
+    # 已在试的候选源同样参与同仓去重：同轮/后续轮再发现同仓变体不得再占名额
+    off_repos = _official_repo_map(sources, cands.get("candidates") or {})
     for ch in cfg.get("telegram", []):
         if budget["left"] <= 0:
             break
@@ -315,6 +320,9 @@ def discover_telegram(
             budget["left"] -= 1
             picked += 1
             rep["added"].append(u)
+            r = _repo_of_any(u)
+            if r:
+                off_repos.setdefault(r, u)
             log(f"[Telegram@{ch}] 发现候选源: {u}")
         time.sleep(TELEGRAM_SLEEP)
     return rep
@@ -327,7 +335,8 @@ def discover_web(
     """抓取配置的网页，提取订阅源 URL 与节点链接（博客 / 聚合页 / 论坛帖等）。"""
     rep = {"pages_scanned": 0, "urls_found": 0, "added": [], "rejected": {}, "errors": [], "nodes": 0}
     cfg = load_channels()
-    off_repos = _official_repo_map(sources)
+    # 已在试的候选源同样参与同仓去重：同轮/后续轮再发现同仓变体不得再占名额
+    off_repos = _official_repo_map(sources, cands.get("candidates") or {})
     for page in cfg.get("web", []):
         if budget["left"] <= 0:
             break
@@ -379,6 +388,12 @@ def discover_web(
                 if not ok:
                     rep["rejected"][u] = why
                     continue
+                # 同一页 / 同一轮里可能有多条同仓 URL 同时送检成功：只收录第一条，
+                # 其余记 same_repo，避免变体占满 CHANNEL_MAX_PER_SOURCE 名额
+                dup = _same_repo_dup(u, off_repos)
+                if dup:
+                    rep["rejected"][u] = f"same_repo:{dup}"
+                    continue
                 if budget["left"] <= 0 or picked >= CHANNEL_MAX_PER_SOURCE:
                     continue
                 cands["candidates"][u] = _make_candidate(page, "web")
@@ -386,6 +401,9 @@ def discover_web(
                 budget["left"] -= 1
                 picked += 1
                 rep["added"].append(u)
+                r = _repo_of_any(u)
+                if r:
+                    off_repos.setdefault(r, u)
                 log(f"[Web] 发现候选源: {u}")
         time.sleep(WEB_SLEEP)
     return rep
