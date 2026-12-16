@@ -709,6 +709,17 @@ def update_official(sources: dict, stats_hist: dict, run: dict[str, dict],
         url = entry.get("url")
         if not url:
             continue
+        if url not in run:
+            # 本轮发现阶段才加入的正式源（如 static_sources 覆盖冷却期转正）不在
+            # 本轮抓取清单里，没有测量结果：既不能当失败轮记 streak，也不能用
+            # 历史残留 streak 判淘汰。清空旧 streak，下一轮实测重新计数。
+            h = stats_hist.get(url)
+            if isinstance(h, dict):
+                for k in ("fail_streak", "zero_unique_streak", "zero_real_streak",
+                          "cn_low_streak"):
+                    h[k] = 0
+                h.pop("cn_low_last", None)
+            continue
         r = run.get(url, {})
         h = stats_hist.setdefault(url, {
             "runs": 0, "ok_runs": 0, "fail_streak": 0, "zero_unique_streak": 0,
@@ -832,9 +843,12 @@ def update_official(sources: dict, stats_hist: dict, run: dict[str, dict],
         for url, why in rep["demoted"].items():
             sources["removed"].append({"url": url, "reason": why, "date": _today(),
                                        "mv": MEASUREMENT_VERSION})
-            # 淘汰即清零 cn streak：防 30 天冷却后回迁的源被旧 streak 瞬杀
+            # 淘汰即清零 streak（含 CI 侧 fail/zero_unique/zero_real）：防 30 天冷却
+            # 后回迁或 static_sources 显式转正的源被旧 streak 瞬杀
             if url in stats_hist:
-                stats_hist[url]["cn_low_streak"] = 0
+                for k in ("fail_streak", "zero_unique_streak", "zero_real_streak",
+                          "cn_low_streak"):
+                    stats_hist[url][k] = 0
                 stats_hist[url].pop("cn_low_last", None)
         sources["removed"] = sources["removed"][-100:]
     return rep

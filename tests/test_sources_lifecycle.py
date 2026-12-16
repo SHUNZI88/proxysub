@@ -754,6 +754,40 @@ class TestUpdateOfficial:
         rep = sm.update_official(sources, {}, {})
         assert rep["demoted"] == {"disc": "over_cap_low_score"}  # 退回纯实时 EMA 评分
 
+    def test_unmeasured_new_official_not_demoted_and_streak_cleared(self):
+        """本轮发现阶段才加入的正式源不在 run 里：不记失败轮，也不被旧 streak 瞬杀。"""
+        sources = self._src([{"url": "new", "origin": "static_channel"}])
+        hist = {"new": {"runs": 76, "ok_runs": 76, "fail_streak": 0,
+                        "zero_unique_streak": 2, "zero_real_streak": 4,
+                        "ok_rate_ema": 1.0, "unique_ema": 48.27, "real_ema": 0.82,
+                        "cn_low_streak": 0}}
+        rep = sm.update_official(sources, hist, {"other": {"ok": True}})
+        assert rep["demoted"] == {}
+        assert [e["url"] for e in sources["official"]] == ["new"]
+        h = hist["new"]
+        assert h["runs"] == 76 and h["ok_runs"] == 76
+        assert h["fail_streak"] == 0 and h["zero_unique_streak"] == 0
+        assert h["zero_real_streak"] == 0
+
+    def test_unmeasured_new_official_without_history(self):
+        sources = self._src([{"url": "new", "origin": "static_channel"}])
+        hist: dict = {}
+        rep = sm.update_official(sources, hist, {})
+        assert rep["demoted"] == {}
+        assert "new" not in hist and len(sources["official"]) == 1
+
+    def test_demote_clears_ci_streaks_for_reentry(self):
+        """淘汰即清零全部 streak：CI 侧 fail/zero_unique/zero_real 与 cn 一样归零。"""
+        sources = self._src()
+        hist = {"u": {"runs": 5, "ok_runs": 5, "fail_streak": 2, "zero_unique_streak": 3,
+                      "zero_real_streak": 4, "cn_low_streak": 2, "cn_low_last": {"date": "x"}}}
+        rep = sm.update_official(sources, hist, {"u": {"ok": True, "flags": ["bait_reuse"]}})
+        assert rep["demoted"]["u"] == "redistributes_bait"
+        h = hist["u"]
+        assert h["fail_streak"] == 0 and h["zero_unique_streak"] == 0
+        assert h["zero_real_streak"] == 0 and h["cn_low_streak"] == 0
+        assert "cn_low_last" not in h
+
     def test_removed_list_capped_at_100(self):
         sources = self._src(removed=[{"url": f"old{i}", "reason": "x", "date": _days_ago(2)}
                                      for i in range(120)])
