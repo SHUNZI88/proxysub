@@ -8,7 +8,10 @@ PyYAML>=6.0.1,<7
 # 测试门禁形同虚设。抬到 4.2.1；safe_io 只用 FileLock(path, timeout=)，
 # 4.x 该签名未变（本地 801 项测试全过，并发写入用例由「Windows 下偶发
 # PermissionError」转为稳定通过）。
-filelock>=4.2.1,<5
+# 2026-12-15：filelock 4.2.1 被 pip-audit 报 30 项 CVE（修复于 4.3.0），CI 再次
+# 在依赖审计处阻断、单测未跑；抬到 4.6.1（OSV 无已知漏洞，safe_io 签名兼容，
+# 本地 1074 项测试全过）。
+filelock>=4.6.1,<5
 
 # 测试
 # pytest 不设大版本上限：pytest 8.4.x 存在 PYSEC-2026-1845（CVE-2025-71176，
