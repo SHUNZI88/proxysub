@@ -439,18 +439,35 @@ def discover_channels(
         if not u:
             continue
         if any(s.get("url") == u for s in sources.get("official", [])):
+            report["static_rejected"][u] = "already_official"
+            log(f"[static] 已在正式源，跳过: {u}")
             continue
-        if _recently_removed(sources, u) or _denied(deny, u):
+        if _denied(deny, u):
+            report["static_rejected"][u] = "denied"
+            log(f"[static] 跳过（deny_repos 命中）: {u}")
             continue
         dup = _same_repo_dup(u, off_repos)
         if dup:
             report["static_rejected"][u] = f"same_repo:{dup}"
+            log(f"[static] 跳过（同仓已有正式源 {dup}）: {u}")
             continue
+        # 显式写入 static_sources = 用户明确指定要用的可信源，不受 30 天自动淘汰
+        # 冷却（_recently_removed）约束：冷却只用于挡住自动发现渠道把刚淘汰的源
+        # 又捡回来。校验照旧，失败时保留 removed 记录并记下原因。
+        if _recently_removed(sources, u):
+            log(f"[static] 显式指定，覆盖淘汰冷却期、重新校验: {u}")
         ok, why = _validate_candidate(u, parse_fn)
         if not ok:
             report["static_rejected"][u] = why
+            log(f"[static] 跳过（校验失败 {why}）: {u}")
             continue
         sources["official"].append({"url": u, "origin": "static_channel", "added": _today()})
+        # 转正后清掉同 URL 的淘汰记录，避免同一 URL 同时留在 official 与 removed
+        if sources.get("removed"):
+            sources["removed"] = [
+                x for x in sources["removed"]
+                if not (isinstance(x, dict) and x.get("url") == u)
+            ]
         r = _repo_of_any(u)
         if r:
             off_repos.setdefault(r, u)

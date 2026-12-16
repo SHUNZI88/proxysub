@@ -387,3 +387,55 @@ def test_denied_matches_mirror_and_page_forms():
         {"foo/bar"}, "https://ghfast.top/https://raw.githubusercontent.com/Foo/Bar/main/x.yaml")
     assert channels._denied({"foo/bar"}, "https://github.com/foo/bar")
     assert not channels._denied({"foo/bar"}, "https://gist.github.com/foo/bar")
+
+
+def test_static_source_overrides_removed_cooldown(tmp_path, fake_get, monkeypatch):
+    """显式写入 static_sources 的可信源不受 30 天淘汰冷却限制；转正后清掉 removed 记录。"""
+    monkeypatch.chdir(tmp_path)
+    url = "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    _write_channels(tmp_path, {"enabled": True, "telegram": [], "web": [], "static_sources": [url]})
+    sources = {
+        "official": [],
+        "removed": [{"url": url, "reason": "zero_real_ok:4runs", "date": "2099-01-01", "mv": 3}],
+        "deny_repos": [],
+    }
+    cands = {"candidates": {}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+    assert url in rep["static_added"]
+    assert any(s.get("url") == url and s.get("origin") == "static_channel"
+               for s in sources["official"])
+    assert all(r.get("url") != url for r in sources["removed"])
+
+
+def test_static_source_cooldown_override_still_validates(tmp_path, fake_get, monkeypatch):
+    """覆盖冷却后仍要过节点数校验；失败记原因并保留 removed 记录。"""
+    monkeypatch.chdir(tmp_path)
+    url = "https://example.com/sub/abc123"  # fake_get 返回节点不足的内容
+    _write_channels(tmp_path, {"enabled": True, "telegram": [], "web": [], "static_sources": [url]})
+    sources = {
+        "official": [],
+        "removed": [{"url": url, "reason": "zero_real_ok:4runs", "date": "2099-01-01", "mv": 3}],
+        "deny_repos": [],
+    }
+    cands = {"candidates": {}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+    assert url not in rep["static_added"]
+    assert rep["static_rejected"][url].startswith("nodes=")
+    assert sources["official"] == []
+    assert any(r.get("url") == url for r in sources["removed"])
+
+
+def test_static_source_skip_reasons_recorded(tmp_path, fake_get, monkeypatch):
+    """已在正式源 / deny_repos 命中的静态源也要留下原因，不再静默跳过。"""
+    monkeypatch.chdir(tmp_path)
+    official_url = "https://raw.githubusercontent.com/baz/qux/master/mihomo.yaml"
+    denied_url = "https://raw.githubusercontent.com/evil/feed/main/clash.yaml"
+    _write_channels(tmp_path, {"enabled": True, "telegram": [], "web": [],
+                               "static_sources": [official_url, denied_url]})
+    sources = {"official": [{"url": official_url, "origin": "manual"}],
+               "removed": [], "deny_repos": ["evil/feed"]}
+    cands = {"candidates": {}, "rejected": {}}
+    rep = channels.discover_channels(sources, cands, common.parse_subscription_text, print)
+    assert rep["static_rejected"][official_url] == "already_official"
+    assert rep["static_rejected"][denied_url] == "denied"
+    assert rep["static_added"] == []
