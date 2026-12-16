@@ -9,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-12",
       "initial_nodes": 166,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-14",
-          "count": 175,
-          "usable": 35,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-14",
           "count": 174,
@@ -68,6 +61,13 @@
           "usable": 52,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 224,
+          "usable": 29,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -76,8 +76,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
-      "good_streak": 0,
+      "runs": 6,
+      "good_streak": 1,
       "fail_streak": 0,
       "history": [
         {
@@ -114,6 +114,13 @@
           "usable": 9,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 210,
+          "usable": 10,
+          "unique_new": 8,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -123,7 +130,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -161,6 +168,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 37,
+          "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -170,7 +184,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -208,6 +222,13 @@
           "usable": 6,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 284,
+          "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -217,7 +238,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -253,6 +274,13 @@
           "date": "2026-12-15",
           "count": 181,
           "usable": 47,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 181,
+          "usable": 30,
           "unique_new": 0,
           "tamper": 0
         }
@@ -264,7 +292,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -302,6 +330,13 @@
           "usable": 47,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 181,
+          "usable": 30,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -311,7 +346,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -349,6 +384,13 @@
           "usable": 18,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4023,
+          "usable": 4,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -358,7 +400,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -394,6 +436,13 @@
           "date": "2026-12-15",
           "count": 4023,
           "usable": 70,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4023,
+          "usable": 31,
           "unique_new": 0,
           "tamper": 0
         }
@@ -405,7 +454,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -443,6 +492,13 @@
           "usable": 70,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4023,
+          "usable": 31,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -452,7 +508,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -483,6 +539,13 @@
           "usable": 1,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 5828,
+          "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -492,7 +555,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -523,6 +586,13 @@
           "usable": 69,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 4504,
+          "usable": 30,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -532,7 +602,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -563,6 +633,13 @@
           "usable": 68,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 595,
+          "usable": 29,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -572,7 +649,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -603,6 +680,13 @@
           "usable": 4,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 19,
+          "usable": 6,
+          "unique_new": 2,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -612,8 +696,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 3,
-      "good_streak": 0,
+      "runs": 4,
+      "good_streak": 1,
       "fail_streak": 0,
       "history": [
         {
@@ -636,6 +720,13 @@
           "usable": 9,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 210,
+          "usable": 10,
+          "unique_new": 8,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -645,7 +736,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -669,6 +760,13 @@
           "usable": 7,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 206,
+          "usable": 32,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -678,7 +776,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -695,6 +793,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 263,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -704,7 +809,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -721,6 +826,13 @@
           "usable": 50,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 150,
+          "usable": 27,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -730,8 +842,8 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
         {
@@ -739,6 +851,13 @@
           "count": 1194,
           "usable": 100,
           "unique_new": 4,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 1195,
+          "usable": 74,
+          "unique_new": 6,
           "tamper": 0
         }
       ],
@@ -749,7 +868,7 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -757,6 +876,13 @@
           "date": "2026-12-15",
           "count": 200,
           "usable": 69,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 200,
+          "usable": 30,
           "unique_new": 0,
           "tamper": 0
         }
@@ -768,10 +894,18 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-16",
+          "count": 46,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        }
+      ],
       "required_runs": 3
     },
     "https://raw.githubusercontent.com/barry-far/V2ray-Config/HEAD/All_Configs_Sub.txt": {
@@ -903,15 +1037,37 @@
       "fail_streak": 0,
       "history": [],
       "required_runs": 3
+    },
+    "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/clash.yaml": {
+      "repo": "lemonnova/free-clash-nodes",
+      "stars": 8,
+      "repo_created": "2026-12-06T04:52:22Z",
+      "reputation": "low",
+      "reputation_note": "stars=8,age=9d",
+      "required_runs": 5,
+      "first_seen": "2026-12-16",
+      "initial_nodes": 173,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/nodes.yaml": {
+      "repo": "lemonnova/free-clash-nodes",
+      "stars": 8,
+      "repo_created": "2026-12-06T04:52:22Z",
+      "reputation": "low",
+      "reputation_note": "stars=8,age=9d",
+      "required_runs": 5,
+      "first_seen": "2026-12-16",
+      "initial_nodes": 172,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
     }
   },
   "rejected": {
-    "https://raw.githubusercontent.com/share-daily/node/main/clash.yaml": {
-      "reason": "honeypot_structure:cluster_24:202.50.253.0/24;template_cluster:e67f6d48:202.50.253.0/24(19/20)",
-      "date": "2026-11-15",
-      "repo": "share-daily/node",
-      "mv": 2
-    },
     "https://pai.yt/clash": {
       "reason": "fetch_failures",
       "date": "2026-11-17",
