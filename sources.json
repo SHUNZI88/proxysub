@@ -222,13 +222,6 @@
       "probation_runs": 13
     },
     {
-      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml",
-      "origin": "discovered",
-      "added": "2026-12-04",
-      "repo": "Leechuihui/FreeHarbor",
-      "probation_runs": 5
-    },
-    {
       "url": "https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/all.txt",
       "origin": "discovered",
       "added": "2026-12-05",
@@ -297,6 +290,11 @@
       "added": "2026-12-16",
       "repo": null,
       "probation_runs": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+      "origin": "static_channel",
+      "added": "2026-12-16"
     }
   ],
   "removed": [
@@ -481,8 +479,8 @@
       "mv": 3
     },
     {
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
-      "reason": "zero_real_ok:4runs",
+      "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml",
+      "reason": "consecutive_failures:4",
       "date": "2026-12-16",
       "mv": 3
     }
