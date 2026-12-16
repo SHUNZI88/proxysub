@@ -201,13 +201,6 @@
       "rehab_reason": "cn_judgement_invalidated_20261121"
     },
     {
-      "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
-      "origin": "discovered",
-      "added": "2026-11-24",
-      "repo": "v2raydog-node/free-nodes",
-      "probation_runs": 8
-    },
-    {
       "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml",
       "origin": "discovered",
       "added": "2026-12-01",
@@ -481,6 +474,12 @@
     {
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml",
       "reason": "consecutive_failures:4",
+      "date": "2026-12-16",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
+      "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-16",
       "mv": 3
     }
