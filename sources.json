@@ -176,13 +176,6 @@
       "rehab_date": "2026-11-21"
     },
     {
-      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
-      "origin": "rehab",
-      "added": "2026-11-21",
-      "rehab_from": "cn_low_pass_rate:0/51",
-      "rehab_date": "2026-11-21"
-    },
-    {
       "url": "https://raw.githubusercontent.com/Russ534/clash/cdf534db8f8c9306d61c630b840d0a1936d09dd2/bp.yaml",
       "origin": "rehab",
       "added": "2026-11-21",
@@ -481,6 +474,12 @@
       "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-16",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2026-12-17",
       "mv": 3
     }
   ],
