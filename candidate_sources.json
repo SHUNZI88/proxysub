@@ -1,89 +1,14 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/free18/v2ray/HEAD/v.txt": {
-      "channel": "web:https://jiedianleida.com/",
-      "origin": "channel_web",
-      "added": "2026-12-14",
-      "first_seen": "2026-12-14",
-      "runs": 12,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-15",
-          "count": 181,
-          "usable": 9,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 210,
-          "usable": 10,
-          "unique_new": 8,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 210,
-          "usable": 7,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 210,
-          "usable": 9,
-          "unique_new": 2,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 210,
-          "usable": 8,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 210,
-          "usable": 8,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 210,
-          "usable": 8,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-17",
-          "count": 210,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
     "https://raw.githubusercontent.com/anaer/Sub/HEAD/proxies.yaml": {
       "channel": "web:https://jiedianleida.com/",
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 37,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 37,
@@ -130,6 +55,13 @@
           "date": "2026-12-17",
           "count": 37,
           "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 37,
+          "usable": 0,
           "unique_new": 0,
           "tamper": 0
         }
@@ -141,17 +73,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 284,
-          "usable": 6,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 284,
@@ -200,140 +125,11 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
-    "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml": {
-      "channel": "web:https://jichangfast.com/free-nodes/",
-      "origin": "channel_web",
-      "added": "2026-12-14",
-      "first_seen": "2026-12-14",
-      "runs": 12,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-15",
-          "count": 181,
-          "usable": 47,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 181,
-          "usable": 30,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 181,
-          "usable": 56,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 181,
-          "usable": 50,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 178,
-          "usable": 42,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 213,
-          "usable": 45,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 213,
-          "usable": 45,
-          "unique_new": 0,
-          "tamper": 0
         },
         {
           "date": "2026-12-17",
-          "count": 217,
-          "usable": 30,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
-    "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.yml": {
-      "channel": "web:https://jichangfast.com/free-nodes/",
-      "origin": "channel_web",
-      "added": "2026-12-14",
-      "first_seen": "2026-12-14",
-      "runs": 12,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-15",
-          "count": 181,
-          "usable": 47,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 181,
-          "usable": 30,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 181,
-          "usable": 56,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 181,
-          "usable": 50,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 178,
-          "usable": 42,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 213,
-          "usable": 45,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 213,
-          "usable": 45,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-17",
-          "count": 217,
-          "usable": 30,
+          "count": 282,
+          "usable": 3,
           "unique_new": 0,
           "tamper": 0
         }
@@ -345,17 +141,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 4023,
-          "usable": 18,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 4023,
@@ -404,6 +193,13 @@
           "usable": 4,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 4023,
+          "usable": 24,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -413,17 +209,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 4023,
-          "usable": 70,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 4023,
@@ -470,6 +259,13 @@
           "date": "2026-12-17",
           "count": 4023,
           "usable": 31,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 4023,
+          "usable": 68,
           "unique_new": 0,
           "tamper": 0
         }
@@ -481,17 +277,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 4023,
-          "usable": 70,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 4023,
@@ -540,6 +329,13 @@
           "usable": 31,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 4023,
+          "usable": 68,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -549,17 +345,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 5698,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 5828,
@@ -608,6 +397,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 6233,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -617,17 +413,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 4504,
-          "usable": 69,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 4504,
@@ -676,72 +465,11 @@
           "usable": 33,
           "unique_new": 0,
           "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
-    "https://github.com/mahdibland/V2RayAggregator": {
-      "channel": "web:https://jichangfast.com/free-nodes/",
-      "origin": "channel_web",
-      "added": "2026-12-14",
-      "first_seen": "2026-12-14",
-      "runs": 11,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-15",
-          "count": 595,
-          "usable": 68,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 595,
-          "usable": 29,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 595,
-          "usable": 71,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 595,
-          "usable": 69,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 595,
-          "usable": 67,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 595,
-          "usable": 68,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-16",
-          "count": 595,
-          "usable": 68,
-          "unique_new": 0,
-          "tamper": 0
         },
         {
           "date": "2026-12-17",
-          "count": 595,
-          "usable": 31,
+          "count": 4599,
+          "usable": 70,
           "unique_new": 0,
           "tamper": 0
         }
@@ -753,17 +481,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 26,
-          "usable": 4,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 19,
@@ -812,6 +533,13 @@
           "usable": 5,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 19,
+          "usable": 5,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -821,17 +549,10 @@
       "origin": "channel_web",
       "added": "2026-12-14",
       "first_seen": "2026-12-14",
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-15",
-          "count": 263,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-16",
           "count": 263,
@@ -880,6 +601,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 263,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -889,7 +617,7 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -941,6 +669,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 43,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -950,7 +685,7 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -981,6 +716,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 6672,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -990,7 +732,7 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -1021,6 +763,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 60,
+          "usable": 3,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -1030,7 +779,7 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -1038,6 +787,13 @@
           "date": "2026-12-17",
           "count": 4498,
           "usable": 34,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-17",
+          "count": 4515,
+          "usable": 70,
           "unique_new": 0,
           "tamper": 0
         }
@@ -1053,20 +809,36 @@
       "required_runs": 5,
       "first_seen": "2026-12-15",
       "initial_nodes": 69,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-17",
+          "count": 69,
+          "usable": 5,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/HEAD/Protocols/trojan.txt": {
       "channel": "web:https://jiedianleida.com/",
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "count": 346,
+          "usable": 5,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ],
       "required_runs": 3
     },
     "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/HEAD/subscriptions/v2ray/all_sub.txt": {
@@ -1074,10 +846,18 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "count": 3983,
+          "usable": 29,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ],
       "required_runs": 3
     },
     "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/HEAD/configs/proxy_configs.txt": {
@@ -1198,6 +978,48 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 25,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/TelegaVPN/free-vpn-keys/main/sub/base64/all.txt": {
+      "repo": "TelegaVPN/free-vpn-keys",
+      "stars": 45,
+      "repo_created": "2026-10-13T22:46:56Z",
+      "reputation": "ok",
+      "reputation_note": "stars=45,age=64d",
+      "required_runs": 3,
+      "first_seen": "2026-12-17",
+      "initial_nodes": 67,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/v2ray-base64.txt": {
+      "repo": "lorenzazy7kenyon/free-vpn-subscriptions",
+      "stars": 0,
+      "repo_created": "2026-10-18T05:11:51Z",
+      "reputation": "low",
+      "reputation_note": "stars=0,age=60d",
+      "required_runs": 5,
+      "first_seen": "2026-12-17",
+      "initial_nodes": 592,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/clash.yaml": {
+      "repo": "lorenzazy7kenyon/free-vpn-subscriptions",
+      "stars": 0,
+      "repo_created": "2026-10-18T05:11:51Z",
+      "reputation": "low",
+      "reputation_note": "stars=0,age=60d",
+      "required_runs": 5,
+      "first_seen": "2026-12-17",
+      "initial_nodes": 592,
       "runs": 0,
       "good_streak": 0,
       "fail_streak": 0,
@@ -1677,6 +1499,30 @@
       "reason": "honeypot_structure:shared_cred:116/129",
       "date": "2026-12-17",
       "repo": "LalatinaHub/LatinaSub",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/free18/v2ray/HEAD/v.txt": {
+      "reason": "honeypot_structure:shared_cred:285/322",
+      "date": "2026-12-17",
+      "repo": null,
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml": {
+      "reason": "honeypot_structure:shared_cred:100/163",
+      "date": "2026-12-17",
+      "repo": null,
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.yml": {
+      "reason": "honeypot_structure:shared_cred:100/163",
+      "date": "2026-12-17",
+      "repo": null,
+      "mv": 3
+    },
+    "https://github.com/mahdibland/V2RayAggregator": {
+      "reason": "honeypot_structure:shared_cred:147/244",
+      "date": "2026-12-17",
+      "repo": null,
       "mv": 3
     }
   }
