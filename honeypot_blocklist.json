@@ -52,6 +52,30 @@
       "added": "2026-12-17",
       "expires": "2026-12-31",
       "source": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/clash-0001.yaml"
+    },
+    "fp:4b50a0f9bedc957ca896f5396d2acb9ea974649e": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-18",
+      "expires": "2027-01-01",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
+    },
+    "fp:28dc6c3ffa5265a74c78ace9c208a69062bf9986": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-18",
+      "expires": "2027-01-01",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
+    },
+    "104.16.72.30": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-18",
+      "expires": "2027-01-01",
+      "source": "https://raw.githubusercontent.com/clashfreenodecom/clashfreenode.com/main/feed/clash-20261003.yaml"
+    },
+    "fp:59263903233c3525971b1d29a64e593dd554dc78": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-18",
+      "expires": "2027-01-01",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
     }
   }
 }
