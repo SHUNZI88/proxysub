@@ -81,12 +81,6 @@
       "note": "337KB 中等池子，日更"
     },
     {
-      "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
-      "origin": "manual",
-      "added": "2026-11-20",
-      "note": "239 节点，与 NoMoreWalls 同源生成器"
-    },
-    {
       "url": "https://raw.githubusercontent.com/free18/v2ray/main/c.yaml",
       "origin": "manual",
       "added": "2026-11-20",
@@ -276,11 +270,6 @@
       "added": "2026-12-16",
       "repo": null,
       "probation_runs": 3
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
-      "origin": "static_channel",
-      "added": "2026-12-16"
     },
     {
       "url": "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt",
@@ -487,6 +476,18 @@
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-17",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2026-12-18",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+      "reason": "zero_real_ok:4runs",
+      "date": "2026-12-18",
       "mv": 3
     }
   ],
