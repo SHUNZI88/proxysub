@@ -277,6 +277,32 @@
       "added": "2026-12-18",
       "repo": "F0rc3Run/F0rc3Run",
       "probation_runs": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
+      "origin": "rehab",
+      "added": "2026-12-18",
+      "rehab_from": "zero_unique_contribution:16runs",
+      "rehab_date": "2026-12-18"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+      "origin": "static_channel",
+      "added": "2026-12-18"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/clash.yaml",
+      "origin": "discovered",
+      "added": "2026-12-18",
+      "repo": "lemonnova/free-clash-nodes",
+      "probation_runs": 5
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/nodes.yaml",
+      "origin": "discovered",
+      "added": "2026-12-18",
+      "repo": "lemonnova/free-clash-nodes",
+      "probation_runs": 5
     }
   ],
   "removed": [
@@ -310,12 +336,6 @@
       "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml",
       "reason": "cn_low_pass_rate:0/23",
       "date": "2026-11-09",
-      "mv": 2
-    },
-    {
-      "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
-      "reason": "zero_unique_contribution:16runs",
-      "date": "2026-11-10",
       "mv": 2
     },
     {
@@ -483,22 +503,14 @@
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-18",
       "mv": 3
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
-      "reason": "zero_real_ok:4runs",
-      "date": "2026-12-18",
-      "mv": 3
     }
   ],
   "deny_repos": [],
   "_rehab": {
     "readmitted": [
-      "https://raw.githubusercontent.com/tomjiu/proxy-pipeline/main/dist/online/clash.yaml",
-      "https://raw.githubusercontent.com/tomjiu/proxy-pipeline/main/dist/clean/clash-renamed.yaml",
-      "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/snippets/nodes.meta.yml"
+      "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml"
     ],
-    "kept": 14,
-    "deferred": 0
+    "kept": 34,
+    "deferred": 1
   }
 }
