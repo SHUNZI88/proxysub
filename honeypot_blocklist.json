@@ -76,6 +76,12 @@
       "added": "2026-12-18",
       "expires": "2027-01-01",
       "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
+    },
+    "fp:ab66730aed71f4d48748589484bde3453af9ee8b": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-19",
+      "expires": "2027-01-02",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
     }
   }
 }

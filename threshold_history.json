@@ -196,5 +196,14 @@
   "passed": 239,
   "at": "2026-12-17T01:01:45Z",
   "reason": "pass_rate=12.88% 健康、p90延迟 2504ms < 当前 2557ms -> 收紧提质"
+ },
+ {
+  "param": "SCORE_LATENCY_CAP_MS",
+  "old": 600.0,
+  "new": 542.0,
+  "samples": 1472,
+  "passed": 326,
+  "at": "2026-12-18T23:39:21Z",
+  "reason": "pass_rate=22.15% 健康、p90延迟 484ms < 当前 600ms -> 收紧提质"
  }
 ]
