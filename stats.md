@@ -1,24 +1,24 @@
 # proxysub 健康报告
 
-更新时间：2026-12-19 01:41 UTC
+更新时间：2026-12-19 10:27 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**235**（合规 187，高风险隔离 48）
-- 真实拨测通过率：**41.2%**（567/1377）
-- TCP 存活：10632 | 正式源 44 个 | 候选源 17 个
+- 最终节点：**227**（合规 156，高风险隔离 71）
+- 真实拨测通过率：**38.5%**（533/1385）
+- TCP 存活：10837 | 正式源 44 个 | 候选源 17 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 119 |
-| Trojan | 43 |
-| VLESS-TLS | 30 |
-| Hysteria2 | 23 |
-| Anytls | 15 |
-| Ss | 5 |
+| VLESS-Reality | 100 |
+| Trojan | 48 |
+| Hysteria2 | 37 |
+| VLESS-TLS | 20 |
+| Anytls | 19 |
+| Ss | 3 |
 
 ## 区域分布
 
@@ -29,26 +29,26 @@
 | 🇭🇰 香港 | 31 |
 | 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇹🇼 台湾 | 22 |
-| 🇰🇷 韩国 | 19 |
+| 🇹🇼 台湾 | 21 |
+| 🇰🇷 韩国 | 12 |
 | 🇬🇧 英国 | 8 |
 
 ## 源贡献 Top 10（正式源）
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `wzmwayne/proxy-node` | 131 | 823 | 2154 |
-| `guhaoxin123/dsh-vpn` | 101 | 244 | 1319 |
-| `FlyingDashie/Free-node-autotest` | 82 | 151 | 273 |
-| `OgdenThomas/freesub` | 82 | 139 | 335 |
-| `yy1588133/proxy-pool` | 62 | 10 | 748 |
-| `Barabama/FreeNodes` | 57 | 1118 | 1740 |
-| `freenodess/freenodess` | 57 | 38 | 685 |
-| `Au1rxx/free-vpn-subscriptions` | 57 | 33 | 700 |
-| `guhaoxin123/dsh-vpn` | 55 | 510 | 1297 |
-| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 55 | 203 | 1115 |
+| `VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy` | 134 | 7 | 1380 |
+| `yy1588133/proxy-pool` | 134 | 4 | 684 |
+| `guhaoxin123/dsh-vpn` | 129 | 224 | 1334 |
+| `Barabama/FreeNodes` | 101 | 1206 | 2199 |
+| `FlyingDashie/Free-node-autotest` | 82 | 89 | 237 |
+| `guhaoxin123/dsh-vpn` | 81 | 389 | 1314 |
+| `free18/v2ray` | 79 | 0 | 299 |
+| `Au1rxx/free-vpn-subscriptions` | 76 | 543 | 864 |
+| `Au1rxx/free-vpn-subscriptions` | 74 | 43 | 383 |
+| `wzmwayne/proxy-node` | 71 | 1018 | 2109 |
 
 ## 警告
 
-- 淘汰源 `https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml`：zero_unique_contribution:16runs
-- 可疑源结构：lanzm: shared_cred:227/309; snakem982: shared_cred:20/30; bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/22); Ruk1ng001: template_cluster:e67f6d48:202.50.253.0/24(42/56); mfuu: shared_cred:90/114; Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(52/88),template_cluster:fbc280a6:118.253.167.0/24(58/58),template_cluster:5482e58f:42.51.25.0/24(43/43),template_cluster:6961396e:171.15.37.0/24(32/32); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(53/106); haiwanai: shared_cred:104/139; F0rc3Run: shared_cred:302/440
+- 本轮无源被淘汰
+- 可疑源结构：xyfqzy: shared_cred:26/34; lanzm: shared_cred:218/315; snakem982: shared_cred:20/29; bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/22); mfuu: shared_cred:90/114; Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(51/87),template_cluster:fbc280a6:118.253.167.0/24(57/57),template_cluster:585a0253:54.179.176.0/24(63/122),template_cluster:5482e58f:42.51.25.0/24(41/41),template_cluster:6961396e:171.15.37.0/24(30/30); haiwanai: shared_cred:104/139; Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(52/104); F0rc3Run: shared_cred:347/524
