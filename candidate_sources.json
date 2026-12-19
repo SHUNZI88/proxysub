@@ -1,157 +1,14 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/HEAD/Protocols/vmess.txt": {
-      "channel": "web:https://jiedianleida.com/",
-      "origin": "channel_web",
-      "added": "2026-12-15",
-      "first_seen": "2026-12-15",
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-18",
-          "count": 6919,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 6978,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 7136,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 7327,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 7225,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 7341,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 7484,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 7539,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
-    "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/HEAD/Config/shadowsocks.txt": {
-      "channel": "web:https://jiedianleida.com/",
-      "origin": "channel_web",
-      "added": "2026-12-15",
-      "first_seen": "2026-12-15",
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-18",
-          "count": 60,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 60,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 60,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-18",
-          "count": 60,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 60,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 60,
-          "usable": 2,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 60,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 60,
-          "usable": 1,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
     "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/HEAD/sub/sub_merge.txt": {
       "channel": "web:https://jiedianleida.com/",
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-18",
-          "count": 4515,
-          "usable": 26,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-18",
           "count": 4420,
@@ -200,6 +57,13 @@
           "usable": 63,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 4496,
+          "usable": 61,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -213,17 +77,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-15",
       "initial_nodes": 69,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-18",
-          "count": 69,
-          "usable": 2,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-18",
           "count": 69,
@@ -272,6 +129,13 @@
           "usable": 5,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 69,
+          "usable": 5,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -280,17 +144,10 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-18",
-          "count": 338,
-          "usable": 4,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-18",
           "count": 326,
@@ -339,6 +196,13 @@
           "usable": 7,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 336,
+          "usable": 7,
+          "unique_new": 1,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -348,17 +212,10 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-18",
-          "count": 3975,
-          "usable": 10,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-18",
           "count": 3967,
@@ -407,6 +264,13 @@
           "usable": 14,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 3971,
+          "usable": 15,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -416,17 +280,10 @@
       "origin": "channel_web",
       "added": "2026-12-15",
       "first_seen": "2026-12-15",
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-18",
-          "count": 1082,
-          "usable": 54,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-18",
           "count": 1049,
@@ -475,6 +332,13 @@
           "usable": 45,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 1357,
+          "usable": 39,
+          "unique_new": 1,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -488,7 +352,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 285,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -540,6 +404,13 @@
           "usable": 3,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 99,
+          "usable": 3,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -552,7 +423,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 92,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -604,6 +475,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 47,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -616,7 +494,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 249,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -668,6 +546,13 @@
           "usable": 7,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 249,
+          "usable": 7,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -680,7 +565,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 25,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -732,6 +617,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 25,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -744,7 +636,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-17",
       "initial_nodes": 67,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -796,6 +688,13 @@
           "usable": 2,
           "unique_new": 2,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 70,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -808,7 +707,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-17",
       "initial_nodes": 592,
-      "runs": 6,
+      "runs": 7,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -853,6 +752,13 @@
           "usable": 75,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 621,
+          "usable": 75,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -865,7 +771,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-19",
       "initial_nodes": 48,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -889,6 +795,13 @@
           "usable": 3,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 48,
+          "usable": 3,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -901,7 +814,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-19",
       "initial_nodes": 51,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -915,6 +828,13 @@
         {
           "date": "2026-12-19",
           "count": 51,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 3,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
@@ -1498,6 +1418,18 @@
       "reason": "honeypot_structure:shared_cred:112/123",
       "date": "2026-12-19",
       "repo": "share-daily/node",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/HEAD/Protocols/vmess.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-19",
+      "repo": null,
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/V2RayRoot/V2RayConfig/HEAD/Config/shadowsocks.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-19",
+      "repo": null,
       "mv": 3
     }
   }
