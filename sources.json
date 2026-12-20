@@ -108,13 +108,6 @@
       "rehab_date": "2026-11-21"
     },
     {
-      "url": "https://raw.githubusercontent.com/OgdenThomas/freesub/main/output/clash.yaml",
-      "origin": "rehab",
-      "added": "2026-11-21",
-      "rehab_from": "cn_low_pass_rate:0/24",
-      "rehab_date": "2026-11-21"
-    },
-    {
       "url": "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml",
       "origin": "rehab",
       "added": "2026-11-21",
@@ -508,6 +501,12 @@
       "url": "https://raw.githubusercontent.com/free18/v2ray/main/c.yaml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-19",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OgdenThomas/freesub/main/output/clash.yaml",
+      "reason": "consecutive_failures:4",
+      "date": "2026-12-20",
       "mv": 3
     }
   ],
