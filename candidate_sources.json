@@ -1,73 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/HEAD/configs/proxy_configs.txt": {
-      "channel": "web:https://jiedianleida.com/",
-      "origin": "channel_web",
-      "added": "2026-12-15",
-      "first_seen": "2026-12-15",
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-19",
-          "count": 1372,
-          "usable": 34,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 1464,
-          "usable": 41,
-          "unique_new": 2,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 1182,
-          "usable": 45,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-19",
-          "count": 1357,
-          "usable": 39,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-20",
-          "count": 1408,
-          "usable": 32,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-20",
-          "count": 1228,
-          "usable": 43,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-20",
-          "count": 1303,
-          "usable": 42,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-20",
-          "count": 1734,
-          "usable": 48,
-          "unique_new": 1,
-          "tamper": 0
-        }
-      ],
-      "required_runs": 3
-    },
     "https://raw.githubusercontent.com/xituimao/spider-clash/main/output/subscribe_all.txt": {
       "repo": "xituimao/spider-clash",
       "stars": 7,
@@ -77,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 285,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-19",
-          "count": 100,
-          "usable": 5,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-19",
           "count": 100,
@@ -136,6 +61,13 @@
           "usable": 4,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 119,
+          "usable": 4,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -148,17 +80,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 92,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-19",
-          "count": 48,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-19",
           "count": 48,
@@ -207,6 +132,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 61,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -219,17 +151,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 249,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-19",
-          "count": 249,
-          "usable": 7,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-19",
           "count": 249,
@@ -278,6 +203,13 @@
           "usable": 5,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 249,
+          "usable": 5,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -290,7 +222,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-16",
       "initial_nodes": 25,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -316,7 +248,7 @@
           "tamper": 0
         },
         {
-          "date": "2026-12-19",
+          "date": "2026-12-20",
           "count": 25,
           "usable": 0,
           "unique_new": 0,
@@ -361,17 +293,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-17",
       "initial_nodes": 67,
-      "runs": 12,
+      "runs": 13,
       "good_streak": 0,
-      "fail_streak": 1,
+      "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-19",
-          "count": 68,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-19",
           "count": 0,
@@ -420,6 +345,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 70,
+          "usable": 2,
+          "unique_new": 1,
+          "tamper": 0
         }
       ]
     },
@@ -432,17 +364,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-17",
       "initial_nodes": 592,
-      "runs": 11,
+      "runs": 12,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-19",
-          "count": 577,
-          "usable": 65,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-19",
           "count": 533,
@@ -491,6 +416,13 @@
           "usable": 71,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 668,
+          "usable": 66,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -503,17 +435,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-19",
       "initial_nodes": 51,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-19",
-          "count": 51,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-19",
           "count": 51,
@@ -562,6 +487,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 23,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -574,7 +506,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-20",
       "initial_nodes": 1655,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -583,6 +515,13 @@
           "count": 1655,
           "usable": 2,
           "unique_new": 2,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-20",
+          "count": 1655,
+          "usable": 0,
+          "unique_new": 0,
           "tamper": 0
         },
         {
@@ -1228,6 +1167,12 @@
       "mv": 3
     },
     "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/HEAD/subscriptions/v2ray/all_sub.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-20",
+      "repo": null,
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/HEAD/configs/proxy_configs.txt": {
       "reason": "no_stable_contribution",
       "date": "2026-12-20",
       "repo": null,
