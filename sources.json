@@ -278,13 +278,6 @@
       "probation_runs": 5
     },
     {
-      "url": "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/nodes.yaml",
-      "origin": "discovered",
-      "added": "2026-12-18",
-      "repo": "lemonnova/free-clash-nodes",
-      "probation_runs": 5
-    },
-    {
       "url": "https://raw.githubusercontent.com/lorenzazy7kenyon/free-vpn-subscriptions/main/output/clash.yaml",
       "origin": "discovered",
       "added": "2026-12-19",
@@ -507,6 +500,12 @@
       "url": "https://raw.githubusercontent.com/OgdenThomas/freesub/main/output/clash.yaml",
       "reason": "consecutive_failures:4",
       "date": "2026-12-20",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/nodes.yaml",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2026-12-21",
       "mv": 3
     }
   ],
