@@ -88,6 +88,18 @@
       "added": "2026-12-20",
       "expires": "2027-01-03",
       "source": "https://raw.githubusercontent.com/bily1258-design/beimi/main/output/clash.yaml"
+    },
+    "fp:4f6919f21e405080c5607132644ea1d9f4a7afbe": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-21",
+      "expires": "2027-01-04",
+      "source": "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml"
+    },
+    "fp:88132933aa305d632a867bd5e02d35e408921a62": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-21",
+      "expires": "2027-01-04",
+      "source": "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml"
     }
   }
 }
