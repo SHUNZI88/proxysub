@@ -1,76 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/longyang1233/free-nodes-sub/main/clash.yaml": {
-      "repo": "longyang1233/free-nodes-sub",
-      "stars": 0,
-      "repo_created": "2026-10-19T08:36:48Z",
-      "reputation": "low",
-      "reputation_note": "stars=0,age=60d",
-      "required_runs": 5,
-      "first_seen": "2026-12-19",
-      "initial_nodes": 51,
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-20",
-          "count": 23,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-20",
-          "count": 23,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-21",
-          "count": 23,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-21",
-          "count": 23,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-21",
-          "count": 23,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-21",
-          "count": 57,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-21",
-          "count": 57,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-22",
-          "count": 57,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/liketolivefree/kobabi/main/sub_all.txt": {
       "repo": "liketolivefree/kobabi",
       "stars": 170,
@@ -80,17 +9,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-20",
       "initial_nodes": 1655,
-      "runs": 10,
+      "runs": 11,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-20",
-          "count": 1655,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-20",
           "count": 1655,
@@ -138,6 +60,13 @@
           "count": 1856,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-22",
+          "count": 1856,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -814,6 +743,12 @@
       "reason": "no_stable_contribution",
       "date": "2026-12-21",
       "repo": "lorenzazy7kenyon/free-vpn-subscriptions",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/longyang1233/free-nodes-sub/main/clash.yaml": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-22",
+      "repo": "longyang1233/free-nodes-sub",
       "mv": 3
     }
   }
