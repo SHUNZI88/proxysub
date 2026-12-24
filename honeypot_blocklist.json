@@ -100,6 +100,24 @@
       "added": "2026-12-21",
       "expires": "2027-01-04",
       "source": "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml"
+    },
+    "fp:34efc4ba2f3abb2a53ce25a617740d6a7326f0a3": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-24",
+      "expires": "2027-01-07",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
+    },
+    "fp:63b2a12212fd4b7f0409008049524a9e0cd460dd": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-24",
+      "expires": "2027-01-07",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
+    },
+    "fp:88676a0206f0492548516b41201f43f9f241e6e1": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-24",
+      "expires": "2027-01-07",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
     }
   }
 }

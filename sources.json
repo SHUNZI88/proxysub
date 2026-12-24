@@ -252,13 +252,6 @@
       "probation_runs": 3
     },
     {
-      "url": "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt",
-      "origin": "discovered",
-      "added": "2026-12-18",
-      "repo": "F0rc3Run/F0rc3Run",
-      "probation_runs": 3
-    },
-    {
       "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
       "origin": "rehab",
       "added": "2026-12-18",
@@ -506,6 +499,12 @@
       "url": "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/nodes.yaml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2026-12-21",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt",
+      "reason": "consecutive_failures:4",
+      "date": "2026-12-24",
       "mv": 3
     }
   ],
