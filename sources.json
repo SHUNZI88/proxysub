@@ -156,12 +156,6 @@
       "rehab_reason": "cn_judgement_invalidated_20261121"
     },
     {
-      "url": "https://raw.githubusercontent.com/mfuu/v2ray/master/sub",
-      "origin": "rehab",
-      "added": "2026-11-21",
-      "rehab_reason": "cn_judgement_invalidated_20261121"
-    },
-    {
       "url": "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml",
       "origin": "rehab",
       "added": "2026-11-21",
@@ -504,6 +498,12 @@
     {
       "url": "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt",
       "reason": "consecutive_failures:4",
+      "date": "2026-12-24",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mfuu/v2ray/master/sub",
+      "reason": "zero_real_ok:4runs",
       "date": "2026-12-24",
       "mv": 3
     }
