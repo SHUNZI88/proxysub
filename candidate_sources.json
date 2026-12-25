@@ -9,17 +9,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 200,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-23",
-          "count": 200,
-          "usable": 8,
-          "unique_new": 8,
-          "tamper": 0
-        },
         {
           "date": "2026-12-23",
           "count": 200,
@@ -68,6 +61,13 @@
           "usable": 3,
           "unique_new": 3,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-25",
+          "count": 200,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 175,
-      "runs": 8,
+      "runs": 9,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-23",
-          "count": 175,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
-        },
         {
           "date": "2026-12-23",
           "count": 173,
@@ -136,6 +129,13 @@
         {
           "date": "2026-12-25",
           "count": 173,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-25",
+          "count": 172,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
