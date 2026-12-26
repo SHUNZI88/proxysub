@@ -9,17 +9,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 200,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-23",
-          "count": 200,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-23",
           "count": 200,
@@ -68,6 +61,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-26",
+          "count": 200,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 175,
-      "runs": 9,
+      "runs": 10,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-23",
-          "count": 173,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-23",
           "count": 169,
@@ -139,17 +132,18 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-26",
+          "count": 172,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     }
   },
   "rejected": {
-    "https://raw.githubusercontent.com/TopChina/proxy-list/main/clash_sub.yaml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-25",
-      "repo": "TopChina/proxy-list",
-      "mv": 3
-    },
     "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/main/output_configs/mixed/ALIILAPRO/v2rayNG-Config/sub.txt.yaml": {
       "reason": "no_stable_contribution",
       "date": "2026-11-26",
