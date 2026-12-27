@@ -265,6 +265,11 @@
       "added": "2026-12-19",
       "repo": "lorenzazy7kenyon/free-vpn-subscriptions",
       "probation_runs": 5
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+      "origin": "static_channel",
+      "added": "2026-12-27"
     }
   ],
   "removed": [
@@ -500,12 +505,6 @@
       "url": "https://raw.githubusercontent.com/mfuu/v2ray/master/sub",
       "reason": "zero_real_ok:4runs",
       "date": "2026-12-24",
-      "mv": 3
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
-      "reason": "zero_unique_contribution:16runs",
-      "date": "2026-12-26",
       "mv": 3
     }
   ],

@@ -9,17 +9,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 200,
-      "runs": 13,
-      "good_streak": 0,
+      "runs": 14,
+      "good_streak": 1,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-24",
-          "count": 200,
-          "usable": 2,
-          "unique_new": 2,
-          "tamper": 0
-        },
         {
           "date": "2026-12-25",
           "count": 200,
@@ -68,6 +61,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 200,
+          "usable": 7,
+          "unique_new": 7,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 175,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-24",
-          "count": 173,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-25",
           "count": 173,
@@ -139,6 +132,13 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 174,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -151,7 +151,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-26",
       "initial_nodes": 927,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -161,29 +161,46 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 706,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
+    },
+    "https://raw.githubusercontent.com/weg2025/AutoSearchPublicNodes/main/list.meta.yml": {
+      "repo": "weg2025/AutoSearchPublicNodes",
+      "stars": 3,
+      "repo_created": "2025-06-05T06:28:44Z",
+      "reputation": "low",
+      "reputation_note": "stars=3,age=569d",
+      "required_runs": 5,
+      "first_seen": "2026-12-27",
+      "initial_nodes": 244,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/weg2025/AutoSearchPublicNodes/main/list.txt": {
+      "repo": "weg2025/AutoSearchPublicNodes",
+      "stars": 3,
+      "repo_created": "2025-06-05T06:28:44Z",
+      "reputation": "low",
+      "reputation_note": "stars=3,age=569d",
+      "required_runs": 5,
+      "first_seen": "2026-12-27",
+      "initial_nodes": 48,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
     }
   },
   "rejected": {
-    "https://raw.githubusercontent.com/asgharkapk/Sub-Config-Extractor/main/output_configs/mixed/ALIILAPRO/v2rayNG-Config/sub.txt.yaml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-26",
-      "repo": "asgharkapk/Sub-Config-Extractor",
-      "mv": 3
-    },
-    "https://anaer.github.io/Sub/clash.yaml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-26",
-      "repo": null,
-      "mv": 3
-    },
-    "https://cdn.jsdelivr.net/gh/anaer/Sub@main/clash.yaml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-26",
-      "repo": null,
-      "mv": 3
-    },
     "https://raw.githubusercontent.com/peacefish/nodefree/main/sub/sub_merge_clash.yaml": {
       "reason": "no_stable_contribution",
       "date": "2026-11-27",
