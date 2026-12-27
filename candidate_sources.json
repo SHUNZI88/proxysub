@@ -9,17 +9,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 200,
-      "runs": 14,
-      "good_streak": 1,
+      "runs": 15,
+      "good_streak": 2,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-25",
-          "count": 200,
-          "usable": 10,
-          "unique_new": 10,
-          "tamper": 0
-        },
         {
           "date": "2026-12-25",
           "count": 200,
@@ -68,6 +61,13 @@
           "usable": 7,
           "unique_new": 7,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 200,
+          "usable": 11,
+          "unique_new": 11,
+          "tamper": 0
         }
       ]
     },
@@ -80,17 +80,10 @@
       "required_runs": 5,
       "first_seen": "2026-12-22",
       "initial_nodes": 175,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-25",
-          "count": 173,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-25",
           "count": 173,
@@ -139,6 +132,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 175,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -151,7 +151,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-26",
       "initial_nodes": 927,
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -168,6 +168,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 763,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -180,20 +187,70 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 244,
+      "runs": 1,
+      "good_streak": 1,
+      "fail_streak": 0,
+      "history": [
+        {
+          "date": "2026-12-27",
+          "count": 244,
+          "usable": 15,
+          "unique_new": 15,
+          "tamper": 0
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/guo0914/Free-Node/main/clash.yaml": {
+      "repo": "guo0914/Free-Node",
+      "stars": 4,
+      "repo_created": "2026-11-01T17:24:46Z",
+      "reputation": "low",
+      "reputation_note": "stars=4,age=55d",
+      "required_runs": 5,
+      "first_seen": "2026-12-27",
+      "initial_nodes": 23,
       "runs": 0,
       "good_streak": 0,
       "fail_streak": 0,
       "history": []
     },
-    "https://raw.githubusercontent.com/weg2025/AutoSearchPublicNodes/main/list.txt": {
-      "repo": "weg2025/AutoSearchPublicNodes",
-      "stars": 3,
-      "repo_created": "2025-06-05T06:28:44Z",
+    "https://raw.githubusercontent.com/guo0914/Free-Node/main/v2ray.txt": {
+      "repo": "guo0914/Free-Node",
+      "stars": 4,
+      "repo_created": "2026-11-01T17:24:46Z",
       "reputation": "low",
-      "reputation_note": "stars=3,age=569d",
+      "reputation_note": "stars=4,age=55d",
       "required_runs": 5,
       "first_seen": "2026-12-27",
-      "initial_nodes": 48,
+      "initial_nodes": 20,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/wange2319-ctrl/NoMoreWall/main/list.meta.yml": {
+      "repo": "wange2319-ctrl/NoMoreWall",
+      "stars": 0,
+      "repo_created": "2026-10-27T13:03:43Z",
+      "reputation": "low",
+      "reputation_note": "stars=0,age=60d",
+      "required_runs": 5,
+      "first_seen": "2026-12-27",
+      "initial_nodes": 501,
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": []
+    },
+    "https://raw.githubusercontent.com/wange2319-ctrl/NoMoreWall/main/list.txt": {
+      "repo": "wange2319-ctrl/NoMoreWall",
+      "stars": 0,
+      "repo_created": "2026-10-27T13:03:43Z",
+      "reputation": "low",
+      "reputation_note": "stars=0,age=60d",
+      "required_runs": 5,
+      "first_seen": "2026-12-27",
+      "initial_nodes": 383,
       "runs": 0,
       "good_streak": 0,
       "fail_streak": 0,
@@ -859,6 +916,12 @@
       "reason": "no_stable_contribution",
       "date": "2026-12-24",
       "repo": "liketolivefree/kobabi",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/weg2025/AutoSearchPublicNodes/main/list.txt": {
+      "reason": "honeypot_tamper:3/21",
+      "date": "2026-12-27",
+      "repo": "weg2025/AutoSearchPublicNodes",
       "mv": 3
     }
   }
