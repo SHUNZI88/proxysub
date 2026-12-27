@@ -1,147 +1,5 @@
 {
   "candidates": {
-    "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/clash.yaml": {
-      "repo": "shifeiquan520/shifeiquan3",
-      "stars": 0,
-      "repo_created": "2026-10-23T03:54:02Z",
-      "reputation": "low",
-      "reputation_note": "stars=0,age=60d",
-      "required_runs": 5,
-      "first_seen": "2026-12-22",
-      "initial_nodes": 200,
-      "runs": 15,
-      "good_streak": 2,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-25",
-          "count": 200,
-          "usable": 3,
-          "unique_new": 3,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-25",
-          "count": 200,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 200,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 200,
-          "usable": 10,
-          "unique_new": 10,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 200,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 200,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-27",
-          "count": 200,
-          "usable": 7,
-          "unique_new": 7,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-27",
-          "count": 200,
-          "usable": 11,
-          "unique_new": 11,
-          "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/base64.txt": {
-      "repo": "shifeiquan520/shifeiquan3",
-      "stars": 0,
-      "repo_created": "2026-10-23T03:54:02Z",
-      "reputation": "low",
-      "reputation_note": "stars=0,age=60d",
-      "required_runs": 5,
-      "first_seen": "2026-12-22",
-      "initial_nodes": 175,
-      "runs": 15,
-      "good_streak": 0,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-25",
-          "count": 173,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-25",
-          "count": 172,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 172,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 171,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 174,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-26",
-          "count": 174,
-          "usable": 1,
-          "unique_new": 1,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-27",
-          "count": 174,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
-          "date": "2026-12-27",
-          "count": 175,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        }
-      ]
-    },
     "https://raw.githubusercontent.com/proxy-monster/free-proxy-list/main/all.json": {
       "repo": "proxy-monster/free-proxy-list",
       "stars": 1,
@@ -151,7 +9,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-26",
       "initial_nodes": 927,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -175,6 +33,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 860,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -187,8 +52,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 244,
-      "runs": 1,
-      "good_streak": 1,
+      "runs": 2,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -196,6 +61,13 @@
           "count": 244,
           "usable": 15,
           "unique_new": 15,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-27",
+          "count": 297,
+          "usable": 3,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -209,10 +81,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 23,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-27",
+          "count": 22,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/guo0914/Free-Node/main/v2ray.txt": {
       "repo": "guo0914/Free-Node",
@@ -223,10 +103,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 20,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-27",
+          "count": 20,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/wange2319-ctrl/NoMoreWall/main/list.meta.yml": {
       "repo": "wange2319-ctrl/NoMoreWall",
@@ -237,10 +125,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 501,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-27",
+          "count": 554,
+          "usable": 51,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/wange2319-ctrl/NoMoreWall/main/list.txt": {
       "repo": "wange2319-ctrl/NoMoreWall",
@@ -251,10 +147,18 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 383,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-27",
+          "count": 386,
+          "usable": 46,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     }
   },
   "rejected": {
@@ -922,6 +826,18 @@
       "reason": "honeypot_tamper:3/21",
       "date": "2026-12-27",
       "repo": "weg2025/AutoSearchPublicNodes",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/clash.yaml": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-27",
+      "repo": "shifeiquan520/shifeiquan3",
+      "mv": 3
+    },
+    "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/base64.txt": {
+      "reason": "no_stable_contribution",
+      "date": "2026-12-27",
+      "repo": "shifeiquan520/shifeiquan3",
       "mv": 3
     }
   }
