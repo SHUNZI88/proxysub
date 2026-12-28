@@ -9,7 +9,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-26",
       "initial_nodes": 927,
-      "runs": 7,
+      "runs": 8,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -61,6 +61,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 694,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -73,7 +80,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 244,
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -111,6 +118,13 @@
           "usable": 2,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 297,
+          "usable": 5,
+          "unique_new": 3,
+          "tamper": 0
         }
       ]
     },
@@ -123,7 +137,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 23,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -154,6 +168,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 16,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -166,7 +187,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 20,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -197,6 +218,13 @@
           "usable": 1,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 7,
+          "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -209,7 +237,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 501,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -240,6 +268,13 @@
           "usable": 54,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 544,
+          "usable": 42,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -252,7 +287,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 383,
-      "runs": 4,
+      "runs": 5,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -283,6 +318,13 @@
           "usable": 47,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 379,
+          "usable": 42,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -295,10 +337,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-28",
       "initial_nodes": 960,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-28",
+          "count": 960,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/peacefish/nodefree/main/sub/sub_merge.txt": {
       "repo": "peacefish/nodefree",
@@ -309,10 +359,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-28",
       "initial_nodes": 959,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-28",
+          "count": 959,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/MrWQ/nodefreebot/master/mihomo.yml": {
       "repo": "MrWQ/nodefreebot",
@@ -323,10 +381,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-28",
       "initial_nodes": 22,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-28",
+          "count": 22,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/MrWQ/nodefreebot/master/clash.yml": {
       "repo": "MrWQ/nodefreebot",
@@ -337,10 +403,18 @@
       "required_runs": 3,
       "first_seen": "2026-12-28",
       "initial_nodes": 21,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-28",
+          "count": 21,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     }
   },
   "rejected": {
