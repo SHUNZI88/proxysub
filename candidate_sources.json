@@ -9,7 +9,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-26",
       "initial_nodes": 927,
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -47,6 +47,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 887,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -59,7 +66,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 244,
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -83,6 +90,13 @@
           "usable": 2,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 297,
+          "usable": 2,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -95,7 +109,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 23,
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -109,6 +123,13 @@
         {
           "date": "2026-12-27",
           "count": 22,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 29,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
@@ -124,7 +145,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 20,
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -137,6 +158,13 @@
         },
         {
           "date": "2026-12-27",
+          "count": 20,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
           "count": 20,
           "usable": 0,
           "unique_new": 0,
@@ -153,7 +181,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 501,
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -170,6 +198,13 @@
           "usable": 47,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 568,
+          "usable": 51,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -182,7 +217,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-27",
       "initial_nodes": 383,
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -199,35 +234,18 @@
           "usable": 42,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 405,
+          "usable": 34,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     }
   },
   "rejected": {
-    "https://raw.githubusercontent.com/peacefish/nodefree/main/sub/sub_merge_clash.yaml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-27",
-      "repo": "peacefish/nodefree",
-      "mv": 3
-    },
-    "https://raw.githubusercontent.com/peacefish/nodefree/main/sub/clash_openshare.yaml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-27",
-      "repo": "peacefish/nodefree",
-      "mv": 3
-    },
-    "https://raw.githubusercontent.com/MrWQ/nodefreebot/master/mihomo.yml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-27",
-      "repo": "MrWQ/nodefreebot",
-      "mv": 3
-    },
-    "https://raw.githubusercontent.com/MrWQ/nodefreebot/master/clash.yml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-11-27",
-      "repo": "MrWQ/nodefreebot",
-      "mv": 3
-    },
     "https://raw.githubusercontent.com/kasesm/Free-Config/main/all_raw.txt": {
       "reason": "honeypot_structure:template_cluster:99fa1b6e:169.40.42.0/24(49/54);template_cluster:31011350:146.75.57.0/24(13/22);template_cluster:eeecf51b:188.114.98.0/24(38/42)",
       "date": "2026-11-28",
