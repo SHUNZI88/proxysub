@@ -5,30 +5,6 @@
   "cidrs": [],
   "keywords": [],
   "auto": {
-    "fp:15a8011115d0439d6aed48392c2a5353162dd227": {
-      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
-      "added": "2026-12-16",
-      "expires": "2026-12-30",
-      "source": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml"
-    },
-    "fp:7fc705b0bfcd73ec78041b08ec578300ff00a472": {
-      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
-      "added": "2026-12-16",
-      "expires": "2026-12-30",
-      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
-    },
-    "fp:94b45ef6c9a91c2691e6f6d6186dd3d4e0eb9a3c": {
-      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
-      "added": "2026-12-16",
-      "expires": "2026-12-30",
-      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
-    },
-    "fp:65055514f6b8fe1699949efa826796b8342b0563": {
-      "reason": "bad_egress:2002:67a3:1816::67a3:1816",
-      "added": "2026-12-16",
-      "expires": "2026-12-30",
-      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
-    },
     "193.8.139.22": {
       "reason": "tamper_http:bad200/bad200/bad200/bad200",
       "added": "2026-12-17",
@@ -184,6 +160,42 @@
       "added": "2026-12-30",
       "expires": "2027-01-13",
       "source": "https://raw.githubusercontent.com/clashfreenodecom/clashfreenode.com/main/feed/clash-20261003.yaml"
+    },
+    "fp:855465d9f72c2fe00c91eba0f8513cbe32459587": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-31",
+      "expires": "2027-01-14",
+      "source": "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml"
+    },
+    "fp:58ab18571bad7cb966c9d18f45cec448bafc5b46": {
+      "reason": "tls_mitm:certificate verify failed: self-signed certificate (_ssl.c:1011",
+      "added": "2026-12-31",
+      "expires": "2027-01-14",
+      "source": "https://raw.githubusercontent.com/nichecer/clash-node-share/main/clash.yaml"
+    },
+    "fp:f955be54350c5c90e355b1abaf930f168a2f2e66": {
+      "reason": "tls_mitm:certificate verify failed: self-signed certificate (_ssl.c:1011",
+      "added": "2026-12-31",
+      "expires": "2027-01-14",
+      "source": "https://raw.githubusercontent.com/FlyingDashie/Free-node-autotest/main/clash.yaml"
+    },
+    "fp:769302ac3e2e77f2c69ef70435861f6e0957f85b": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-31",
+      "expires": "2027-01-14",
+      "source": "https://raw.githubusercontent.com/shaoyouvip/free/main/mihomo.yaml"
+    },
+    "fp:048c4c6b9e281836eb8c199d05d15224ff13788b": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-31",
+      "expires": "2027-01-14",
+      "source": "https://raw.githubusercontent.com/guhaoxin123/dsh-vpn/main/clash.yaml"
+    },
+    "fp:280453f56f58c54c1214e8630508c02a332da951": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2026-12-31",
+      "expires": "2027-01-14",
+      "source": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml"
     }
   }
 }
