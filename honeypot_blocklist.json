@@ -5,12 +5,6 @@
   "cidrs": [],
   "keywords": [],
   "auto": {
-    "193.8.139.22": {
-      "reason": "tamper_http:bad200/bad200/bad200/bad200",
-      "added": "2026-12-17",
-      "expires": "2026-12-31",
-      "source": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/clash-0001.yaml"
-    },
     "fp:4b50a0f9bedc957ca896f5396d2acb9ea974649e": {
       "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
       "added": "2026-12-18",
@@ -196,6 +190,12 @@
       "added": "2026-12-31",
       "expires": "2027-01-14",
       "source": "https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml"
+    },
+    "2.28.55.241": {
+      "reason": "tls_mitm:certificate verify failed: Hostname mismatch, certificate is not valid for ",
+      "added": "2027-01-01",
+      "expires": "2027-01-15",
+      "source": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
     }
   }
 }
