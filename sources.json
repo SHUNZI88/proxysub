@@ -183,13 +183,6 @@
       "probation_runs": 3
     },
     {
-      "url": "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml",
-      "origin": "discovered",
-      "added": "2026-12-07",
-      "repo": "freenodess/freenodess",
-      "probation_runs": 3
-    },
-    {
       "url": "https://raw.githubusercontent.com/mehrdadmb2/V2ray_Sub/main/Mix.txt",
       "origin": "discovered",
       "added": "2026-12-08",
@@ -509,6 +502,12 @@
     },
     {
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2027-01-01",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml",
       "reason": "zero_unique_contribution:16runs",
       "date": "2027-01-01",
       "mv": 3
