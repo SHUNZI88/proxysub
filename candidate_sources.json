@@ -9,18 +9,11 @@
       "required_runs": 3,
       "first_seen": "2026-12-29",
       "initial_nodes": 26,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
-          "date": "2026-12-30",
-          "count": 26,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-31",
           "count": 26,
           "usable": 0,
@@ -43,6 +36,13 @@
         },
         {
           "date": "2026-12-31",
+          "count": 26,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2027-01-01",
           "count": 26,
           "usable": 0,
           "unique_new": 0,
@@ -80,18 +80,11 @@
       "required_runs": 3,
       "first_seen": "2026-12-29",
       "initial_nodes": 90,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
-          "date": "2026-12-30",
-          "count": 90,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2026-12-31",
           "count": 90,
           "usable": 0,
@@ -131,6 +124,13 @@
           "count": 90,
           "usable": 0,
           "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2027-01-01",
+          "count": 90,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         },
         {
@@ -151,17 +151,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-29",
       "initial_nodes": 55,
-      "runs": 13,
+      "runs": 14,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-30",
-          "count": 55,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-31",
           "count": 55,
@@ -210,48 +203,12 @@
           "usable": 1,
           "unique_new": 1,
           "tamper": 0
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/badhope/nodepulse/main/site/clash.yaml": {
-      "repo": "badhope/nodepulse",
-      "stars": 3,
-      "repo_created": "2026-12-24T19:08:57Z",
-      "reputation": "low",
-      "reputation_note": "stars=3,age=7d",
-      "required_runs": 5,
-      "first_seen": "2026-12-31",
-      "initial_nodes": 269,
-      "runs": 4,
-      "good_streak": 4,
-      "fail_streak": 0,
-      "history": [
-        {
-          "date": "2026-12-31",
-          "count": 264,
-          "usable": 115,
-          "unique_new": 110,
-          "tamper": 0
         },
         {
           "date": "2027-01-01",
-          "count": 274,
-          "usable": 55,
-          "unique_new": 51,
-          "tamper": 0
-        },
-        {
-          "date": "2027-01-01",
-          "count": 266,
-          "usable": 66,
-          "unique_new": 64,
-          "tamper": 0
-        },
-        {
-          "date": "2027-01-01",
-          "count": 266,
-          "usable": 66,
-          "unique_new": 62,
+          "count": 55,
+          "usable": 1,
+          "unique_new": 1,
           "tamper": 0
         }
       ]
@@ -265,8 +222,8 @@
       "required_runs": 5,
       "first_seen": "2026-12-31",
       "initial_nodes": 254,
-      "runs": 4,
-      "good_streak": 2,
+      "runs": 5,
+      "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
@@ -296,6 +253,13 @@
           "usable": 11,
           "unique_new": 6,
           "tamper": 0
+        },
+        {
+          "date": "2027-01-01",
+          "count": 251,
+          "usable": 7,
+          "unique_new": 3,
+          "tamper": 0
         }
       ]
     },
@@ -304,10 +268,17 @@
       "origin": "channel_web",
       "added": "2027-01-01",
       "first_seen": "2027-01-01",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
+        {
+          "date": "2027-01-01",
+          "count": 138,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
         {
           "date": "2027-01-01",
           "count": 138,
@@ -330,7 +301,7 @@
       "origin": "channel_web",
       "added": "2027-01-01",
       "first_seen": "2027-01-01",
-      "runs": 2,
+      "runs": 3,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -338,6 +309,13 @@
           "date": "2027-01-01",
           "count": 103,
           "usable": 1,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2027-01-01",
+          "count": 103,
+          "usable": 2,
           "unique_new": 0,
           "tamper": 0
         },
@@ -360,10 +338,18 @@
       "required_runs": 3,
       "first_seen": "2027-01-01",
       "initial_nodes": 860,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2027-01-01",
+          "count": 715,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     },
     "https://raw.githubusercontent.com/themiralay/Proxy-List-World/master/proxies/clash.yaml": {
       "repo": "themiralay/Proxy-List-World",
@@ -374,10 +360,18 @@
       "required_runs": 3,
       "first_seen": "2027-01-01",
       "initial_nodes": 450,
-      "runs": 0,
+      "runs": 1,
       "good_streak": 0,
       "fail_streak": 0,
-      "history": []
+      "history": [
+        {
+          "date": "2027-01-01",
+          "count": 325,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        }
+      ]
     }
   },
   "rejected": {
