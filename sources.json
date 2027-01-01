@@ -115,13 +115,6 @@
       "rehab_date": "2026-11-21"
     },
     {
-      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
-      "origin": "rehab",
-      "added": "2026-11-21",
-      "rehab_from": "cn_low_pass_rate:0/39",
-      "rehab_date": "2026-11-21"
-    },
-    {
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/stable/clash-0001.yaml",
       "origin": "rehab",
       "added": "2026-11-21",
@@ -512,6 +505,12 @@
       "url": "https://raw.githubusercontent.com/mfuu/v2ray/master/sub",
       "reason": "zero_real_ok:4runs",
       "date": "2026-12-24",
+      "mv": 3
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
+      "reason": "zero_unique_contribution:16runs",
+      "date": "2027-01-01",
       "mv": 3
     }
   ],

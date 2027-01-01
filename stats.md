@@ -1,53 +1,54 @@
 # proxysub 健康报告
 
-更新时间：2027-01-01 03:06 UTC
+更新时间：2027-01-01 13:13 UTC
 运行模式：**mihomo**
 
 ## 概览
 
-- 最终节点：**238**（合规 201，高风险隔离 37）
-- 真实拨测通过率：**42.9%**（582/1358）
-- TCP 存活：14969 | 正式源 41 个 | 候选源 10 个
+- 最终节点：**209**（合规 152，高风险隔离 57）
+- 真实拨测通过率：**35.5%**（449/1265）
+- TCP 存活：14942 | 正式源 40 个 | 候选源 9 个
 
 ## 协议分布
 
 | 协议 | 数量 |
 |---|---|
-| VLESS-Reality | 156 |
-| VLESS-TLS | 41 |
+| VLESS-Reality | 115 |
+| Hysteria2 | 38 |
+| VLESS-TLS | 29 |
 | Trojan | 23 |
-| Hysteria2 | 16 |
-| Ss | 2 |
+| Ss | 3 |
+| Hysteria | 1 |
 
 ## 区域分布
 
 | 区域 | 数量 |
 |---|---|
 | 🌐 其他 | 60 |
-| 🇭🇰 香港 | 40 |
 | 🇯🇵 日本 | 35 |
-| 🇸🇬 新加坡 | 30 |
 | 🇺🇸 美国 | 30 |
-| 🇰🇷 韩国 | 20 |
-| 🇹🇼 台湾 | 15 |
+| 🇸🇬 新加坡 | 28 |
+| 🇭🇰 香港 | 21 |
+| 🇰🇷 韩国 | 15 |
+| 🇹🇼 台湾 | 12 |
 | 🇬🇧 英国 | 8 |
 
 ## 源贡献 Top 10（正式源）
 
 | 源 | 真实通过 | 独有存活 | 存活 |
 |---|---|---|---|
-| `guhaoxin123/dsh-vpn` | 190 | 1223 | 2512 |
-| `wzmwayne/proxy-node` | 118 | 2315 | 3373 |
-| `guhaoxin123/dsh-vpn` | 87 | 1037 | 2493 |
-| `Barabama/FreeNodes` | 82 | 2031 | 3581 |
-| `bily1258-design/beimi` | 75 | 1407 | 2123 |
-| `Au1rxx/free-vpn-subscriptions` | 70 | 0 | 883 |
-| `freenodess/freenodess` | 70 | 0 | 883 |
-| `FlyingDashie/Free-node-autotest` | 57 | 161 | 254 |
-| `SoliSpirit/v2ray-configs` | 47 | 65 | 650 |
-| `https://git.io/emzclash` | 43 | 0 | 252 |
+| `Barabama/FreeNodes` | 93 | 1967 | 3501 |
+| `guhaoxin123/dsh-vpn` | 84 | 1060 | 2515 |
+| `guhaoxin123/dsh-vpn` | 78 | 1266 | 2528 |
+| `Au1rxx/free-vpn-subscriptions` | 70 | 548 | 797 |
+| `Au1rxx/free-vpn-subscriptions` | 63 | 15 | 279 |
+| `FlyingDashie/Free-node-autotest` | 62 | 99 | 193 |
+| `SoliSpirit/v2ray-configs` | 55 | 76 | 603 |
+| `yy1588133/proxy-pool` | 43 | 2 | 446 |
+| `https://git.io/emzclash` | 38 | 0 | 244 |
+| `lanzm/MetaFetch` | 37 | 209 | 379 |
 
 ## 警告
 
-- 本轮无源被淘汰
-- 可疑源结构：Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(49/83),template_cluster:fbc280a6:118.253.167.0/24(61/61),template_cluster:3b58884b:45.67.201.0/24(19/30),template_cluster:585a0253:45.67.201.0/24(126/238),template_cluster:5482e58f:42.51.25.0/24(42/42),template_cluster:6961396e:171.15.37.0/24(31/31); haiwanai: shared_cred:73/115; bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/22); mehrdadmb2: shared_cred:127/189; Barabama: template_cluster:2593fa38:104.18.152.0/24(13/22); wzmwayne: template_cluster:a3ad85d7:137.175.82.0/24(13/25),template_cluster:13eb7143:137.175.82.0/24(18/27); __channel_nodes__: shared_cred:252/261
+- 淘汰源 `https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml`：zero_unique_contribution:16runs
+- 可疑源结构：ermaozi: template_cluster:8e1ba0b0:18.239.83.0/24(21/21); peasoft: template_cluster:8e1ba0b0:18.239.83.0/24(21/21); Au1rxx: template_cluster:e67f6d48:82.38.31.0/24(49/83),template_cluster:fbc280a6:118.253.167.0/24(61/61),template_cluster:3b58884b:45.67.201.0/24(19/30),template_cluster:585a0253:45.67.201.0/24(126/238),template_cluster:5482e58f:42.51.25.0/24(42/42),template_cluster:6961396e:171.15.37.0/24(31/31); bily1258-design: template_cluster:786c671e:104.16.10.0/24(11/22); Barabama: template_cluster:2593fa38:104.18.152.0/24(13/22); uploads: template_cluster:e67f6d48:202.50.253.0/24(77/94); wzmwayne: template_cluster:13eb7143:137.175.82.0/24(18/26); __channel_nodes__: shared_cred:255/259
