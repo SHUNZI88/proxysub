@@ -9,7 +9,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-29",
       "initial_nodes": 26,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -35,13 +35,6 @@
           "tamper": 0
         },
         {
-          "date": "2026-12-31",
-          "count": 26,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2027-01-01",
           "count": 26,
           "usable": 0,
@@ -64,6 +57,13 @@
         },
         {
           "date": "2027-01-01",
+          "count": 26,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
           "count": 26,
           "usable": 0,
           "unique_new": 0,
@@ -80,17 +80,10 @@
       "required_runs": 3,
       "first_seen": "2026-12-29",
       "initial_nodes": 90,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
-        {
-          "date": "2026-12-31",
-          "count": 90,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
         {
           "date": "2026-12-31",
           "count": 90,
@@ -135,6 +128,13 @@
         },
         {
           "date": "2027-01-01",
+          "count": 90,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
           "count": 90,
           "usable": 1,
           "unique_new": 1,
@@ -151,7 +151,7 @@
       "required_runs": 3,
       "first_seen": "2026-12-29",
       "initial_nodes": 55,
-      "runs": 14,
+      "runs": 15,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -177,13 +177,6 @@
           "tamper": 0
         },
         {
-          "date": "2026-12-31",
-          "count": 55,
-          "usable": 0,
-          "unique_new": 0,
-          "tamper": 0
-        },
-        {
           "date": "2027-01-01",
           "count": 55,
           "usable": 0,
@@ -206,6 +199,13 @@
         },
         {
           "date": "2027-01-01",
+          "count": 55,
+          "usable": 1,
+          "unique_new": 1,
+          "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
           "count": 55,
           "usable": 1,
           "unique_new": 1,
@@ -222,7 +222,7 @@
       "required_runs": 5,
       "first_seen": "2026-12-31",
       "initial_nodes": 254,
-      "runs": 5,
+      "runs": 6,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -260,6 +260,13 @@
           "usable": 7,
           "unique_new": 3,
           "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
+          "count": 252,
+          "usable": 3,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
     },
@@ -268,7 +275,7 @@
       "origin": "channel_web",
       "added": "2027-01-01",
       "first_seen": "2027-01-01",
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -292,6 +299,13 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
+          "count": 138,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -301,7 +315,7 @@
       "origin": "channel_web",
       "added": "2027-01-01",
       "first_seen": "2027-01-01",
-      "runs": 3,
+      "runs": 4,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -325,6 +339,13 @@
           "usable": 2,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
+          "count": 103,
+          "usable": 3,
+          "unique_new": 0,
+          "tamper": 0
         }
       ],
       "required_runs": 3
@@ -338,13 +359,20 @@
       "required_runs": 3,
       "first_seen": "2027-01-01",
       "initial_nodes": 860,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
         {
           "date": "2027-01-01",
           "count": 715,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
+          "count": 882,
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
@@ -360,7 +388,7 @@
       "required_runs": 3,
       "first_seen": "2027-01-01",
       "initial_nodes": 450,
-      "runs": 1,
+      "runs": 2,
       "good_streak": 0,
       "fail_streak": 0,
       "history": [
@@ -370,23 +398,40 @@
           "usable": 0,
           "unique_new": 0,
           "tamper": 0
+        },
+        {
+          "date": "2027-01-02",
+          "count": 436,
+          "usable": 0,
+          "unique_new": 0,
+          "tamper": 0
         }
       ]
+    },
+    "https://node.clashsub.cc/uploads/2027/01/0-20270102.yaml": {
+      "channel": "web:https://mahu.blog/article/mianfei-clash/",
+      "origin": "channel_web",
+      "added": "2027-01-02",
+      "first_seen": "2027-01-02",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
+    },
+    "https://node.clashsub.cc/uploads/2027/01/1-20270102.yaml": {
+      "channel": "web:https://mahu.blog/article/mianfei-clash/",
+      "origin": "channel_web",
+      "added": "2027-01-02",
+      "first_seen": "2027-01-02",
+      "runs": 0,
+      "good_streak": 0,
+      "fail_streak": 0,
+      "history": [],
+      "required_runs": 3
     }
   },
   "rejected": {
-    "https://raw.githubusercontent.com/BiliRumble/NoMoreRules/master/list.meta.yml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-12-02",
-      "repo": "BiliRumble/NoMoreRules",
-      "mv": 3
-    },
-    "https://raw.githubusercontent.com/BiliRumble/NoMoreRules/master/snippets/nodes.meta.yml": {
-      "reason": "no_stable_contribution",
-      "date": "2026-12-02",
-      "repo": "BiliRumble/NoMoreRules",
-      "mv": 3
-    },
     "https://raw.githubusercontent.com/nichecer/v2ray-node-share/main/sub.txt": {
       "reason": "no_stable_contribution",
       "date": "2026-12-03",
